@@ -1,4 +1,4 @@
-/* Estilos de la pÃ¡gina Inicio - extraÃ­dos del HTML original */
+/* Estilos de la página Inicio - extraídos del HTML original */
 /* ============================================================
        PALETA OFICIAL DE COLORES
        ============================================================ */
@@ -5523,7 +5523,7 @@
     }
 
     /* ============================================================
-       ESTILOS PARA LA SECCIÓN DE HÁBITOS ATÓMICOS & DIAGNÓSTICO
+       ESTILOS PARA LA SECCIÓN DE hábitos atómicos & DIAGNÓSTICO
        ============================================================ */
     .atomic-habits-section {
       background: #f8fafc;
@@ -8114,7 +8114,7 @@
         flex-wrap: wrap;
       }
     }
-    /* Video preview en tarjetas de estudiantes (reemplaza rese�a) */
+    /* Video preview en tarjetas de estudiantes (reemplaza reseña) */
     .msc-video-preview {
       position: relative;
       margin: 10px 0 14px;
@@ -8155,7 +8155,7 @@
       transform: translate(-50%, -50%) scale(1.06);
     }
 
-    /* Encabezado del formulario de h�bitos at�micos */
+    /* Encabezado del formulario de hábitos atómicos */
     .atomic-form-header {
       text-align: center;
       margin: 6px 0 18px;

@@ -46,7 +46,8 @@ class AdminController extends Controller {
         $logros        = $this->achievementModel->getAllForAdmin();
 
         // Curso seleccionado para la pestaña de gestión de contenidos (videos, libros, audios, ejercicios)
-        $selectedCursoId = (int)($_GET['curso_id'] ?? ($cursos[0]['id'] ?? 0));
+        $selectedCursoId = (int)($_GET['curso_id'] ?? 0);
+        $showUnitsGrid   = ($selectedCursoId <= 0);
         $selectedCurso   = null;
         $leccionesCurso  = [];
         $librosCurso     = [];
@@ -88,6 +89,7 @@ class AdminController extends Controller {
             'usuarios'        => $usuarios,
             'cursos'          => $cursos,
             'selectedCursoId' => $selectedCursoId,
+            'showUnitsGrid'   => $showUnitsGrid,
             'selectedCurso'   => $selectedCurso,
             'leccionesCurso'  => $leccionesCurso,
             'librosCurso'     => $librosCurso,
@@ -689,6 +691,42 @@ class AdminController extends Controller {
 
     // ── GESTIÓN DE LOGROS ────────────────────────────────────────────
 
+
+    public function clearProgress(): void {
+        $this->requireAdmin();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'progreso']); }
+        $data = $this->getRequestData();
+        if (!Csrf::validateToken($data['csrf_token'] ?? '')) { $this->redirectTo('admin', ['error' => 'csrf', 'tab' => 'progreso']); }
+        try { $this->progressModel->clearAll(); $this->redirectTo('admin', ['ok' => 'progreso_limpiado', 'tab' => 'progreso']); }
+        catch (\Throwable $e) { Logger::error('Error al limpiar progreso', ['error' => $e->getMessage()]); $this->redirectTo('admin', ['error' => 'db', 'tab' => 'progreso']); }
+    }
+
+    public function clearAchievementUnlocks(): void {
+        $this->requireAdmin();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'logros']); }
+        $data = $this->getRequestData();
+        if (!Csrf::validateToken($data['csrf_token'] ?? '')) { $this->redirectTo('admin', ['error' => 'csrf', 'tab' => 'logros']); }
+        try { $this->achievementModel->clearUserUnlocks(); $this->redirectTo('admin', ['ok' => 'logros_limpiados', 'tab' => 'logros']); }
+        catch (\Throwable $e) { Logger::error('Error al limpiar logros', ['error' => $e->getMessage()]); $this->redirectTo('admin', ['error' => 'db', 'tab' => 'logros']); }
+    }
+
+    public function clearLoginLogs(): void {
+        $this->requireAdmin();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'auditoria']); }
+        $data = $this->getRequestData();
+        if (!Csrf::validateToken($data['csrf_token'] ?? '')) { $this->redirectTo('admin', ['error' => 'csrf', 'tab' => 'auditoria']); }
+        try { $this->userModel->clearLoginLogs(); $this->redirectTo('admin', ['ok' => 'logins_limpiados', 'tab' => 'auditoria']); }
+        catch (\Throwable $e) { Logger::error('Error al limpiar logins', ['error' => $e->getMessage()]); $this->redirectTo('admin', ['error' => 'db', 'tab' => 'auditoria']); }
+    }
+
+    public function clearProfileChanges(): void {
+        $this->requireAdmin();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'auditoria']); }
+        $data = $this->getRequestData();
+        if (!Csrf::validateToken($data['csrf_token'] ?? '')) { $this->redirectTo('admin', ['error' => 'csrf', 'tab' => 'auditoria']); }
+        try { $this->userModel->clearProfileChanges(); $this->redirectTo('admin', ['ok' => 'cambios_limpiados', 'tab' => 'auditoria']); }
+        catch (\Throwable $e) { Logger::error('Error al limpiar cambios', ['error' => $e->getMessage()]); $this->redirectTo('admin', ['error' => 'db', 'tab' => 'auditoria']); }
+    }
     public function createLogro(): void {
         $this->requireAdmin();
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'logros']); }

@@ -94,8 +94,6 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
     <div class="container progress-strip-inner">
       <div class="progress-strip-info">
         <span><i class="fi fi-rr-book-open-cover" style="margin-right:5px;"></i> Estudiando: <strong id="stripUnitName">Unidad 1 — Psicología del dinero y cambio de hábitos</strong></span>
-        <span>•</span>
-        <span id="stripStatus">Mes gratis: Unidad 1 (8 lecciones)</span>
       </div>
       <div>
         <a href="index.php?page=home&skip_splash=1#testimonios" style="color: var(--verde-principal); font-weight: 600; font-size: 14.5px;">
@@ -248,61 +246,51 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
 
             
             <!-- ENLACE EXTERNO PARA VER EN YOUTUBE EN OTRA PESTAÑA -->
-            <div class="video-ext-bar" id="videoExtBar" style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0 14px; padding: 10px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); flex-wrap: wrap; gap: 8px;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: #fee2e2; border-radius: 50%; color: #dc2626; font-size: 13px;"><i class="fi fi-rr-play"></i></span>
-                <span style="font-size: 13px; color: #475569; font-weight: 500;" id="videoExtBarText">¿Prefieres ver el video explicativo directamente en YouTube?</span>
-              </div>
-              <a id="btnExternalVideo" href="https://youtu.be/SkHPWkxzE7o?si=AA9chSyG1lcZaSrY" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #ffffff; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700; transition: all 0.2s ease;">
+            <div class="video-ext-bar" id="videoExtBar" style="display: flex; justify-content: flex-end; align-items: center; margin: 10px 0 14px;">
+              <a id="btnExternalVideo" href="https://youtu.be/SkHPWkxzE7o?si=AA9chSyG1lcZaSrY" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #ffffff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 700;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                 <span>Ver en YouTube (otra pestaña) ↗</span>
               </a>
             </div>
 
-            <!-- BARRA DE PUNTOS DE CONTROL DEL VIDEO -->
-            <div class="vquiz-bar-card">
-              <div class="vquiz-bar-header">
-                <div class="vquiz-bar-title">
-                  <span><i class="fi fi-rr-bullseye-arrow"></i> Cuestionario en video:</span>
-                  <span style="font-weight: 500; font-size: 14px; color: #64748b;">Preguntas de comprensión durante la transmisión</span>
-                </div>
-                <div class="vquiz-bar-controls">
-                  <label class="vquiz-toggle-label" title="Pausar automáticamente el video al llegar a cada punto de control">
-                    <input type="checkbox" id="vquizAutoPauseToggle" checked onchange="toggleAutoPause(this.checked)" style="accent-color: var(--verde-principal, #00703c);">
-                    <span>Pausa automática</span>
-                  </label>
-                  <span class="vquiz-score-pill" id="vquizScorePill">
-                    <i class="fi fi-sr-star" style="color: #f59e0b;"></i> <span id="vquizScoreText">0/3 superadas</span>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Puntos de control (Chips clickeables) -->
-              <div class="vquiz-chips-container" id="vquizChipsContainer">
-                <!-- Inyectado dinámicamente con JavaScript -->
-              </div>
-            </div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; background: #f7fbf9; border: 1px solid #dff0e8; border-radius: 10px; padding: 10px 14px; font-size: 15px;">
-              <span><i class="fi fi-rr-bulb" style="color: #eab308;"></i> <strong>Evaluación en tiempo real:</strong> Cada pregunta responde a la sección recién explicada para maximizar tu retención.</span>
-              <button type="button" onclick="switchLessonTab('ejercicio')" style="background: var(--verde-claro); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer;">Resolver ejercicio práctico →</button>
+            <div style="display:none" aria-hidden="true">
+              <input type="checkbox" id="vquizAutoPauseToggle" checked onchange="toggleAutoPause(this.checked)">
+              <span id="vquizScorePill"><span id="vquizScoreText"></span></span>
+              <div id="vquizChipsContainer"></div>
             </div>
           </div>
 
           <!-- PANE: EJERCICIO PRÁCTICO -->
           <div class="lesson-tab-pane" id="paneEjercicio" style="display: none;">
-            <div class="exercise-box">
-              <span style="display: inline-block; background: #e0e7ff; color: #4338ca; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;" id="exerciseTag">ACTIVIDAD PRÁCTICA INTERACTIVA</span>
-              <h4 style="font-size: 18px; font-weight: 700; color: var(--gris-oscuro); margin-bottom: 8px;" id="exerciseTitle">Ejercicio interactivo</h4>
-              <p style="font-size: 15.5px; color: var(--gris-medio); line-height: 1.5; margin-bottom: 16px;" id="exerciseDesc">Responde la siguiente pregunta para validar tu comprensión y ganar puntos de progreso:</p>
-              
-              <div id="exerciseOptionsContainer"></div>
+            <div class="exercise-box exercise-interactive">
+              <div class="exercise-topbar">
+                <span class="exercise-tag" id="exerciseTag"><i class="fi fi-rr-edit" style="margin-right:4px;"></i> Ejercicio práctico</span>
+                <div class="exercise-progress-meta">
+                  <span id="exerciseStepLabel" style="display:none;">1/1</span>
+                  <span id="exerciseScoreLabel">0 pts</span>
+                </div>
+              </div>
+              <div class="exercise-progress-track"><div class="exercise-progress-fill" id="exerciseProgressFill"></div></div>
+              <h4 class="exercise-title" id="exerciseTitle">Ejercicio interactivo</h4>
+              <p class="exercise-desc" id="exerciseDesc">Elige una opción para continuar.</p>
 
-              <div id="exerciseFeedback" style="display: none; padding: 12px 14px; border-radius: 8px; margin-top: 14px; font-size: 15px;"></div>
+              <div id="exerciseOptionsContainer" class="exercise-options"></div>
 
-              <button type="button" id="btnSubmitExercise" onclick="checkExercise()" style="margin-top: 14px; background: var(--verde-principal); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer;">
-                Comprobar mi respuesta
-              </button>
+              <div id="exerciseFeedback" class="exercise-feedback" style="display:none;"></div>
+
+              <div class="exercise-actions" style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; flex-wrap:wrap;">
+                <button type="button" id="btnPrevExercise" onclick="prevExerciseStep()" class="exercise-btn" style="display:none; background:#f1f5f9; color:#334155; border:1.5px solid #cbd5e1; padding:12px 22px; border-radius:12px; font-weight:700; font-size:15px; align-items:center; gap:6px; cursor:pointer; transition:all .2s ease;">
+                  ← Atrás
+                </button>
+                <div style="display:flex; align-items:center; gap:10px; margin-left:auto;">
+                  <button type="button" id="btnRetryExercise" onclick="retryExercise()" class="exercise-btn" style="display:none; background:#f8fafc; color:#64748b; border:1.5px solid #e2e8f0; padding:11px 18px; border-radius:12px; font-weight:700; font-size:14px; box-shadow:none; cursor:pointer;">
+                    <i class="fi fi-rr-refresh"></i> Reintentar
+                  </button>
+                  <button type="button" id="btnNextExercise" onclick="nextExerciseStep()" class="exercise-btn" style="display:none; background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; border:none; padding:12px 24px; border-radius:12px; font-weight:700; font-size:15px; box-shadow:0 8px 18px rgba(37,99,235,.28); align-items:center; gap:6px; cursor:pointer; transition:all .2s ease;">
+                    Continuar →
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -319,34 +307,39 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
               <p style="font-size: 15px; opacity: 0.9; line-height: 1.5; margin-bottom: 16px;" id="audioDesc">
                 Escucha este episodio especial mientras manejas, haces ejercicio o descansas.
               </p>
-              <div style="background: rgba(255,255,255,0.12); padding: 12px 16px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between;">
-                <button type="button" onclick="togglePlayAudioDemo(this)" style="background: var(--verde-claro); color: white; border: none; padding: 8px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+              <div style="background: rgba(255,255,255,0.12); padding: 12px 16px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <button type="button" id="btnPlayAudio" onclick="togglePlayAudioDemo(this)" style="background: var(--verde-claro); color: white; border: none; padding: 8px 18px; border-radius: 999px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
                   <i class="fi fi-rr-play"></i> Reproducir episodio
                 </button>
-                <span style="font-size: 14px; opacity: 0.85;"><i class="fi fi-rr-volume"></i> Audio HD Disponible</span>
+                <span id="audioTimeDisplay" style="font-size: 14px; opacity: 0.95; font-variant-numeric: tabular-nums;"><i class="fi fi-rr-clock"></i> 00:00 / 00:00</span>
               </div>
             </div>
           </div>
 
-          <!-- PANE: LECTURA Y LIBRO -->
+                    <!-- PANE: LECTURA Y LIBRO -->
           <div class="lesson-tab-pane" id="paneLibro" style="display: none;">
-            <div class="book-download-card">
+            <div class="book-download-card" style="margin-bottom:14px;">
               <div style="display: flex; align-items: flex-start; gap: 14px;">
                 <div style="font-size: 34px; display:flex; align-items:center; color: var(--verde-principal);"><i class="fi fi-rr-book-alt"></i></div>
                 <div>
-                  <span style="font-size: 11.5px; font-weight: 700; background: #fef08a; color: #854d0e; padding: 2px 8px; border-radius: 999px;">GUÍA OFICIAL RECOMENDADA</span>
+                  <span style="font-size: 11.5px; font-weight: 700; background: #fef08a; color: #854d0e; padding: 2px 8px; border-radius: 999px;">LECTURA RECOMENDADA</span>
                   <h4 style="font-size: 18px; font-weight: 700; color: var(--gris-oscuro); margin: 6px 0 4px;" id="bookTitle">Libro Recomendado</h4>
                   <p style="font-size: 14.5px; color: var(--gris-medio); margin: 0 0 6px;" id="bookAuthor">Autor</p>
                   <p style="font-size: 15px; color: var(--gris-oscuro); margin: 0;" id="bookDesc">Descripción del material</p>
                 </div>
               </div>
-              <button type="button" onclick="downloadBookDemo()" style="background: var(--verde-principal); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;">
-                <i class="fi fi-rr-download"></i> Descargar PDF
-              </button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;">
+                <button type="button" onclick="openBookInNewTab()" style="background: var(--verde-principal); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;"><i class="fi fi-rr-expand"></i> Abrir</button>
+                <button type="button" onclick="downloadBookDemo()" style="background:#fff; color:var(--verde-principal); border:1px solid #cbd5e1; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer;"><i class="fi fi-rr-download"></i> Descargar</button>
+              </div>
+            </div>
+            <div class="book-reader-shell">
+              <div class="book-reader-bar"><span><i class="fi fi-rr-book-open-cover"></i> Lectura en el aula</span><button type="button" onclick="switchLessonTab('video')" style="background:#fff;border:1px solid #cbd5e1;color:#334155;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;"><i class="fi fi-rr-arrow-left"></i> Volver al video</button></div>
+              <iframe id="bookReaderFrame" class="book-reader-frame" title="Lectura de la lección"></iframe>
             </div>
           </div>
 
-          <!-- PANE: TEXTO DE LA LECCIÓN -->
+          <!-- PANE: TEXTO DE LA LECCIÓNÓN -->
           <div class="lesson-tab-pane" id="paneTexto" style="display: none;">
             <div class="lesson-body" id="playerBody">
               <!-- Se llena dinámicamente -->
@@ -381,7 +374,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             <div class="finish-unit-banner-content">
               <div class="finish-unit-badge" id="finishUnitBadge"><i class="fi fi-sr-sparkles"></i> ¡Felicidades! Completaste la Unidad 1</div>
               <h4 id="finishUnitTitle">¿Listo para guardar tu avance y continuar a la Unidad 2?</h4>
-              <p id="finishUnitBannerDesc">Has terminado las 8 lecciones gratuitas. Crea tu cuenta y luego accede al pago de membresía para desbloquear la Unidad 2.</p>
+              <p id="finishUnitBannerDesc">Completaste la Unidad 1. Crea tu cuenta y activa tu membresía para continuar.</p>
             </div>
             <button type="button" class="btn-goto-sub" id="finishUnitButton" onclick="onCompletarUnidadGratis()">
               <i class="fi fi-rr-disk"></i> Guardar mi progreso →
@@ -424,35 +417,19 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
           <span class="confetti-dot dot-3"></span>
           <span class="confetti-dot dot-4"></span>
         </div>
-        <div class="badge-completed-unit"><span id="saveProgressBadge">🎉 Unidad 1 Completada al 100%</span></div>
-        <h3 id="saveProgressTitle">¡Felicidades por completar la Unidad 1!</h3>
-        <p id="saveProgressSubtitle">Has terminado las 8 lecciones de tu mes de prueba gratuito. Inicia sesión y activa tu membresía para desbloquear la Unidad 2.</p>
+        <div class="badge-completed-unit"><span id="saveProgressBadge">Unidad 1 completada</span></div>
+        <h3 id="saveProgressTitle">¡Buen avance!</h3>
+        <p id="saveProgressSubtitle">Completaste las 8 lecciones gratuitas. Crea tu cuenta o inicia sesión para continuar.</p>
       </div>
 
-      <!-- ACCESO SIEMPRE VISIBLE A CREAR CUENTA -->
-      <div id="saveProgressCreateAccountBar" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:10px 14px;border:1px dashed #86efac;background:#f0fdf4;border-radius:12px;">
-        <div style="font-size:13px;color:#065f46;font-weight:700;">
-          <i class="fi fi-rr-user-add"></i> Paso 1: Crear cuenta
-        </div>
-        <button type="button" class="btn-membership-action secondary" style="width:auto;padding:8px 12px;margin-top:0;font-size:13px;" onclick="cambiarCuentaDesdeModal()">
-          Crear cuenta
-        </button>
+      <div id="saveProgressCreateAccountBar" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:10px 12px;border:1px solid #d1fae5;background:#f0fdf4;border-radius:10px;">
+        <div style="font-size:13px;color:#065f46;font-weight:700;">Crear cuenta</div>
+        <button type="button" class="btn-membership-action secondary" style="width:auto;padding:7px 12px;margin-top:0;font-size:13px;" onclick="cambiarCuentaDesdeModal()">Crear cuenta</button>
       </div>
 
-      <!-- RESUMEN VISUAL DE PROGRESO -->
       <div class="save-progress-summary-card">
-        <div class="summary-pill">
-          <i class="fi fi-rr-check-circle" style="color: #28C76F;"></i>
-          <span id="saveProgressLessons"><strong>8/8</strong> Lecciones vistas</span>
-        </div>
-        <div class="summary-pill">
-          <i class="fi fi-rr-flame" style="color: #f59e0b;"></i>
-          <span><strong>+400 XP</strong> Acumulados</span>
-        </div>
-        <div class="summary-pill">
-          <i class="fi fi-rr-diploma" style="color: #0284c7;"></i>
-          <span>Insignia <strong>Iniciado</strong></span>
-        </div>
+        <div class="summary-pill"><i class="fi fi-rr-check-circle" style="color:#28C76F;"></i><span id="saveProgressLessons"><strong>8/8</strong> lecciones</span></div>
+        <div class="summary-pill"><i class="fi fi-rr-flame" style="color:#f59e0b;"></i><span><strong>+400 XP</strong></span></div>
       </div>
 
       <!-- ESTADO A: SI EL USUARIO YA TIENE SESIÓN INICIADA -->
@@ -472,10 +449,10 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
 
       <!-- ESTADO B: SI EL USUARIO NO ESTÁ LOGUEADO (INVITADO) -->
       <div id="saveProgressGuestSection">
-        <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;font-weight:700;">
-          <span style="background:#065f46;color:#ecfdf5;padding:6px 12px;border-radius:999px;">1. Crear cuenta</span>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;font-weight:700;">
+          <span style="background:#065f46;color:#ecfdf5;padding:5px 10px;border-radius:999px;">1. Cuenta</span>
           <span style="color:#64748b;">→</span>
-          <span style="background:#f1f5f9;color:#475569;padding:6px 12px;border-radius:999px;">2. Paga tu membresía</span>
+          <span style="background:#f1f5f9;color:#475569;padding:5px 10px;border-radius:999px;">2. Membresía</span>
         </div>
 
         <!-- PESTAÑAS: CREAR CUENTA vs INICIAR SESIÓN -->
@@ -501,13 +478,11 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             <input type="email" id="saveRegEmail" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
           </div>
           <div class="modal-form-group">
-            <label for="saveRegPass">Crea tu contraseña</label>
-            <input type="password" id="saveRegPass" placeholder="Mínimo 8 caracteres (mayúscula, número y símbolo)" required autocomplete="new-password">
-            <span class="input-hint">Mínimo 8 caracteres, incluye al menos una mayúscula, un número y un símbolo.</span>
+            <label for="saveRegPass">Contraseña</label>
+            <input type="password" id="saveRegPass" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+            <span class="input-hint">Mín. 8 caracteres, mayúscula, número y símbolo.</span>
           </div>
-          <button type="submit" class="btn-submit-save" id="btnSubmitRegister">
-            <i class="fi fi-rr-user-add"></i> Crear cuenta y continuar al pago →
-          </button>
+          <button type="submit" class="btn-submit-save" id="btnSubmitRegister">Crear cuenta y continuar</button>
         </form>
 
         <!-- FORMULARIO DE INICIO DE SESIÓN -->
@@ -520,17 +495,13 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             <label for="saveLogPass">Contraseña</label>
             <input type="password" id="saveLogPass" placeholder="Tu contraseña" required autocomplete="current-password">
           </div>
-          <button type="submit" class="btn-submit-save" id="btnSubmitLogin">
-            <i class="fi fi-rr-sign-in-alt"></i> Iniciar sesión y continuar al pago →
-          </button>
+          <button type="submit" class="btn-submit-save" id="btnSubmitLogin">Iniciar sesión y continuar</button>
           <div style="text-align: center; margin-top: 10px;">
             <a href="index.php?page=home#login" class="link-forgot-pass">¿Olvidaste tu contraseña?</a>
           </div>
         </form>
 
-        <p class="save-modal-foot-note">
-          <i class="fi fi-rr-shield-check"></i> Paso 1: crea tu cuenta para guardar tu avance. Paso 2: registrarás tu pago de membresía para desbloquear la siguiente unidad.
-        </p>
+        <p class="save-modal-foot-note"><i class="fi fi-rr-shield-check"></i> Tu avance se guarda al crear la cuenta.</p>
       </div>
 
     </div>
@@ -602,16 +573,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "Mitos del dinero que te mantienen pobre", desc: "Desmontamos las creencias más comunes que frenan tu crecimiento financiero.", duration: "22 min" },
         book: { title: "Pequeño Cerdo Capitalista", author: "Sofía Macías", desc: "La guía práctica más leída sobre finanzas personales e inteligencia financiera en México." },
         exercise: {
-          title: "¿Cuál es el primer paso para organizar tus finanzas?",
-          desc: "Selecciona la opción correcta basada en la metodología de diagnóstico:",
-          options: [
-            "Anotar mentalmente lo que gastas cada semana",
-            "Registrar y auditar todos tus ingresos fijos y variables antes de gastar",
-            "Dejar de gastar en alimentos y entretenimiento completamente",
-            "Pedir un préstamo para pagar tarjetas"
-          ],
-          correct: 1,
-          explanation: "¡Exacto! El diagnóstico parte de conocer tu número real auditando tus ingresos y egresos por escrito."
+          questions: [
+            {
+              title: "¿Cuál es el primer paso para organizar tus finanzas personales?",
+              desc: "Identifica la acción más importante antes de cualquier decisión financiera:",
+              options: [
+                "Anotar mentalmente lo que gastas cada semana",
+                "Registrar y auditar todos tus ingresos fijos y variables antes de gastar",
+                "Dejar de gastar en alimentos y entretenimiento completamente",
+                "Pedir un préstamo para pagar tarjetas"
+              ],
+              correct: 1,
+              explanation: "El diagnóstico parte de conocer tu número real auditando tus ingresos y egresos por escrito."
+            },
+            {
+              title: "¿Qué diferencia hay entre ingreso bruto e ingreso neto disponible?",
+              desc: "Selecciona la definición correcta de ingreso neto:",
+              options: [
+                "El ingreso bruto es el que llega a tu cuenta bancaria",
+                "El ingreso neto es el dinero real después de restar impuestos y deducciones obligatorias",
+                "Ambos son iguales si trabajas de forma independiente",
+                "El ingreso bruto se usa para calcular el ahorro mensual"
+              ],
+              correct: 1,
+              explanation: "Las decisiones financieras siempre deben basarse en el ingreso neto real, nunca en el bruto prometido."
+            },
+            {
+              title: "¿Para qué sirve registrar todos tus gastos durante 30 días consecutivos?",
+              desc: "Sobre la auditoría personal de gastos:",
+              options: [
+                "Para cancelar todas tus tarjetas de crédito",
+                "Para obtener una radiografía real de tus hábitos y detectar fugas silenciosas de capital",
+                "Para pedir un aumento de sueldo al día siguiente",
+                "Para dejar de salir a comer de por vida"
+              ],
+              correct: 1,
+              explanation: "Una auditoría de 30 días expone los hábitos automáticos que drenan tu capacidad de ahorro sin que lo notes."
+            },
+            {
+              title: "¿Cuál de estas opciones representa un gasto 'variable' en tu presupuesto?",
+              desc: "Clasifica correctamente el tipo de gasto:",
+              options: [
+                "El pago mensual de renta o hipoteca",
+                "La mensualidad de un crédito automotriz",
+                "Las salidas a restaurantes y entretenimiento",
+                "El seguro de gastos médicos con prima fija"
+              ],
+              correct: 2,
+              explanation: "Los gastos variables cambian cada mes según tus decisiones; ahí está el mayor margen de ajuste y ahorro."
+            },
+            {
+              title: "Si después de tu auditoría descubres que gastas más de lo que ganas, ¿cuál es el primer paso?",
+              desc: "Aplica lo aprendido en esta lección:",
+              options: [
+                "Pedir un préstamo personal para cubrir el déficit",
+                "Ignorarlo y esperar que el próximo mes mejore solo",
+                "Identificar y recortar gastos variables no esenciales hasta equilibrar el flujo",
+                "Vender todos tus activos inmediatamente"
+              ],
+              correct: 2,
+              explanation: "El diagnóstico sin acción no sirve. El primer movimiento siempre es reducir lo variable para recuperar el equilibrio."
+            }
+          ]
         },
         body: `<p>Bienvenido al primer paso de tu educación financiera. En esta lección aprenderás a identificar con exactitud tu flujo neto mensual antes de gastar un solo peso.</p>
                <ul>
@@ -676,16 +699,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "Psicología del consumo impulsivo", desc: "Cómo los algoritmos y el marketing explotan tus sesgos para hacerte gastar de más.", duration: "19 min" },
         book: { title: "Hábitos Atómicos (Finanzas)", author: "James Clear", desc: "Cómo pequeños ajustes diarios construyen una muralla contra el desperdicio económico." },
         exercise: {
-          title: "Si compras un café diario de $65 MXN, ¿cuánto representa al año?",
-          desc: "Calcula el costo de oportunidad anual de este gasto recurrente:",
-          options: [
-            "$5,000 MXN",
-            "$12,000 MXN",
-            "Más de $23,700 MXN (equivalente a 1 mes de sueldo o un fondo de emergencia)",
-            "$800 MXN"
-          ],
-          correct: 2,
-          explanation: "¡Correcto! $65 x 365 días son $23,725 MXN al año. Redirigir ese gasto a inversión genera miles de pesos en intereses."
+          questions: [
+            {
+              title: "¿Qué es exactamente un 'Gasto Hormiga'?",
+              desc: "Identifica la definición correcta de este concepto:",
+              options: [
+                "El pago mensual de servicios básicos como agua y luz",
+                "Pequeños desembolsos diarios casi imperceptibles que acumulados destruyen tu ahorro",
+                "Una inversión de bajo rendimiento a largo plazo",
+                "El costo de una reparación mayor de emergencia"
+              ],
+              correct: 1,
+              explanation: "Cafés, golosinas, comisiones y suscripciones olvidadas parecen insignificantes pero suman decenas de miles de pesos al año."
+            },
+            {
+              title: "Si gastas $65 MXN diarios en compras impulsivas, ¿cuánto representa eso al año?",
+              desc: "Calcula el costo de oportunidad de este hábito:",
+              options: [
+                "Alrededor de $3,500 MXN",
+                "Más de $23,700 MXN al año",
+                "Menos de $1,000 MXN",
+                "Aproximadamente $7,500 MXN"
+              ],
+              correct: 1,
+              explanation: "$65 x 365 días son $23,725 MXN anuales, suficiente para crear tu fondo de emergencia o dar el enganche de una inversión."
+            },
+            {
+              title: "¿En qué consiste la 'Regla de las 72 horas' para compras no esenciales?",
+              desc: "Sobre la técnica psicológica de control del gasto impulsivo:",
+              options: [
+                "Devolver el producto obligatoriamente a los 3 días",
+                "Esperar 72 horas antes de comprar un impulso para enfriar la emoción y evaluar su necesidad real",
+                "Pagar en 3 cuotas con tarjeta para distribuir el impacto",
+                "Pedir la opinión de al menos 3 familiares antes de comprar"
+              ],
+              correct: 1,
+              explanation: "La pausa de 72 horas neutraliza el pico de dopamina del marketing y te permite tomar decisiones conscientes, no emocionales."
+            },
+            {
+              title: "¿Cuál de estas estrategias reduce más eficazmente los gastos hormiga?",
+              desc: "Selecciona la herramienta más efectiva para controlar micro-gastos:",
+              options: [
+                "Pagar todo en efectivo y llevar solo el dinero presupuestado",
+                "Desactivar las notificaciones del banco",
+                "Comprar en tiendas físicas en lugar de en línea",
+                "Revisar el estado de cuenta solo una vez al año"
+              ],
+              correct: 0,
+              explanation: "Usar efectivo con límite predefinido crea fricción física que reduce drásticamente las compras por impulso."
+            },
+            {
+              title: "Una suscripción de $199 MXN/mes que nunca usas, ¿cuánto te cuesta en 5 años?",
+              desc: "Calcula el impacto real de un cargo mensual olvidado:",
+              options: [
+                "$1,000 MXN en total",
+                "$2,388 MXN al año, es decir $11,940 MXN en 5 años",
+                "$500 MXN al año",
+                "No tiene impacto porque es menos de $200"
+              ],
+              correct: 1,
+              explanation: "$199 x 12 = $2,388/año. En 5 años son $11,940 MXN que pudieron haber crecido invertidos. Revisar y cancelar suscripciones sin uso es dinero inmediato."
+            }
+          ]
         },
         body: `<p>Los pequeños goteos hunden los barcos más grandes. En esta lección aprenderás a auditar cafés diarios, suscripciones duplicadas y compras por impulso.</p>
                <ul>
@@ -758,16 +833,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "Automatiza tu presupuesto en 3 cuentas", desc: "El sistema de 3 cuentas bancarias para nunca volver a quedarte sin dinero antes de quincena.", duration: "25 min" },
         book: { title: "El Hombre más Rico de Babilonia", author: "George S. Clason", desc: "El principio clásico de pagarse a uno mismo primero al menos el 10% al 20% de lo ganado." },
         exercise: {
-          title: "Según la regla 50/30/20, si ganas $20,000 MXN netos, ¿cuánto debes destinar a Ahorro/Inversión?",
-          desc: "Calcula el monto correspondiente a la categoría del 20%:",
-          options: [
-            "$2,000 MXN",
-            "$4,000 MXN (el 20% reservado para tu libertad futura)",
-            "$6,000 MXN",
-            "Lo que sobre después de pagar las salidas del fin de semana"
-          ],
-          correct: 1,
-          explanation: "¡Excelente! El 20% de $20,000 son exactamente $4,000 MXN destinados a pagar deudas, fondo de paz e inversión."
+          questions: [
+            {
+              title: "Según la regla 50/30/20, ¿qué categoría cubre el 50% de tu ingreso neto?",
+              desc: "Identifica la distribución correcta del presupuesto:",
+              options: [
+                "Deseos, salidas y entretenimiento personal",
+                "Ahorro, inversión y pago de deudas",
+                "Necesidades indispensables: vivienda, alimentos, transporte y servicios básicos",
+                "Ropa, tecnología y lujos"
+              ],
+              correct: 2,
+              explanation: "El 50% garantiza tu subsistencia y compromisos fijos indispensables sin los que no puedes vivir."
+            },
+            {
+              title: "¿Qué representa el 30% en la regla 50/30/20?",
+              desc: "Clasifica correctamente este bloque del presupuesto:",
+              options: [
+                "El pago de impuestos federales y seguridad social",
+                "Deseos, estilo de vida, pasatiempos y entretenimiento consciente con límite claro",
+                "El fondo de retiro obligatorio",
+                "Comisiones bancarias y seguros obligatorios"
+              ],
+              correct: 1,
+              explanation: "El 30% te permite disfrutar del fruto de tu esfuerzo hoy, sin culpa y con límite claro para no excederte."
+            },
+            {
+              title: "Si ganas $20,000 MXN netos al mes, ¿cuánto debes destinar a ahorro e inversión?",
+              desc: "Aplica la regla 50/30/20 con un ejemplo real:",
+              options: [
+                "$2,000 MXN (10%)",
+                "$4,000 MXN (el 20% reservado para tu libertad futura)",
+                "$6,000 MXN (30%)",
+                "Lo que sobre después de pagar las salidas del fin de semana"
+              ],
+              correct: 1,
+              explanation: "El 20% de $20,000 son exactamente $4,000 MXN destinados a pagar deudas, construir tu fondo de paz e invertir."
+            },
+            {
+              title: "¿Por qué el 20% de ahorro debe apartarse al INICIO del mes ('Pagarte a ti primero')?",
+              desc: "Sobre el principio fundamental del ahorro automático:",
+              options: [
+                "Porque el banco cobra penalización si no lo retiras al inicio",
+                "Para gastarlo en el fin de semana de quincena sin culpa",
+                "Porque si esperas al fin de mes, casi nunca sobra dinero para ahorrar",
+                "Porque es una ley fiscal obligatoria en México"
+              ],
+              correct: 2,
+              explanation: "Si ahorras 'lo que sobre', nunca ahorrarás. Quien se paga a sí mismo primero asegura su patrimonio a largo plazo."
+            },
+            {
+              title: "¿Cuál de estas situaciones rompe la regla 50/30/20 y pone en riesgo tu estabilidad?",
+              desc: "Identifica el comportamiento financiero peligroso:",
+              options: [
+                "Destinar el 20% a inversión antes de gastar en entretenimiento",
+                "Revisar y ajustar el presupuesto cada mes según ingresos variables",
+                "Usar el 30% de deseos para cubrir deudas de tarjeta atrasadas cada mes",
+                "Automatizar la transferencia de ahorro el día de quincena"
+              ],
+              correct: 2,
+              explanation: "Usar el bloque de deseos para pagar deudas indica que el 50% de necesidades ya está rebasado. Hay que reestructurar antes de que la situación empeore."
+            }
+          ]
         },
         body: `<p>El marco de distribución presupuestaria más sólido del mundo, adaptado al costo de vida real de México y Latinoamérica.</p>
                <ul>
@@ -832,16 +959,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "Saliendo de la trampa del pago mínimo", desc: "Por qué los bancos adoran que pagues el mínimo y cómo cortar esa cadena para siempre.", duration: "24 min" },
         book: { title: "La Transformación Total de su Dinero", author: "Dave Ramsey", desc: "Paso a paso para demoler deudas de tarjetas y créditos personales con la Bola de Nieve." },
         exercise: {
-          title: "¿En qué consiste la estrategia de 'Bola de Nieve' para pagar deudas?",
-          desc: "Identifica la lógica de ordenamiento de esta estrategia probada:",
-          options: [
-            "Pagar la deuda con el monto más grande primero",
-            "Pagar la deuda con el saldo total más pequeño primero para lograr una victoria psicológica rápida",
-            "Pagar solo los intereses de todas las tarjetas",
-            "Ignorar las deudas hasta que prescriban"
-          ],
-          correct: 1,
-          explanation: "¡Exacto! Bola de nieve ataca la deuda menor primero para darte motivación, liberar flujo de caja y crear un ritmo imparable."
+          questions: [
+            {
+              title: "¿En qué consiste la estrategia 'Bola de Nieve' para liquidar deudas?",
+              desc: "Identifica la lógica de ordenamiento de esta estrategia probada:",
+              options: [
+                "Pagar primero la deuda con el monto más grande para acabar antes",
+                "Pagar primero la deuda con el saldo total más pequeño para lograr una victoria psicológica rápida",
+                "Pagar solo los intereses de todas las tarjetas cada mes",
+                "Ignorar las deudas pequeñas y enfocarse en la hipoteca"
+              ],
+              correct: 1,
+              explanation: "Bola de nieve ataca la deuda menor primero para darte motivación, liberar flujo de caja y crear un ritmo imparable hasta la última deuda."
+            },
+            {
+              title: "¿Cuál es la ventaja matemática del método 'Avalancha' frente a Bola de Nieve?",
+              desc: "Comparación técnica entre los dos métodos anti-deuda:",
+              options: [
+                "Ahorra el máximo dinero en intereses atacando primero la deuda con mayor CAT (tasa más cara)",
+                "Elimina la obligación de pagar impuestos sobre intereses",
+                "Te premia con puntos bancarios adicionales y bonificaciones",
+                "Borra automáticamente el historial en Buró de Crédito"
+              ],
+              correct: 0,
+              explanation: "El método Avalancha es matemáticamente el más eficiente porque ataca la tasa de interés más costosa en primer lugar, reduciendo el total pagado."
+            },
+            {
+              title: "¿Por qué es una trampa financiera pagar solo el 'mínimo' de tu tarjeta?",
+              desc: "Sobre el verdadero costo del crédito bancario revolvente:",
+              options: [
+                "Porque el banco te cancela la tarjeta al mes siguiente",
+                "Porque casi todo el monto se va a intereses y la deuda puede tardar décadas en liquidarse",
+                "Porque disminuye tu sueldo laboral automáticamente",
+                "Porque el banco no reporta pagos mínimos a Buró de Crédito"
+              ],
+              correct: 1,
+              explanation: "El pago mínimo amortiza solo una fracción ínfima del capital, generando intereses sobre intereses perpetuamente a favor del banco."
+            },
+            {
+              title: "¿Qué es el CAT (Costo Anual Total) y por qué debes compararlo antes de contratar crédito?",
+              desc: "Identifica el significado y relevancia financiera del CAT:",
+              options: [
+                "Un impuesto estatal obligatorio aplicado a las tarjetas de crédito",
+                "La medida oficial en México que integra tasa de interés, comisiones y seguros del crédito para comparar su costo real",
+                "El saldo mínimo que exige mantener una tarjeta de crédito activa",
+                "Un descuento especial por pronto pago que ofrecen algunos bancos"
+              ],
+              correct: 1,
+              explanation: "El CAT incluye todos los costos reales del crédito. Elegir siempre el menor CAT puede ahorrarte miles de pesos en cada crédito que contrates."
+            },
+            {
+              title: "Si tienes 3 deudas ($5,000, $12,000 y $40,000 MXN), ¿en qué orden las ataca el método Bola de Nieve?",
+              desc: "Aplica la estrategia con un ejemplo real:",
+              options: [
+                "Primero la de $40,000, luego $12,000 y al final $5,000",
+                "Las tres al mismo tiempo con pagos iguales",
+                "Primero la de $5,000, luego $12,000 y al final la de $40,000",
+                "Solo la que tiene la tasa más alta, ignorando las demás"
+              ],
+              correct: 2,
+              explanation: "Bola de nieve siempre ordena de menor a mayor saldo. Eliminar la de $5,000 primero libera flujo que se suma al pago de la siguiente, acelerando el proceso."
+            }
+          ]
         },
         body: `<p>El método probado para liquidar deudas de tarjetas y préstamos en tiempo récord pagando el mínimo interés posible.</p>
                <ul>
@@ -915,16 +1094,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "Dormir en paz: La psicología del colchón financiero", desc: "Cómo tener 3 meses de gastos líquidos elimina el 90% del estrés diario.", duration: "20 min" },
         book: { title: "Tu Dinero Cuenta", author: "Howard Dayton", desc: "Estrategias de blindaje y preservación ante imprevistos de salud y empleo." },
         exercise: {
-          title: "¿Dónde debe guardarse el Fondo de Emergencias?",
-          desc: "Selecciona el instrumento financiero idóneo para este propósito:",
-          options: [
-            "En efectivo debajo del colchón",
-            "En acciones volátiles de alto riesgo",
-            "En una cuenta líquida y segura que pague rendimiento diario (ej. CETES Bonddia o cuenta a la vista con rendimiento)",
-            "En criptomonedas de alta especulación"
-          ],
-          correct: 2,
-          explanation: "¡Correcto! El fondo de emergencia exige liquidez inmediata y nula volatilidad, sin perder contra la inflación."
+          questions: [
+            {
+              title: "¿De cuántos meses de gastos básicos debe componerse un fondo de emergencia ideal?",
+              desc: "Blindaje ante imprevistos de vida:",
+              options: [
+                "De 1 semana de salario",
+                "De 3 a 6 meses de gastos indispensables y fijos",
+                "De 5 años de estilo de vida",
+                "De 1 quincena de gastos corrientes"
+              ],
+              correct: 1,
+              explanation: "Entre 3 y 6 meses te dan tiempo suficiente para recuperarte de pérdida de empleo o contingencia de salud sin endeudarte."
+            },
+            {
+              title: "¿Dónde es idóneo resguardar tu fondo de emergencias?",
+              desc: "Criterio de disponibilidad y riesgo del capital de reserva:",
+              options: [
+                "En efectivo debajo del colchón",
+                "En una cuenta líquida y segura que pague rendimiento diario (ej. CETES Bonddia o cuenta a la vista)",
+                "En acciones volátiles de alto riesgo",
+                "En criptomonedas especulativas"
+              ],
+              correct: 1,
+              explanation: "El fondo de emergencia exige liquidez inmediata y nula volatilidad, sin perder valor contra la inflación."
+            },
+            {
+              title: "¿Cuándo es legítimo utilizar los recursos del fondo de emergencias?",
+              desc: "Regla de oro de preservación del fondo:",
+              options: [
+                "Únicamente ante imprevistos graves como urgencia médica, desempleo o avería indispensable",
+                "Para aprovechar ofertas del Buen Fin o rebajas de temporada",
+                "Para irse de vacaciones si no sobró dinero en la quincena",
+                "Para comprar boletos de un concierto"
+              ],
+              correct: 0,
+              explanation: "El fondo es tu salvavidas de supervivencia; usarlo para compras impulsivas o gustos destruye tu paz financiera."
+            },
+            {
+              title: "Si tus gastos fijos mensuales indispensables son de $15,000 MXN, ¿cuál es la meta mínima del fondo (3 meses)?",
+              desc: "Calcula el monto correspondiente:",
+              options: [
+                "$15,000 MXN",
+                "$30,000 MXN",
+                "$45,000 MXN",
+                "$90,000 MXN"
+              ],
+              correct: 2,
+              explanation: "$15,000 x 3 meses = $45,000 MXN. Ese es el piso mínimo de seguridad para proteger tu tranquilidad ante cualquier imprevisto."
+            },
+            {
+              title: "¿Qué paso debes seguir inmediatamente después de haber tenido que usar parte de tu fondo?",
+              desc: "Recuperación y mantenimiento del blindaje:",
+              options: [
+                "Cancelar la cuenta del fondo y no volver a ahorrar",
+                "Priorizar reponer el monto utilizado antes de realizar nuevos gastos no esenciales o inversiones",
+                "Pedir un crédito bancario para reponerlo rápido",
+                "Esperar a fin de año para ver si sobra dinero"
+              ],
+              correct: 1,
+              explanation: "Tras atender la emergencia, tu prioridad de ahorro debe enfocarse en restituir el colchón protector a su nivel original."
+            }
+          ]
         },
         body: `<p>Un fondo de paz mental es el colchón que evita que cualquier imprevisto (médico, auto, desempleo) te regrese a la deuda.</p>
                <ul>
@@ -997,16 +1228,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "Cómo negociar quitas y reestructuras sin arruinar tu historial", desc: "Estrategias de negociación directa con instituciones bancarias y despachos de cobranza.", duration: "21 min" },
         book: { title: "Rompe la Barrera del No", author: "Chris Voss", desc: "Tácticas de negociación para conseguir mejores tasas, cancelaciones de anualidades y acuerdos." },
         exercise: {
-          title: "¿Qué es el CAT (Costo Anual Total) y por qué debes compararlo?",
-          desc: "Identifica el significado y relevancia financiera del CAT:",
-          options: [
-            "Un impuesto estatal obligatorio",
-            "La medida oficial en México que integra tasa de interés, comisiones y seguros del crédito",
-            "El saldo mínimo que exige la tarjeta de crédito",
-            "Un descuento por pronto pago"
-          ],
-          correct: 1,
-          explanation: "¡Exacto! El CAT incluye todos los costos reales del crédito. Elegir siempre el menor CAT te ahorra miles de pesos."
+          questions: [
+            {
+              title: "¿Qué es el CAT (Costo Anual Total) y por qué debes compararlo antes de aceptar un crédito?",
+              desc: "Identifica el significado y relevancia financiera del CAT:",
+              options: [
+                "Un impuesto estatal obligatorio aplicado al crédito",
+                "La medida oficial en México que integra tasa de interés, comisiones y seguros para conocer el costo real",
+                "El saldo mínimo obligatorio que exige la tarjeta",
+                "Un descuento especial por pronto pago bancario"
+              ],
+              correct: 1,
+              explanation: "El CAT incluye todos los costos reales del crédito. Elegir siempre el menor CAT te ahorra miles de pesos en intereses y comisiones."
+            },
+            {
+              title: "¿Qué es una 'Reestructura de Crédito' bancaria?",
+              desc: "Opciones de negociación ante dificultades financieras:",
+              options: [
+                "Un acuerdo formal con el banco para ajustar plazo y tasa fija a un pago mensual alcanzable",
+                "Dejar de pagar y cambiar de número telefónico",
+                "Pedir otro préstamo más caro para tapar el anterior",
+                "Cancelar la cuenta bancaria sin avisar"
+              ],
+              correct: 0,
+              explanation: "Reestructurar permite conservar tu reputación financiera pactando cuotas alcanzables y acordes a tu flujo de efectivo actual."
+            },
+            {
+              title: "¿Qué consecuencia negativa tiene aceptar una 'Quita' agresiva de una deuda?",
+              desc: "Impacto en Buró de Crédito:",
+              options: [
+                "El banco te otorga un premio por liquidar antes",
+                "Deja una marca de quebranto en Buró de Crédito que dificultará nuevos créditos por años",
+                "No tiene ningún impacto negativo en tu historial crediticio",
+                "Te exenta de pagar impuestos federales"
+              ],
+              correct: 1,
+              explanation: "La quita perdona una parte del saldo, pero queda registrado en Buró que no cumpliste el 100% de tu compromiso crediticio."
+            },
+            {
+              title: "¿Cuál es el momento idóneo para acercarte al banco a negociar tu crédito?",
+              desc: "Momento óptimo de negociación preventiva:",
+              options: [
+                "Antes de caer en impago o en cuanto anticipes que tu flujo no alcanzará para la cuota",
+                "Después de 2 años de no pagar nada",
+                "Cuando el expediente ya fue enviado a un despacho judicial de cobranza",
+                "Nunca, porque los bancos jamás negocian"
+              ],
+              correct: 0,
+              explanation: "Los bancos ofrecen mejores condiciones y planes de alivio a clientes que negocian de forma preventiva antes de entrar a cartera vencida."
+            },
+            {
+              title: "¿Cuál es la función principal de los seguros en tu blindaje patrimonial?",
+              desc: "Protección integral contra contingencias mayores:",
+              options: [
+                "Generar rendimientos mensuales garantizados",
+                "Transferir riesgos catastróficos a una aseguradora para evitar que una emergencia quiebre tus finanzas",
+                "Reemplazar tu fondo de emergencia de liquidez diaria",
+                "Evitar tener que hacer un presupuesto mensual"
+              ],
+              correct: 1,
+              explanation: "Los seguros blindan el patrimonio: absorben los costos devastadores de siniestros mayores que de otro modo destruirían años de ahorro."
+            }
+          ]
         },
         body: `<p>Aprende a negociar con instituciones financieras para bajar tu tasa de interés, consolidar deudas caras y cancelar seguros innecesarios.</p>
                <ul>
@@ -1070,16 +1353,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "La magia del interés compuesto explicada para todos", desc: "Cómo Albert Einstein llamó al interés compuesto la octava maravilla del mundo y cómo activarlo.", duration: "27 min" },
         book: { title: "Inversionista de a Pie", author: "Omar Educación Financiera", desc: "Guía paso a paso para abrir cuenta en CETESdirecto, SOFIPOs y Casas de Bolsa reguladas en México." },
         exercise: {
-          title: "Si inviertes $10,000 MXN en CETES al 11% anual reinvirtiendo intereses cada mes, ¿qué fenómeno estás activando?",
-          desc: "Selecciona el principio financiero que acelera tu patrimonio:",
-          options: [
-            "Devaluación del capital",
-            "Interés compuesto (ganar intereses sobre intereses)",
-            "Especulación bursátil",
-            "Pérdida por comisiones bancarias"
-          ],
-          correct: 1,
-          explanation: "¡Excelente! La reinversión periódica genera crecimiento exponencial porque cada nuevo periodo los intereses ganados también rinden."
+          questions: [
+            {
+              title: "¿Qué son los CETES y qué institución respalda su pago en México?",
+              desc: "Seguridad y regulación de la inversión:",
+              options: [
+                "Acciones de empresas privadas mexicanas de reciente creación",
+                "Certificados de la Tesorería emitidos y respaldados por el Gobierno Federal de México",
+                "Pagarés bancarios emitidos por casas de cambio no supervisadas",
+                "Criptomonedas respaldadas por oro físico"
+              ],
+              correct: 1,
+              explanation: "Los CETES son deuda gubernamental respaldada por la SHCP y Banxico, catalogados como el activo con menor riesgo crediticio del país."
+            },
+            {
+              title: "Si inviertes $10,000 MXN en CETES al 11% anual reinvirtiendo intereses, ¿qué fenómeno activas?",
+              desc: "Principio financiero de aceleración patrimonial:",
+              options: [
+                "Devaluación del capital inicial",
+                "Interés compuesto (ganar rendimientos sobre los rendimientos acumulados)",
+                "Especulación bursátil de alto riesgo",
+                "Pérdida por comisiones bancarias obligatorias"
+              ],
+              correct: 1,
+              explanation: "La reinversión periódica genera crecimiento exponencial porque cada nuevo periodo los intereses ganados también rinden."
+            },
+            {
+              title: "¿Cuál es la diferencia principal entre invertir en Bonddia vs CETES a plazo fijo (ej. 1 año)?",
+              desc: "Criterio de liquidez y horizonte temporal:",
+              options: [
+                "Bonddia tiene liquidez diaria en días hábiles; CETES a plazo retiene el capital hasta su vencimiento fijando la tasa",
+                "Bonddia solo permite invertir en moneda extranjera",
+                "CETES a plazo tiene mayor riesgo de quiebra que Bonddia",
+                "No existe ninguna diferencia operativa entre ambos"
+              ],
+              correct: 0,
+              explanation: "Bonddia te permite retirar tu dinero de lunes a viernes antes de la 1:00 PM, mientras que CETES a plazo bloquea la tasa durante todo el periodo acordado."
+            },
+            {
+              title: "¿En qué consiste la técnica DCA (Dollar Cost Averaging) aplicada a la inversión?",
+              desc: "Estrategia para invertir con disciplina:",
+              options: [
+                "Invertir todo el capital en un solo día del año",
+                "Aportar periódicamente una cantidad fija sin preocuparte por los vaivenes temporales del mercado",
+                "Comprar únicamente divisas en efectivo físico",
+                "Vender todo cada vez que las noticias anuncien bajas en el mercado"
+              ],
+              correct: 1,
+              explanation: "El DCA promedia tu precio de adquisición y elimina el sesgo emocional de intentar anticipar el mercado."
+            },
+            {
+              title: "¿Qué comisión cobra la plataforma oficial cetesdirecto.com por administrar tu inversión?",
+              desc: "Costos de intermediación en México:",
+              options: [
+                "5% sobre el rendimiento bruto generado",
+                "0% de comisiones por apertura, administración o custodia",
+                "Una cuota fija de $150 MXN mensuales",
+                "10% sobre cada retiro bancario"
+              ],
+              correct: 1,
+              explanation: "Cetesdirecto fue creada por el Gobierno Federal operada por Nafin sin intermediarios ni comisiones para el inversionista."
+            }
+          ]
         },
         body: `<p>Aprende a poner tu dinero a trabajar en el instrumento más seguro de México: Valores gubernamentales regulados por BANXICO y SHCP.</p>
                <ul>
@@ -1143,16 +1478,68 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: "La Regla del 4% y la Filosofía FIRE", desc: "Cómo calcular el monto exacto para vivir de tus rentas e inversiones sin depender de un jefe.", duration: "30 min" },
         book: { title: "El Pequeño Libro para Invertir con Sentido Común", author: "John C. Bogle", desc: "La obra maestra del fundador de Vanguard sobre invertir en el índice S&P 500 a bajo costo.", duration: "300 pág." },
         exercise: {
-          title: "Según la Regla del 4%, ¿cuánto necesitas acumular para retirarte si gastas $300,000 MXN al año?",
-          desc: "Aplica la fórmula: Gasto Anual x 25 = Patrimonio de Libertad:",
-          options: [
-            "$1,000,000 MXN",
-            "$7,500,000 MXN invertidos en portafolio diversificado global",
-            "$500,000 MXN",
-            "$50,000,000 MXN"
-          ],
-          correct: 1,
-          explanation: "¡Exacto! $300,000 x 25 = $7,500,000 MXN. Retirar el 4% anual ($300k) ajustado a inflación preserva el capital indefinidamente."
+          questions: [
+            {
+              title: "Según la Regla del 4% (Estudio Trinity), ¿cuánto necesitas acumular para retirarte si gastas $300,000 MXN al año?",
+              desc: "Aplica la fórmula: Gasto Anual x 25 = Patrimonio de Libertad:",
+              options: [
+                "$1,000,000 MXN",
+                "$7,500,000 MXN invertidos en portafolio diversificado global",
+                "$500,000 MXN",
+                "$50,000,000 MXN"
+              ],
+              correct: 1,
+              explanation: "$300,000 x 25 = $7,500,000 MXN. Retirar el 4% anual ($300k) ajustado a inflación preserva el capital indefinidamente."
+            },
+            {
+              title: "¿Qué es un ETF (Exchange Traded Fund) indexado y qué ventaja ofrece al inversionista?",
+              desc: "Diversificación y bajo costo:",
+              options: [
+                "Un préstamo personal bancario de alto rendimiento",
+                "Un fondo cotizado que replica un índice bursátil (como el S&P 500), otorgando diversificación instantánea a muy bajo costo",
+                "Un seguro de vida obligatorio con prima no deducible",
+                "Una cuenta de ahorro que no genera rendimientos"
+              ],
+              correct: 1,
+              explanation: "Con un solo título de un ETF indexado inviertes en cientos de las empresas más rentables del mundo, reduciendo el riesgo a costo mínimo."
+            },
+            {
+              title: "¿Qué define verdaderamente el estado de 'Libertad Financiera'?",
+              desc: "Objetivo final del programa educativo:",
+              options: [
+                "Tener un empleo de alta jerarquía con horario de 12 horas diarias",
+                "Tus ingresos pasivos y rendimientos cubren el 100% de tus gastos sin depender de un empleo tradicional",
+                "Tener muchas tarjetas de crédito con límites elevados",
+                "Guardar todo el dinero en efectivo bajo custodia personal"
+              ],
+              correct: 1,
+              explanation: "Libertad financiera es soberanía sobre tu tiempo: tu capital trabaja para ti y no tú para pagar cuentas."
+            },
+            {
+              title: "¿Por qué la inversión indexada pasiva suele superar al 'trading activo' a largo plazo?",
+              desc: "Evidencia histórica de los mercados:",
+              options: [
+                "Porque requiere estar pegado a la pantalla comprando y vendiendo a diario",
+                "Históricamente más del 85% de los fondos activos no logran superar al índice de mercado tras comisiones e impuestos",
+                "Porque duplica tu dinero de un mes a otro garantizado",
+                "Porque no tiene ningún tipo de volatilidad temporal"
+              ],
+              correct: 1,
+              explanation: "La evidencia demuestra que la inversión pasiva y paciente en índices supera a la gran mayoría de gestores y traders profesionales a lo largo del tiempo."
+            },
+            {
+              title: "¿Cuál es el principal enemigo del inversionista a largo plazo según John Bogle?",
+              desc: "Factores que destruyen el interés compuesto:",
+              options: [
+                "Las altas comisiones de intermediación y las reacciones emocionales impulsivas ante la volatilidad",
+                "La diversificación en muchas empresas globales",
+                "Reinvertir los dividendos periódicamente",
+                "Empezar a invertir a temprana edad"
+              ],
+              correct: 0,
+              explanation: "Los costos excesivos drenan el rendimiento compuesto, y el pánico en las caídas temporales del mercado lleva a vender en el peor momento."
+            }
+          ]
         },
         body: `<p>La estrategia definitiva para inversores a largo plazo: Diversificación global a través de fondos indexados (ETFs como VOO, IVVpeso, VT).</p>
                <ul>
@@ -1164,6 +1551,64 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
     };
 
     function buildLesson(cfg) {
+      const qs = Array.isArray(cfg.questions) && cfg.questions.length ? cfg.questions : [
+        {
+          title: cfg.exerciseTitle,
+          desc: 'Selecciona la respuesta correcta:',
+          options: cfg.options,
+          correct: cfg.correct,
+          explanation: cfg.explanation
+        },
+        {
+          title: '¿Cuál es el beneficio directo de dominar ' + cfg.title.toLowerCase() + '?',
+          desc: 'Aplica el concepto principal de esta lección:',
+          options: [
+            'Evitar decisiones impulsivas y proteger tu estabilidad económica',
+            'Delegar tus decisiones financieras en terceros sin supervisión',
+            'Gastar todo el ingreso disponible en la primera semana del mes',
+            'Suspender el registro de tus gastos'
+          ],
+          correct: 0,
+          explanation: 'Comprender este principio fortalece tu criterio para tomar decisiones informadas y proteger tu dinero.'
+        },
+        {
+          title: '¿Qué error frecuente debe evitarse al poner en práctica este tema?',
+          desc: 'Identifica la práctica contraria a la salud financiera:',
+          options: [
+            'Documentar por escrito tus movimientos y metas',
+            'Actuar por impulso sin revisar tus números reales',
+            'Revisar periódicamente tus avances',
+            'Comparar alternativas antes de comprometer recursos'
+          ],
+          correct: 1,
+          explanation: 'La improvisación y la falta de registro son los principales detonantes de fugas y desequilibrio financiero.'
+        },
+        {
+          title: 'En tu plan financiero a largo plazo, ¿cómo impacta la constancia en este aspecto?',
+          desc: 'Evalúa la importancia del hábito:',
+          options: [
+            'Genera resultados acumulativos que multiplican tu tranquilidad y patrimonio',
+            'No tiene ningún impacto si los montos iniciales son moderados',
+            'Solo funciona si se cuenta con ingresos extraordinarios',
+            'Aumenta el estrés y reduce la capacidad de decisión'
+          ],
+          correct: 0,
+          explanation: 'La disciplina sostenida en pequeños hábitos produce transformaciones patrimoniales profundas en el tiempo.'
+        },
+        {
+          title: '¿Cuál es la primera acción recomendada tras finalizar esta lección?',
+          desc: 'Paso práctico de implementación inmediata:',
+          options: [
+            'Postergar cualquier ajuste hasta el próximo año',
+            'Auditar tu situación actual y establecer una meta concreta para esta semana',
+            'Solicitar un crédito adicional sin plan de pago',
+            'Descartar lo aprendido si no se tienen deudas urgentes'
+          ],
+          correct: 1,
+          explanation: 'El aprendizaje se consolida cuando lo llevas a la práctica con una acción inmediata en tu día a día.'
+        }
+      ];
+
       return {
         title: cfg.id + '. ' + cfg.title,
         tag: 'Lección ' + (((cfg.id - 1) % 8) + 1) + ' de 8 (' + cfg.unit + ')',
@@ -1173,13 +1618,19 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         audio: { title: cfg.audio, desc: 'Episodio complementario de esta lección.', duration: '18 min' },
         book: { title: cfg.book, author: cfg.author, desc: 'Lectura recomendada para profundizar en el tema.' },
         exercise: {
-          title: cfg.exerciseTitle,
-          desc: 'Selecciona la respuesta correcta:',
-          options: cfg.options,
-          correct: cfg.correct,
-          explanation: cfg.explanation
+          questions: qs
         },
-        body: '<p>' + cfg.explanation + '</p><ul><li><strong>Concepto clave:</strong> ' + cfg.title + '.</li><li><strong>Aplicación práctica:</strong> registra un ejemplo real de tu semana.</li><li><strong>Retroalimentación:</strong> ' + cfg.explanation + '</li></ul>'
+                body: '<p><strong>Resumen ejecutivo.</strong> ' + cfg.explanation + '</p>' +
+              '<p>Esta lección aborda <strong>' + cfg.title + '</strong> dentro de ' + cfg.unit + '. El objetivo es comprender el concepto, identificar su aplicación en la vida cotidiana y tomar decisiones financieras con mayor criterio.</p>' +
+              '<h3>Conceptos clave</h3><ul>' +
+              '<li><strong>Definición:</strong> ' + cfg.explanation + '</li>' +
+              '<li><strong>Relevancia:</strong> Dominar este tema permite mejorar la organización financiera y reducir decisiones impulsivas.</li>' +
+              '<li><strong>Enfoque práctico:</strong> Analiza tu situación actual y aplica el concepto con un ejemplo real.</li></ul>' +
+              '<h3>Aplicación recomendada</h3><ul>' +
+              '<li>Identifica una situación personal relacionada con el tema.</li>' +
+              '<li>Define una acción concreta que puedas realizar esta semana.</li>' +
+              '<li>Evalúa el resultado y ajusta tu decisión con base en lo aprendido.</li></ul>' +
+              '<h3>Cierre</h3><p>La constancia en la aplicación de estos principios fortalece hábitos financieros sólidos y favorece un progreso sostenido.</p>'
       };
     }
 
@@ -1529,91 +1980,314 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       });
     }
 
-    let selectedOptionIndex = null;
+        let exerciseState = { steps: [], step: 0, score: 0, selected: null, answered: false };
+    let audioTimerInterval = null; let audioElapsedSec = 0; let audioTotalSec = 0;
+
+    function getExerciseSteps(data) {
+      const ex = data && data.exercise;
+      if (!ex) return [];
+      if (Array.isArray(ex.questions) && ex.questions.length) {
+        return ex.questions.map(q => ({
+          title: q.title || ex.title,
+          desc: q.desc || 'Selecciona la opción correcta:',
+          options: q.options || [],
+          correct: q.correct,
+          explanation: q.explanation || ex.explanation || ''
+        }));
+      }
+      return [{
+        title: ex.title || 'Ejercicio práctico',
+        desc: ex.desc || 'Selecciona la opción correcta:',
+        options: ex.options || [],
+        correct: ex.correct,
+        explanation: ex.explanation || ''
+      }];
+    }
+
+    function renderExerciseForLesson(data) {
+      exerciseState = {
+        steps: getExerciseSteps(data),
+        step: 0,
+        score: 0,
+        answers: {},
+        selected: null,
+        answered: false
+      };
+      renderExerciseStep();
+    }
+
+    function renderExerciseStep() {
+      const steps = exerciseState.steps;
+      const total = steps.length || 1;
+      const step = steps[exerciseState.step];
+      const feedback = document.getElementById('exerciseFeedback');
+      const optsWrap = document.getElementById('exerciseOptionsContainer');
+      const btnPrev = document.getElementById('btnPrevExercise');
+      const btnNext = document.getElementById('btnNextExercise');
+      const btnRetry = document.getElementById('btnRetryExercise');
+      if (!step) return;
+
+      const prev = exerciseState.answers[exerciseState.step];
+      exerciseState.selected = prev ? prev.selected : null;
+      exerciseState.answered = !!prev;
+
+      // El título principal debe ser la pregunta real (step.title), y la descripción el subtítulo/instrucción
+      const questionTitle = step.title || step.desc || 'Ejercicio práctico';
+      const questionDesc = (step.title && step.desc && step.desc !== step.title) ? step.desc : '';
+
+      document.getElementById('exerciseTitle').textContent = questionTitle;
+      document.getElementById('exerciseDesc').textContent = questionDesc;
+
+      const stepLabel = document.getElementById('exerciseStepLabel');
+      if (stepLabel) {
+        if (total > 1) {
+          stepLabel.style.display = 'inline-block';
+          stepLabel.textContent = 'Pregunta ' + (exerciseState.step + 1) + ' de ' + total;
+        } else {
+          stepLabel.style.display = 'none';
+        }
+      }
+
+      document.getElementById('exerciseScoreLabel').textContent = exerciseState.score + ' pts';
+
+      const progressPct = prev ? Math.round(((exerciseState.step + 1) / total) * 100) : Math.round((exerciseState.step / total) * 100);
+      document.getElementById('exerciseProgressFill').style.width = progressPct + '%';
+
+      optsWrap.innerHTML = step.options.map((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        return '<button type="button" class="exercise-option" data-idx="' + idx + '" onclick="selectExerciseOption(' + idx + ')">' +
+          '<span class="exercise-option-letter">' + letter + '</span><span>' + opt + '</span>' +
+        '</button>';
+      }).join('');
+
+      feedback.style.display = 'none';
+      feedback.className = 'exercise-feedback';
+      feedback.innerHTML = '';
+
+      const isLast = exerciseState.step >= total - 1;
+
+      if (btnPrev) {
+        btnPrev.style.display = total > 1 ? 'inline-flex' : 'none';
+        btnPrev.disabled = (exerciseState.step === 0);
+        btnPrev.style.opacity = (exerciseState.step === 0) ? '0.45' : '1';
+        btnPrev.style.cursor = (exerciseState.step === 0) ? 'not-allowed' : 'pointer';
+        btnPrev.innerHTML = '← Atrás';
+      }
+      if (btnNext) {
+        if (total > 1) {
+          btnNext.style.display = 'inline-flex';
+          const canContinue = !!prev;
+          btnNext.disabled = !canContinue;
+          btnNext.style.opacity = canContinue ? '1' : '0.45';
+          btnNext.style.cursor = canContinue ? 'pointer' : 'not-allowed';
+          if (isLast) {
+            btnNext.innerHTML = '<i class="fi fi-sr-check-circle"></i> Finalizar Ejercicio';
+            btnNext.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            btnNext.style.boxShadow = '0 8px 18px rgba(16,185,129,.28)';
+          } else {
+            btnNext.innerHTML = 'Continuar →';
+            btnNext.style.background = 'linear-gradient(135deg, #0ea5e9, #2563eb)';
+            btnNext.style.boxShadow = '0 8px 18px rgba(37,99,235,.28)';
+          }
+        } else {
+          btnNext.style.display = 'none';
+        }
+      }
+      if (btnRetry) {
+        btnRetry.style.display = prev ? 'inline-flex' : 'none';
+      }
+
+      if (prev) {
+        document.querySelectorAll('.exercise-option').forEach((el, idx) => {
+          if (idx === step.correct) el.classList.add('correct');
+          if (idx === prev.selected && !prev.correct) el.classList.add('incorrect');
+          el.disabled = true;
+        });
+        feedback.style.display = 'block';
+        feedback.className = 'exercise-feedback ' + (prev.correct ? 'is-good' : 'is-bad');
+        const cleanExp = String(step.explanation || '').replace(/^[¡!]?\s*(Correcto|Exacto|Excelente|Muy bien|Perfecto|Genial|Así es)[.!]?\s*/i, '').trim();
+        feedback.innerHTML = (prev.correct
+          ? '<i class="fi fi-sr-check-circle" style="color:#10b981; margin-right:6px;"></i><strong>¡Correcto!</strong> ' + (cleanExp || step.explanation)
+          : '<i class="fi fi-sr-cross-circle" style="color:#ef4444; margin-right:6px;"></i><strong>Respuesta incorrecta.</strong> ' + (cleanExp || step.explanation || 'La respuesta correcta está resaltada en verde.'))
+          + (isLast ? '<div style="margin-top:8px; font-weight:700; color:var(--verde-principal);"><i class="fi fi-sr-sparkles"></i> Has completado esta actividad práctica (+ ' + exerciseState.score + ' pts).</div>' : '');
+
+        if (isLast) document.getElementById('exerciseProgressFill').style.width = '100%';
+      }
+    }
+
     function selectExerciseOption(index) {
-      selectedOptionIndex = index;
-      const opts = document.querySelectorAll('.exercise-option');
-      opts.forEach((el, idx) => {
-        if (idx === index) el.classList.add('selected');
-        else el.classList.remove('selected');
-      });
-      document.getElementById('exerciseFeedback').style.display = 'none';
+      if (exerciseState.answered) return;
+      exerciseState.selected = index;
+      checkExercise();
     }
 
     function checkExercise() {
-      const data = lessonsData[currentLesson];
-      if (!data || !data.exercise) return;
+      const step = exerciseState.steps[exerciseState.step];
       const feedback = document.getElementById('exerciseFeedback');
-      if (selectedOptionIndex === null) {
+      if (!step) return;
+      if (exerciseState.selected === null) {
         feedback.style.display = 'block';
-        feedback.style.background = '#fef2f2';
-        feedback.style.color = '#b91c1c';
-        feedback.innerHTML = '<i class="fi fi-rr-exclamation"></i> Por favor selecciona una opción antes de comprobar.';
+        feedback.className = 'exercise-feedback is-warn';
+        feedback.innerHTML = '<strong>Selecciona una opción</strong> antes de comprobar.';
         return;
       }
-      feedback.style.display = 'block';
-      if (selectedOptionIndex === data.exercise.correct) {
-        feedback.style.background = '#ecfdf5';
-        feedback.style.color = '#047857';
-        feedback.innerHTML = '<i class="fi fi-sr-sparkles" style="color:#f59e0b;"></i> ' + data.exercise.explanation + '<br><strong>+50 Puntos ganados en tu progreso.</strong>';
+      const correct = exerciseState.selected === step.correct;
+      exerciseState.answered = true;
+      if (!exerciseState.answers[exerciseState.step]) {
+        exerciseState.answers[exerciseState.step] = { selected: exerciseState.selected, correct };
+        if (correct) exerciseState.score += 50;
+      }
+      renderExerciseStep();
+    }
+
+    function nextExerciseStep() {
+      if (exerciseState.step < exerciseState.steps.length - 1) {
+        exerciseState.step += 1;
+        renderExerciseStep();
       } else {
-        feedback.style.background = '#fffbeb';
-        feedback.style.color = '#b45309';
-        feedback.innerHTML = '<i class="fi fi-sr-cross-circle" style="color:#ef4444;"></i> Esa no es la respuesta correcta. Revisa el video o el resumen teórico e inténtalo de nuevo.';
+        finishExercise();
       }
     }
 
-    function togglePlayAudioDemo(btn) {
+    function finishExercise() {
+      const steps = exerciseState.steps;
+      const total = steps.length || 5;
+      let correctCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (exerciseState.answers[i] && exerciseState.answers[i].correct) {
+          correctCount++;
+        }
+      }
+
+      try {
+        localStorage.setItem('exercise_completed_' + currentLesson, 'true');
+      } catch(e) {}
+
+      exerciseState.completed = true;
+      renderExerciseCompletedView(correctCount, total);
+    }
+
+    function renderExerciseCompletedView(correctCount, total) {
+      document.getElementById('exerciseTitle').textContent = '¡Actividad Práctica Concluida!';
+      document.getElementById('exerciseDesc').textContent = 'Has respondido las ' + total + ' preguntas de esta lección.';
+      document.getElementById('exerciseProgressFill').style.width = '100%';
+      const stepLabel = document.getElementById('exerciseStepLabel');
+      if (stepLabel) {
+        stepLabel.style.display = 'inline-block';
+        stepLabel.textContent = total + '/' + total;
+      }
+      document.getElementById('exerciseScoreLabel').textContent = exerciseState.score + ' pts';
+
+      const feedback = document.getElementById('exerciseFeedback');
+      if (feedback) feedback.style.display = 'none';
+
+      const isPerfect = (correctCount === total);
+      const pct = Math.round((correctCount / total) * 100);
+
+      const optsWrap = document.getElementById('exerciseOptionsContainer');
+      optsWrap.innerHTML = `
+        <div style="text-align:center; padding:32px 20px; background:linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%); border-radius:18px; border:2px solid #86efac; margin:10px 0 20px;">
+          <div style="width:74px; height:74px; margin:0 auto 16px; border-radius:50%; background:linear-gradient(135deg, #10b981, #059669); display:grid; place-items:center; color:#fff; font-size:36px; box-shadow:0 10px 24px rgba(16,185,129,.35);">
+            <i class="fi fi-sr-trophy"></i>
+          </div>
+          <h3 style="font-size:22px; font-weight:800; color:#064e3b; margin:0 0 6px;">
+            ${isPerfect ? '¡Puntaje Perfecto! 🌟' : '¡Excelente Trabajo! 👏'}
+          </h3>
+          <p style="font-size:15px; color:#047857; margin:0 0 20px;">
+            ${isPerfect ? 'Has dominado al 100% los conceptos de esta lección.' : 'Has completado todas las preguntas de evaluación práctica.'}
+          </p>
+
+          <div style="display:inline-flex; align-items:center; justify-content:center; gap:24px; background:#fff; padding:16px 32px; border-radius:16px; border:1px solid #d1fae5; box-shadow:0 6px 16px rgba(0,0,0,0.06); margin-bottom:24px; flex-wrap:wrap;">
+            <div style="text-align:center;">
+              <div style="font-size:26px; font-weight:800; color:#10b981;">${correctCount} / ${total}</div>
+              <div style="font-size:13px; color:#64748b; font-weight:600;">Aciertos (${pct}%)</div>
+            </div>
+            <div style="width:1px; height:36px; background:#cbd5e1;"></div>
+            <div style="text-align:center;">
+              <div style="font-size:26px; font-weight:800; color:#f59e0b;">+${exerciseState.score} pts</div>
+              <div style="font-size:13px; color:#64748b; font-weight:600;">Puntaje obtenido</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" onclick="switchLessonTab('video')" class="exercise-btn" style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; border:none; padding:12px 22px; border-radius:12px; font-weight:700; font-size:14.5px; box-shadow:0 8px 18px rgba(16,185,129,.25); cursor:pointer;">
+              <i class="fi fi-rr-play-alt"></i> Volver a la clase
+            </button>
+            <button type="button" onclick="reviewExerciseAnswers()" class="exercise-btn" style="background:#f8fafc; color:#334155; border:1.5px solid #cbd5e1; padding:12px 20px; border-radius:12px; font-weight:700; font-size:14.5px; cursor:pointer;">
+              <i class="fi fi-rr-eye"></i> Revisar respuestas
+            </button>
+            <button type="button" onclick="retryExercise()" class="exercise-btn" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; padding:12px 20px; border-radius:12px; font-weight:700; font-size:14.5px; cursor:pointer;">
+              <i class="fi fi-rr-refresh"></i> Reintentar
+            </button>
+          </div>
+        </div>
+      `;
+
+      const btnPrev = document.getElementById('btnPrevExercise');
+      const btnNext = document.getElementById('btnNextExercise');
+      const btnRetry = document.getElementById('btnRetryExercise');
+      if (btnPrev) btnPrev.style.display = 'none';
+      if (btnNext) btnNext.style.display = 'none';
+      if (btnRetry) btnRetry.style.display = 'none';
+    }
+
+    function reviewExerciseAnswers() {
+      exerciseState.completed = false;
+      exerciseState.step = 0;
+      renderExerciseStep();
+    }
+
+    function prevExerciseStep() {
+      if (exerciseState.step > 0) {
+        exerciseState.step -= 1;
+        renderExerciseStep();
+      }
+    }
+
+    function retryExercise() {
+      renderExerciseForLesson(lessonsData[currentLesson]);
+    }
+    function parseAudioDuration(text) { const m = String(text || '').match(/(\d+)/); return Math.max(60, (m ? parseInt(m[1], 10) : 18) * 60); }
+    function formatAudioTime(sec) { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h > 0 ? String(h).padStart(2,'0') + ':' : '') + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
+    function renderAudioTime() { const el = document.getElementById('audioTimeDisplay'); if (el) el.innerHTML = '<i class="fi fi-rr-clock"></i> ' + formatAudioTime(audioElapsedSec) + ' / ' + formatAudioTime(audioTotalSec); }
+    function stopAudioTimer(reset) { if (audioTimerInterval) { clearInterval(audioTimerInterval); audioTimerInterval = null; } if (reset) audioElapsedSec = 0; renderAudioTime(); }
+    function startAudioTimer() { stopAudioTimer(false); if (!audioTotalSec) audioTotalSec = parseAudioDuration(document.getElementById('audioDuration')?.textContent); renderAudioTime(); audioTimerInterval = setInterval(() => { audioElapsedSec += 1; if (audioElapsedSec >= audioTotalSec) { audioElapsedSec = audioTotalSec; renderAudioTime(); stopAudioTimer(false); togglePlayAudioDemo(document.getElementById('btnPlayAudio'), true); return; } renderAudioTime(); }, 1000); }
+    function resetAudioForLesson() { window.audioDemoActive = false; const btn = document.getElementById('btnPlayAudio'); if (btn) { btn.innerHTML = '<i class="fi fi-rr-play"></i> Reproducir episodio'; btn.style.background = 'var(--verde-claro)'; } if ('speechSynthesis' in window) window.speechSynthesis.cancel(); audioTotalSec = parseAudioDuration(document.getElementById('audioDuration')?.textContent); stopAudioTimer(true); }
+    function togglePlayAudioDemo(btn, ended) {
+      btn = btn || document.getElementById('btnPlayAudio');
+      if (ended) { window.audioDemoActive = false; if (btn) { btn.innerHTML = '<i class="fi fi-rr-play"></i> Reproducir episodio'; btn.style.background = 'var(--verde-claro)'; } if ('speechSynthesis' in window) window.speechSynthesis.cancel(); return; }
       if (!window.audioDemoActive) {
         window.audioDemoActive = true;
-        btn.innerHTML = '<i class="fi fi-rr-pause"></i> Pausar episodio';
-        btn.style.background = '#e11d48';
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const title = document.getElementById('audioTitle').textContent;
-          const desc = document.getElementById('audioDesc').textContent;
-          const utter = new SpeechSynthesisUtterance('Reproduciendo episodio: ' + title + '. ' + desc);
-          utter.lang = 'es-MX';
-          window.speechSynthesis.speak(utter);
-        }
+        if (btn) { btn.innerHTML = '<i class="fi fi-rr-pause"></i> Pausar episodio'; btn.style.background = '#e11d48'; }
+        startAudioTimer();
+        if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const title = document.getElementById('audioTitle').textContent; const desc = document.getElementById('audioDesc').textContent; const utter = new SpeechSynthesisUtterance('Reproduciendo episodio: ' + title + '. ' + desc); utter.lang = 'es-MX'; window.speechSynthesis.speak(utter); }
       } else {
         window.audioDemoActive = false;
-        btn.innerHTML = '<i class="fi fi-rr-play"></i> Reproducir episodio';
-        btn.style.background = 'var(--verde-claro)';
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
+        if (btn) { btn.innerHTML = '<i class="fi fi-rr-play"></i> Reproducir episodio'; btn.style.background = 'var(--verde-claro)'; }
+        stopAudioTimer(false);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       }
     }
 
-    function downloadBookDemo() {
-      const title = (document.getElementById('bookTitle') && document.getElementById('bookTitle').textContent) || 'Guia-Financiera';
-      const author = (document.getElementById('bookAuthor') && document.getElementById('bookAuthor').textContent) || 'Educación Financiera';
-      
-      const content = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + title + '<' + '/title>' +
-        '<style>body{font-family:sans-serif;padding:40px;color:#1e293b;line-height:1.6;}h1{color:#00703C;}h2{color:#06402d;}ul{margin-bottom:20px;}li{margin-bottom:8px;}</style><' + '/head>' +
-        '<body><h1>' + title + '<' + '/h1><h3>' + author + ' - Guía Oficial de Aprendizaje<' + '/h3>' +
-        '<hr><p>Esta es la síntesis de estudio para el programa académico de Educación Financiera.<' + '/p>' +
-        '<h2>5 Principios Clave:<' + '/h2><ul>' +
-        '<li><strong>1. Diagnóstico de tu dinero:</strong> Conoce tu flujo neto antes de gastar.<' + '/li>' +
-        '<li><strong>2. Fondo de paz mental:</strong> Construye de 3 a 6 meses de gastos esenciales.<' + '/li>' +
-        '<li><strong>3. Control de deudas:</strong> Aplica el método Bola de Nieve o Avalancha.<' + '/li>' +
-        '<li><strong>4. Inversión regulada:</strong> Empieza con CETES directo y ETFs como el S&P 500.<' + '/li>' +
-        '<li><strong>5. Libertad financiera:</strong> Aplica la regla del 4% para retiro temprano.<' + '/li><' + '/ul>' +
-        '<footer style="margin-top:40px;font-size:14px;color:#64748b;">© Educación Financiera. Todos los derechos reservados.<' + '/footer>' +
-        '<' + '/body>' + '<' + '/html>';
-
-      const blob = new Blob([content], { type: 'text/html' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = title.replace(/[^a-zA-Z0-9]/g, '_') + '_Guia_Oficial.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      alert('¡Descarga iniciada! Se ha generado tu guía oficial en formato digital para consulta sin conexión.');
+        function buildBookHtml() {
+      const data = lessonsData[currentLesson] || {};
+      const title = (data.book && data.book.title) || 'Lectura de la lección';
+      const author = (data.book && data.book.author) || 'Educación Financiera';
+      const desc = (data.book && data.book.desc) || '';
+      const body = (data.body || '<p>Contenido no disponible.</p>');
+      const lessonLabel = data.tag || ('Lección ' + currentLesson);
+      return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title>' +
+        '<style>body{font-family:"Segoe UI",Arial,sans-serif;margin:0;background:#eef2f7;color:#0f172a}.wrap{max-width:920px;margin:0 auto;padding:32px 20px 48px}.card{background:#fff;border:1px solid #dbe4ee;border-radius:18px;padding:40px;box-shadow:0 10px 30px rgba(15,23,42,.06)}.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#065f46;background:#ecfdf5;border:1px solid #bbf7d0;padding:4px 10px;border-radius:999px;margin-bottom:14px}h1{color:#06402d;margin:0 0 10px;font-size:34px;line-height:1.25} .meta{color:#475569;margin:0 0 22px;font-size:14px} .meta strong{color:#1e293b}.desc{background:#f8fafc;border-left:4px solid #00703c;color:#334155;padding:14px 16px;border-radius:8px;margin:0 0 28px;line-height:1.7}.section{margin-top:28px}.section h2{font-size:18px;color:#0f172a;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}.content{font-size:16px;line-height:1.85;color:#1e293b}.content p{margin:0 0 16px}.content ul{padding-left:22px;margin:0 0 16px}.content li{margin-bottom:10px}.note{margin-top:28px;padding:14px 16px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;color:#92400e;font-size:14px;line-height:1.6}footer{margin-top:30px;padding-top:16px;border-top:1px solid #e2e8f0;color:#64748b;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}</style></head><body><div class="wrap"><article class="card">' +
+        '<span class="eyebrow">' + lessonLabel + '</span><h1>' + title + '</h1><p class="meta"><strong>Autor:</strong> ' + author + ' &nbsp;|&nbsp; <strong>Programa:</strong> Educación Financiera</p>' +
+        (desc ? '<div class="desc"><strong>Descripción:</strong> ' + desc + '</div>' : '') +
+        '<section class="section"><h2>Desarrollo de la lectura</h2><div class="content">' + body + '</div></section>' +
+        '<div class="note"><strong>Nota académica:</strong> Este material es un apoyo de estudio. Complementa la lectura con el video, el audio y el ejercicio práctico de la lección.</div>' +
+        '<footer><span>Educación Financiera</span><span>Material de apoyo académico</span></footer></article></div></body></html>';
     }
-
-    function membresiaLocalActiva() {
+    function renderBookReader() { const frame = document.getElementById('bookReaderFrame'); if (frame) frame.srcdoc = buildBookHtml(); }
+    function openBookInNewTab() { const html = buildBookHtml(); const blob = new Blob([html], { type: 'text/html;charset=utf-8' }); const url = URL.createObjectURL(blob); window.open(url, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+    function downloadBookDemo() { const data = lessonsData[currentLesson] || {}; const title = ((data.book && data.book.title) || 'Lectura').replace(/[^a-zA-Z0-9_-]+/g, '_'); const blob = new Blob([buildBookHtml()], { type: 'text/html;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = title + '_Lectura.html'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+function membresiaLocalActiva() {
       try {
         const sesion = JSON.parse(localStorage.getItem('edu_fin_session') || 'null');
         const email = (sesion && sesion.email) || <?= !empty($user['email']) ? json_encode($user['email']) : "''" ?>;
@@ -1770,22 +2444,14 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       renderVquizBar(id);
 
       // Actualizar ejercicio
-      selectedOptionIndex = null;
-      document.getElementById('exerciseFeedback').style.display = 'none';
-      if (data.exercise) {
-        document.getElementById('exerciseTitle').textContent = data.exercise.title;
-        document.getElementById('exerciseDesc').textContent = data.exercise.desc;
-        const optHtml = data.exercise.options.map((opt, idx) => {
-          return '<div class="exercise-option" onclick="selectExerciseOption(' + idx + ')"><span><i class="fi fi-rr-edit"></i></span> <span>' + opt + '</span></div>';
-        }).join('');
-        document.getElementById('exerciseOptionsContainer').innerHTML = optHtml;
-      }
+      renderExerciseForLesson(data);
 
       // Actualizar audio
       if (data.audio) {
         document.getElementById('audioTitle').textContent = data.audio.title;
         document.getElementById('audioDuration').textContent = "Duración: " + data.audio.duration;
         document.getElementById('audioDesc').textContent = data.audio.desc;
+        resetAudioForLesson();
       }
 
       // Actualizar libro
@@ -1794,6 +2460,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
         document.getElementById('bookAuthor').textContent = "Autor: " + data.book.author;
         document.getElementById('bookDesc').textContent = data.book.desc;
       }
+      renderBookReader();
 
       // Volver a la pestaña de video por defecto
       switchLessonTab('video');
@@ -1815,7 +2482,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             : '¿Listo para desbloquear la Unidad 3?';
           const finishDesc = document.getElementById('finishUnitBannerDesc');
           if (finishDesc) finishDesc.textContent = unidad === 1
-            ? 'Has terminado las 8 lecciones gratuitas. Crea tu cuenta y luego accede al pago de membresía para desbloquear la Unidad 2.'
+            ? 'Completaste la Unidad 1. Crea tu cuenta y activa tu membresía para continuar.'
             : 'Has terminado la Unidad 2. Activa tu membresía mensual para seguir con Deuda, inversión y libertad financiera.';
           const finishButton = document.getElementById('finishUnitButton');
           if (finishButton) finishButton.innerHTML = unidad === 1
@@ -1896,7 +2563,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       const stripStatus = document.getElementById('stripStatus');
       if (stripStatus) stripStatus.textContent = conAcceso
         ? 'Acceso activo: Unidad ' + unidadMax + ' (' + totalLecciones + ' lecciones)'
-        : 'Mes gratis: Unidad 1 (8 lecciones)';
+        : '';
       const stripUnit = document.getElementById('stripUnitName');
       if (stripUnit) stripUnit.textContent = conAcceso
         ? 'Unidad ' + unidadMax + ' — ' + (accesoUnidad3Activo ? 'Deuda, inversión y libertad' : 'Gastos, ahorro y tarjetas')
@@ -2082,7 +2749,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       const badge = document.getElementById('saveProgressBadge');
       if (badge) badge.textContent = esBloqueoUnidad2
         ? '🔒 Unidad 2 bloqueada'
-        : (esUnidad3 ? '🎉 Unidad 2 Completada al 100%' : '🎉 Unidad 1 Completada al 100%');
+        : (esUnidad3 ? 'Unidad 2 completada' : 'Unidad 1 completada');
       const title = document.getElementById('saveProgressTitle');
       if (title) title.textContent = esBloqueoUnidad2
         ? 'Desbloquea la Unidad 2 con tu cuenta'
@@ -2091,14 +2758,14 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       if (subtitle) subtitle.textContent = esBloqueoUnidad2
         ? 'Inicia sesión y activa tu membresía para desbloquear las 8 lecciones de Gastos, ahorro y tarjetas.'
         : (esUnidad3
-          ? 'Has terminado las 8 lecciones de la Unidad 2. Activa tu membresía para desbloquear la Unidad 3 y seguir avanzando.'
-          : 'Has terminado las 8 lecciones de tu mes de prueba gratuito. Crea tu cuenta o inicia sesión y después registra tu pago de membresía.');
+          ? 'Completaste la Unidad 2. Activa tu membresía para continuar.'
+          : 'Completaste 8 lecciones. Crea tu cuenta o inicia sesión para continuar.');
       const lessons = document.getElementById('saveProgressLessons');
-      if (lessons) lessons.innerHTML = esUnidad3 ? '<strong>16/16</strong> Lecciones vistas' : '<strong>8/8</strong> Lecciones vistas';
+      if (lessons) lessons.innerHTML = esUnidad3 ? '<strong>16/16</strong> lecciones' : '<strong>8/8</strong> lecciones';
       const foot = document.querySelector('.save-modal-foot-note');
       if (foot) foot.innerHTML = '<i class="fi fi-rr-shield-check"></i> ' + (esUnidad3
-        ? 'Tu acceso es progresivo: al activar tu membresía se desbloqueará la Unidad 3 de inmediato.'
-        : 'Tu acceso es progresivo: cada unidad requiere sesión activa y membresía pagada.');
+        ? 'Al activar la membresía se desbloquea la Unidad 3.'
+        : 'Requiere sesión y membresía activa.');
 
       const user = <?= !empty($user) ? json_encode($user) : 'null' ?>;
       const loggedSection = document.getElementById('saveProgressLoggedInSection');
@@ -2302,14 +2969,14 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
           showSaveAlert(data.message || 'Error al guardar progreso. Intenta de nuevo.', 'error');
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fi fi-rr-user-add"></i> Crear cuenta y continuar al pago →';
+            submitBtn.textContent = 'Crear cuenta y continuar';
           }
         }
       } catch (err) {
         showSaveAlert('Error de conexión con el servidor. Intenta de nuevo.', 'error');
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = '<i class="fi fi-rr-user-add"></i> Crear cuenta y continuar al pago →';
+          submitBtn.textContent = 'Crear cuenta y continuar';
         }
       }
     }

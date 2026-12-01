@@ -146,4 +146,10 @@ class AchievementModel extends Model {
 
         return $this->getUserPoints($userId);
     }
+
+    public function clearUserUnlocks(): int {
+        $stmt = $this->db->prepare("DELETE FROM logros_usuario");
+        $stmt->execute();
+        return $stmt->rowCount();
+    }
 }

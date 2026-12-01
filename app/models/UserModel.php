@@ -242,4 +242,16 @@ class UserModel extends Model {
             Logger::warning('No se pudo registrar cambio de perfil en auditoría', ['error' => $e->getMessage()]);
         }
     }
+
+    public function clearLoginLogs(): int {
+        $stmt = $this->db->prepare("DELETE FROM login_logs");
+        $stmt->execute();
+        return $stmt->rowCount();
+    }
+
+    public function clearProfileChanges(): int {
+        $stmt = $this->db->prepare("DELETE FROM cambios_perfil");
+        $stmt->execute();
+        return $stmt->rowCount();
+    }
 }

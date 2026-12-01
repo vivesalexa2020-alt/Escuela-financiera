@@ -2038,7 +2038,7 @@ function abrirEjercicioMateria(titulo, descripcion) {
               '<span><i class="fi fi-rr-shield-check"></i> 20% Ahorro e Inversión:</span>' +
               '<span id="resPresupuesto20">$3,200 MXN</span>' +
             '</div>' +
-            '<div style="font-size:13.5px; color:#64748b; margin-top:2px;">En 1 año acumulas <strong>$38,400 MXN</strong> directo a tu patrimonio personal.</div>' +
+            '<div style="font-size:13.5px; color:#64748b; margin-top:2px;" id="resPresupuestoAnual">En 1 año acumulas <strong>$38,400 MXN</strong> directo a tu patrimonio personal.</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2191,9 +2191,11 @@ function recalcularPresupuestoModal() {
   const t50 = document.getElementById('resPresupuesto50');
   const t30 = document.getElementById('resPresupuesto30');
   const t20 = document.getElementById('resPresupuesto20');
+  const tAnual = document.getElementById('resPresupuestoAnual');
   if (t50) t50.textContent = '$' + n50.toLocaleString('es-MX') + ' MXN';
   if (t30) t30.textContent = '$' + n30.toLocaleString('es-MX') + ' MXN';
   if (t20) t20.textContent = '$' + n20.toLocaleString('es-MX') + ' MXN';
+  if (tAnual) tAnual.innerHTML = 'En 1 año acumulas <strong>$' + (n20 * 12).toLocaleString('es-MX') + ' MXN</strong> directo a tu patrimonio personal.';
 }
 
 function recalcularFondoModal() {
@@ -2235,20 +2237,18 @@ function recalcularCetesModal() {
 
 function seleccionarOpcionModal(idx) {
   selectedModalOptionIdx = idx;
-  for (let i = 0; i < 4; i++) {
-    const el = document.getElementById('modalOpt' + i);
-    if (el) {
-      if (i === idx) {
-        el.style.borderColor = 'var(--btn-green)';
-        el.style.background = '#e6f7ef';
-        el.style.fontWeight = '700';
-      } else {
-        el.style.borderColor = '#d4e7de';
-        el.style.background = '#ffffff';
-        el.style.fontWeight = 'normal';
-      }
+  const opts = document.querySelectorAll('#exerciseModalOptions .exercise-option');
+  opts.forEach(function(el, i) {
+    if (i === idx) {
+      el.style.borderColor = 'var(--btn-green, #00703c)';
+      el.style.background = '#e6f7ef';
+      el.style.fontWeight = '700';
+    } else {
+      el.style.borderColor = '#d4e7de';
+      el.style.background = '#ffffff';
+      el.style.fontWeight = 'normal';
     }
-  }
+  });
   const feedbackEl = document.getElementById('exerciseModalFeedback');
   if (feedbackEl) feedbackEl.style.display = 'none';
 }

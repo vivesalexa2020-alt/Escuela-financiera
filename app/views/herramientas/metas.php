@@ -1577,29 +1577,4 @@
     </div>
   </div>
 
-  <!-- MODAL: EJERCICIOS Y CASOS PRÁCTICOS -->
-  <div class="modal-overlay" id="exercisePlayerModal" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align: left; max-width: 620px; padding: 24px; width: 95%;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; background: #e0e7ff; color: #4338ca; padding: 4px 10px; border-radius: 999px;">
-          <i class="fi fi-rr-edit"></i> ACTIVIDAD PRÁCTICA DEL MÓDULO
-        </span>
-        <button class="modal-close-btn" onclick="closeExercisePlayerModal()" style="position: static;" aria-label="Cerrar ejercicio"><i class="fi fi-rr-cross-small"></i></button>
-      </div>
-      <h3 id="exerciseModalTitle" style="font-size: 19px; margin: 0 0 6px; font-weight: 700; color: var(--gris-oscuro);">Título del Ejercicio</h3>
-      <p id="exerciseModalDesc" style="color: var(--gris-medio); font-size: 15.5px; line-height: 1.5; margin-bottom: 16px;">Instrucciones para resolver el ejercicio.</p>
 
-      <div id="exerciseModalOptions" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;"></div>
-
-      <div id="exerciseModalFeedback" style="display: none; padding: 12px 14px; border-radius: 10px; font-size: 15.5px; margin-bottom: 16px; line-height: 1.5;"></div>
-
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-        <button type="button" class="btn-cta-yellow" onclick="comprobarEjercicioModal()" style="padding: 10px 20px; font-size: 16px; font-weight: 700;">
-          Comprobar respuesta
-        </button>
-        <button type="button" onclick="closeExercisePlayerModal()" style="background: #f1f5f9; color: var(--gris-oscuro); border: 1px solid #cbd5e1; padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer;">
-          Cerrar
-        </button>
-      </div>
-    </div>
-  </div>

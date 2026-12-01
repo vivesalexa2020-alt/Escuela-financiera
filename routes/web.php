@@ -47,6 +47,11 @@ return static function (Router $router): void {
     $router->post('/admin/logros/crear',          'AdminController@createLogro');
     $router->post('/admin/logros/estado',         'AdminController@updateLogroStatus');
     $router->post('/admin/logros/eliminar',       'AdminController@deleteLogro');
+$router->post('/admin/progreso/limpiar',             'AdminController@clearProgress');
+$router->post('/admin/logros/limpiar-desbloqueos',   'AdminController@clearAchievementUnlocks');
+$router->post('/admin/auditoria/limpiar-logins',     'AdminController@clearLoginLogs');
+$router->post('/admin/auditoria/limpiar-cambios',    'AdminController@clearProfileChanges');
     $router->post('/admin/configuracion',         'AdminController@updateSettings');
     $router->post('/admin/password',              'AdminController@updatePassword');
 };
+
