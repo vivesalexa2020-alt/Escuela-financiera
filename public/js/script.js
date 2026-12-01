@@ -252,8 +252,10 @@ function openLoginModal() {
     loginMsg.textContent = '';
   }
   if (loginForm) loginForm.reset();
-  if (loginModal) loginModal.classList.add('open');
-  if (loginEmail) setTimeout(() => loginEmail.focus(), 100);
+  const modalEl = loginModal || document.getElementById('loginModal');
+  if (modalEl) modalEl.classList.add('open');
+  const emailEl = loginEmail || document.getElementById('loginEmail');
+  if (emailEl) setTimeout(() => emailEl.focus(), 100);
 }
 
 function closeLoginModal() {
@@ -506,7 +508,8 @@ const signupPasswordErr = document.getElementById('signupPasswordErr');
 const signupConfirmErr = document.getElementById('signupConfirmErr');
 
 function openSignupModal() {
-  if (PUBLIC_SETTINGS.permitir_registro === false || PUBLIC_SETTINGS.permitir_registro === '0') {
+  const settings = (typeof PUBLIC_SETTINGS !== 'undefined' && PUBLIC_SETTINGS) ? PUBLIC_SETTINGS : {};
+  if (settings.permitir_registro === false || settings.permitir_registro === '0') {
     alert('El registro de nuevas cuentas está deshabilitado temporalmente.');
     return;
   }
@@ -518,8 +521,10 @@ function openSignupModal() {
     signupMsg.textContent = '';
   }
   if (signupForm) signupForm.reset();
-  if (signupModal) signupModal.classList.add('open');
-  if (signupName) setTimeout(() => signupName.focus(), 100);
+  const modalEl = signupModal || document.getElementById('signupModal');
+  if (modalEl) modalEl.classList.add('open');
+  const nameEl = signupName || document.getElementById('signupName');
+  if (nameEl) setTimeout(() => nameEl.focus(), 100);
 }
 
 function closeSignupModal() {

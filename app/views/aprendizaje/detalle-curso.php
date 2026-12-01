@@ -482,7 +482,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             <input type="password" id="saveRegPass" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
             <span class="input-hint">Mín. 8 caracteres, mayúscula, número y símbolo.</span>
           </div>
-          <button type="submit" class="btn-submit-save" id="btnSubmitRegister">Crear cuenta y continuar</button>
+          <button type="submit" class="btn-submit-save" id="btnSubmitRegister">Crear cuenta</button>
         </form>
 
         <!-- FORMULARIO DE INICIO DE SESIÓN -->
@@ -2690,11 +2690,19 @@ function membresiaLocalActiva() {
     }
 
     async function irASuscripcionDesdeModal(unidad) {
+      const destino = 'index.php?page=suscripcion&checkout=1&unidad=' + unidad;
       if (unidad) {
         try { localStorage.setItem(STORAGE_PENDIENTE, String(unidad)); } catch (e) {}
       }
-      if (typeof guardarProgresoPendiente === 'function') await guardarProgresoPendiente();
-      window.location.href = 'index.php?page=suscripcion&checkout=1&unidad=' + unidad;
+      try {
+        if (typeof guardarProgresoPendiente === 'function') {
+          await Promise.race([
+            guardarProgresoPendiente(),
+            new Promise(function(resolver) { setTimeout(resolver, 2500); })
+          ]);
+        }
+      } catch (e) {}
+      window.location.href = destino;
     }
 
     async function continuarConUnidad2DesdeModal() {
@@ -2950,33 +2958,26 @@ function membresiaLocalActiva() {
             const modalEl = document.getElementById('saveProgressModal');
             const motivo = modalEl ? (modalEl.dataset.motivo || 'unidad2') : 'unidad2';
             const unidad = motivo === 'unidad3' ? 3 : 2;
-            await guardarProgresoPendiente();
-            if (typeof sincronizarProgresoUnidades === 'function') await sincronizarProgresoUnidades();
-            const tieneMem = (data.user && data.user.rol === 'admin') || (typeof tieneMembresiaActiva === 'function' && tieneMembresiaActiva());
             closeSaveProgressModal();
-            if (!tieneAccesoAUnidad(unidad)) {
-              if (unidad === 2 && tieneMem) {
-                desbloquearUnidad(2);
-              } else {
-                await irASuscripcionDesdeModal(unidad);
-                return;
-              }
+            if (data.user && data.user.rol === 'admin') {
+              selectLesson(unidad === 3 ? 17 : 9);
+              return;
             }
-            selectLesson(unidad === 3 ? 17 : 9);
-          }, 1400);
+            await irASuscripcionDesdeModal(unidad);
+          }, 900);
 
         } else {
           showSaveAlert(data.message || 'Error al guardar progreso. Intenta de nuevo.', 'error');
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Crear cuenta y continuar';
+            submitBtn.textContent = 'Crear cuenta';
           }
         }
       } catch (err) {
         showSaveAlert('Error de conexión con el servidor. Intenta de nuevo.', 'error');
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Crear cuenta y continuar';
+          submitBtn.textContent = 'Crear cuenta';
         }
       }
     }
