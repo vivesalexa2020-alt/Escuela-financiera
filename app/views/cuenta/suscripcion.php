@@ -7,7 +7,23 @@
 $esCheckout = !empty($esCheckout);
 $unidadCheckout = isset($unidadCheckout) ? (int)$unidadCheckout : 0;
 $pagoPendiente = !empty($pagoPendiente);
-$pagarUnidad3 = $esCheckout && $unidadCheckout === 3;
+$esRegistroNuevo = isset($_GET['registro']) && (string)$_GET['registro'] === '1';
+$unidadCheckoutValida = ($unidadCheckout >= 2 && $unidadCheckout <= 12) ? $unidadCheckout : 2;
+$nombresUnidades = [
+  2  => 'Unidad 2: Aprende a gastar y no gastar de más',
+  3  => 'Unidad 3: No pidas préstamos: sal de tus deudas',
+  4  => 'Unidad 4: Aprende a ahorrar y crea tu fondo de emergencia',
+  5  => 'Unidad 5: Crédito bancario y Buró: negocia como un experto',
+  6  => 'Unidad 6: Materiales y herramientas digitales',
+  7  => 'Unidad 7: Estrategias de inversión y renta fija',
+  8  => 'Unidad 8: Fondos indexados y renta variable',
+  9  => 'Unidad 9: Protección patrimonial e impuestos',
+  10 => 'Unidad 10: Emprendimiento y modelos de negocio',
+  11 => 'Unidad 11: Inversión inmobiliaria y FIBRAs',
+  12 => 'Unidad 12: Independencia y legado financiero',
+];
+$nombreUnidadCheckout = $nombresUnidades[$unidadCheckoutValida] ?? ('Unidad ' . $unidadCheckoutValida);
+$pagarUnidadEspecifica = $esCheckout && $unidadCheckout >= 2 && $unidadCheckout <= 12;
 $requiereLogin = $esCheckout && empty($user);
 ?>
 <?php if (!$esCheckout): ?>
@@ -56,7 +72,7 @@ $requiereLogin = $esCheckout && empty($user);
     </div>
     <div class="logged-topbar-right">
       <?php if ($esCheckout): ?>
-        <a href="index.php?page=aula&preview=1" class="btn-cta-upgrade" style="padding: 6px 14px; font-size: 15px; font-weight: 700; background: var(--amarillo-dorado); color: #06402d; border-radius: 8px; text-decoration: none;">
+        <a href="<?= !empty($user) ? 'index.php?page=aula' : 'index.php?page=aula&preview=1' ?>" class="btn-cta-upgrade" style="padding: 6px 14px; font-size: 15px; font-weight: 700; background: var(--amarillo-dorado); color: #06402d; border-radius: 8px; text-decoration: none;">
           <i class="fi fi-rr-arrow-left"></i> Volver al aula
         </a>
       <?php else: ?>
@@ -230,10 +246,15 @@ $requiereLogin = $esCheckout && empty($user);
               </button>
             </div>
           </div>
-        <?php elseif ($pagarUnidad3): ?>
+        <?php elseif ($esRegistroNuevo): ?>
+          <div class="checkout-login-gate is-ready" style="border-color:#00a86b;background:#ecfdf5;">
+            <h4><i class="fi fi-rr-credit-card"></i> ¡Cuenta creada! Paga tu membresía para continuar</h4>
+            <p>Tu cuenta ya está registrada con acceso gratuito únicamente a la Unidad 1. Para desbloquear la siguiente unidad y el resto del programa, registra tu pago aquí (el acceso se habilitará cuando sea aprobado).</p>
+          </div>
+        <?php elseif ($pagarUnidadEspecifica): ?>
           <div class="checkout-login-gate is-ready">
-            <h4><i class="fi fi-rr-credit-card"></i> Pago de la Unidad 3</h4>
-            <p>Inicia sesión completada. Registra tu pago para desbloquear Deuda, inversión y libertad financiera.</p>
+            <h4><i class="fi fi-rr-credit-card"></i> Pago de <?= htmlspecialchars($nombreUnidadCheckout) ?></h4>
+            <p>Sesión iniciada. Registra tu pago para desbloquear <?= htmlspecialchars($nombreUnidadCheckout) ?> cuando sea aprobado.</p>
           </div>
         <?php else: ?>
           <div class="checkout-login-gate is-ready">
@@ -309,14 +330,14 @@ $requiereLogin = $esCheckout && empty($user);
         <div>
           <label style="font-size:14px;font-weight:600;">Contraseña</label>
           <div class="password-field">
-            <input type="password" id="signupPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+            <input type="password" id="signupPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
           </div>
-          <span id="signupPasswordErr" style="display:none;color:#e11d48;font-size:13px;">Mínimo 6 caracteres.</span>
+          <span id="signupPasswordErr" style="display:none;color:#e11d48;font-size:13px;">Mín. 8 caracteres: solo minúsculas, números y símbolos.</span>
         </div>
         <div>
           <label style="font-size:14px;font-weight:600;">Confirmar contraseña</label>
           <div class="password-field">
-            <input type="password" id="signupConfirm" required minlength="6" placeholder="Repite tu contraseña">
+            <input type="password" id="signupConfirm" required minlength="8" placeholder="Repite tu contraseña">
           </div>
           <span id="signupConfirmErr" style="display:none;color:#e11d48;font-size:13px;">Las contraseñas no coinciden.</span>
         </div>
@@ -504,7 +525,7 @@ $requiereLogin = $esCheckout && empty($user);
 
       <div style="display: flex; gap: 12px; justify-content: space-between; align-items: center;">
         <button type="button" id="btnPlayAudioModal" onclick="toggleAudioPlayback()" class="btn-cta-yellow" style="flex: 1; padding: 12px; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          ▶️ Iniciar reproducción
+          <i class="fi fi-sr-play"></i> Iniciar reproducción
         </button>
         <button type="button" onclick="closeAudioPlayerModal()" style="background: #f1f5f9; color: var(--gris-oscuro); border: 1px solid #cbd5e1; padding: 12px 18px; border-radius: 10px; font-weight: 600; cursor: pointer;">
           Cerrar

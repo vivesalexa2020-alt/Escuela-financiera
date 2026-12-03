@@ -35,6 +35,18 @@ class PageController extends Controller {
             Logger::warning('Error consultando lecciones de la unidad gratuita', ['error' => $e->getMessage()]);
         }
 
+        $unidadesPagadas = [];
+        if (Session::userId()) {
+            try {
+                $membershipModel = new \App\Models\MembershipModel();
+                $unidadesPagadas = Session::isAdmin()
+                    ? range(2, 12)
+                    : $membershipModel->obtenerUnidadesPagadas((int)Session::userId());
+            } catch (\Throwable $e) {
+                Logger::warning('Error consultando unidades pagadas en aula', ['error' => $e->getMessage()]);
+            }
+        }
+
         $bodyClass = $esDemo ? 'demo-preview' : 'user-logged-in';
         $title = $esDemo
             ? 'Unidad 1 Gratis | Educación Financiera'
@@ -48,6 +60,7 @@ class PageController extends Controller {
                 'esDemo'           => $esDemo,
                 'cursoDemoId'      => $cursoDemoId,
                 'leccionesDemoIds' => $leccionesDemoIds,
+                'unidadesPagadas'  => $unidadesPagadas,
             ]
         );
     }

@@ -9,6 +9,207 @@ $cursoDemoId = isset($cursoDemoId) ? (int)$cursoDemoId : 1;
 $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
     ? array_values(array_map('intval', $leccionesDemoIds))
     : [];
+
+$semestresAula = [
+    1 => ['titulo' => 'Semestre 1 · Nivel Básico', 'subtitulo' => 'Unidades 1 a 4'],
+    2 => ['titulo' => 'Semestre 2 · Nivel Intermedio', 'subtitulo' => 'Unidades 5 a 8'],
+    3 => ['titulo' => 'Semestre 3 · Nivel Avanzado', 'subtitulo' => 'Unidades 9 a 12'],
+];
+
+$unidadesAula = [
+    1 => [
+        'id' => 1, 'semestre' => 1, 'icono' => 'fi-rr-book-open-cover',
+        'titulo' => 'Unidad 1: Psicología y hábitos financieros',
+        'videoUrl' => 'https://www.youtube.com/embed/WF6qLnuh4EA',
+        'book' => 'La psicología del dinero', 'author' => 'Morgan Housel',
+        'lecciones' => [
+            1 => 'Diagnóstico de tu dinero',
+            2 => 'Fugas de capital y micro-gastos hormiga',
+            3 => 'La Regla 50/30/20 simplificada',
+            4 => 'Método anti-deuda acelerado',
+            5 => 'Págate primero y colchón de emergencia',
+            6 => 'Presupuesto base cero',
+            7 => 'Aprende a ahorrar: CETES e interés compuesto',
+            8 => 'Tu libertad financiera con hábitos sólidos',
+        ],
+    ],
+    2 => [
+        'id' => 2, 'semestre' => 1, 'icono' => 'fi-rr-money-bill-wave',
+        'titulo' => 'Unidad 2: Aprende a gastar y no gastar de más',
+        'videoUrl' => 'https://www.youtube.com/embed/zA67rkRiGXI',
+        'book' => 'Tu dinero o tu vida', 'author' => 'Vicki Robin y Joe Dominguez',
+        'lecciones' => [
+            9  => 'Cómo leer tu estado de cuenta sin emociones',
+            10 => 'Gastos fijos vs variables: encuentra tu margen',
+            11 => 'Presupuesto base cero paso a paso',
+            12 => 'La regla 50/30/20 aplicada a tu ingreso real',
+            13 => 'Suscripciones y las 7 fugas invisibles de tu quincena',
+            14 => 'Compras por impulso y costo de oportunidad',
+            15 => 'Cómo negociar compras y evitar meses sin intereses',
+            16 => 'Auditoría mensual y ajuste de tu presupuesto',
+        ],
+    ],
+    3 => [
+        'id' => 3, 'semestre' => 1, 'icono' => 'fi-rr-flame',
+        'titulo' => 'Unidad 3: No pidas préstamos: sal de tus deudas',
+        'videoUrl' => 'https://www.youtube.com/embed/JGwWNGJdvx8',
+        'book' => 'The Total Money Makeover', 'author' => 'Dave Ramsey',
+        'lecciones' => [
+            17 => 'El costo real del CAT y las tasas de interés',
+            18 => 'Deuda buena vs deuda mala: criterios claros',
+            19 => 'Inventario total de deudas y diagnóstico',
+            20 => 'Método bola de nieve paso a paso',
+            21 => 'Método avalancha: ahorra en intereses',
+            22 => 'Tarjetas de crédito: paga siempre el total',
+            23 => 'Renegociación de deudas sin quitas destructivas',
+            24 => 'Vida libre de préstamos: protege tu flujo mensual',
+        ],
+    ],
+    4 => [
+        'id' => 4, 'semestre' => 1, 'icono' => 'fi-rr-shield-check',
+        'titulo' => 'Unidad 4: Aprende a ahorrar y crea tu fondo de emergencia',
+        'videoUrl' => 'https://www.youtube.com/embed/9xHOEs6WtaM',
+        'book' => 'El hombre más rico de Babilonia', 'author' => 'George S. Clason',
+        'lecciones' => [
+            25 => 'Págate primero: el principio del 10%',
+            26 => 'Cálculo exacto de tu fondo de paz mental',
+            27 => 'Liquidez vs rendimiento: dónde guardar tu fondo',
+            28 => 'Cuentas de ahorro y pagarés regulados en México',
+            29 => 'Cómo automatizar tu ahorro cada quincena',
+            30 => 'Estrategias antibloqueo para no tocar tu fondo',
+            31 => 'Cuándo usar tu fondo de emergencia y cómo reponerlo',
+            32 => 'Plan de ahorro progresivo a 6 meses',
+        ],
+    ],
+    5 => [
+        'id' => 5, 'semestre' => 2, 'icono' => 'fi-rr-credit-card',
+        'titulo' => 'Unidad 5: Crédito bancario y Buró: negocia como un experto',
+        'videoUrl' => 'https://www.youtube.com/embed/LK7qEnwi_R0',
+        'book' => 'Guía para entender tu Buró de Crédito', 'author' => 'Círculo de Crédito',
+        'lecciones' => [
+            33 => 'Cómo funciona el Buró de Crédito y tu score',
+            34 => 'Factores que suben o bajan tu puntaje crediticio',
+            35 => 'Lectura profesional de tu reporte de crédito especial',
+            36 => 'Uso estratégico de líneas de crédito y porcentaje de uso',
+            37 => 'Cómo negociar tasas, anualidades y comisiones bancarias',
+            38 => 'Consolidación y reestructura responsable de créditos',
+            39 => 'Errores, aclaraciones y prevención de fraudes',
+            40 => 'Crédito hipotecario y automotriz sin sobreendeudarte',
+        ],
+    ],
+    6 => [
+        'id' => 6, 'semestre' => 2, 'icono' => 'fi-rr-tools',
+        'titulo' => 'Unidad 6: Materiales y herramientas digitales',
+        'videoUrl' => 'https://www.youtube.com/embed/Ct8Gxo8StBU',
+        'book' => 'Excel para finanzas personales', 'author' => 'María del Carmen Ruiz',
+        'lecciones' => [
+            41 => 'Plantilla maestra de presupuesto en Excel desde cero',
+            42 => 'Google Sheets automatizado para control diario',
+            43 => 'Tablero de flujo de caja e indicadores personales',
+            44 => 'Calculadoras de amortización de deudas',
+            45 => 'Apps de finanzas personales y fintech en México',
+            46 => 'Alertas bancarias, reglas y automatización de pagos',
+            47 => 'Seguridad digital y protección de tus cuentas',
+            48 => 'Rutina semanal de 15 minutos con tu sistema digital',
+        ],
+    ],
+    7 => [
+        'id' => 7, 'semestre' => 2, 'icono' => 'fi-rr-chart-line-up',
+        'titulo' => 'Unidad 7: Estrategias de inversión y renta fija',
+        'videoUrl' => 'https://www.youtube.com/embed/hT_nvWreIhg',
+        'book' => 'Guía del inversionista en CETES Directo', 'author' => 'Gobierno de México',
+        'lecciones' => [
+            49 => 'Valor del dinero en el tiempo e inflación real',
+            50 => 'CETES Directo: cómo empezar desde $100 MXN',
+            51 => 'Plazos en CETES (28, 91, 182 y 364 días) y liquidez',
+            52 => 'BONDDIA, Bonos M y Udibonos explicados fácil',
+            53 => 'SOFIPOs y pagarés bancarios: riesgos y seguro PROSOFIPO',
+            54 => 'Interés compuesto aplicado a metas de mediano plazo',
+            55 => 'Impuestos y retenciones en instrumentos de renta fija',
+            56 => 'Escalera de vencimientos para ingresos periódicos',
+        ],
+    ],
+    8 => [
+        'id' => 8, 'semestre' => 2, 'icono' => 'fi-rr-chart-histogram',
+        'titulo' => 'Unidad 8: Fondos indexados y renta variable',
+        'videoUrl' => 'https://www.youtube.com/embed/fUr4GVauePo',
+        'book' => 'El pequeño libro para invertir con sentido común', 'author' => 'John C. Bogle',
+        'lecciones' => [
+            57 => 'Cómo funciona la bolsa de valores sin mitos',
+            58 => 'Acciones, fondos activos vs ETFs indexados',
+            59 => 'Invertir en el S&P 500 y mercados globales desde México',
+            60 => 'Dollar Cost Averaging (DCA): constancia sobre timing',
+            61 => 'Perfil de riesgo y horizonte temporal de inversión',
+            62 => 'Comisiones, spreads y reinversión de dividendos',
+            63 => 'Cómo elegir casa de bolsa regulada (CNBV)',
+            64 => 'Construye y balancea tu portafolio diversificado',
+        ],
+    ],
+    9 => [
+        'id' => 9, 'semestre' => 3, 'icono' => 'fi-rr-bank',
+        'titulo' => 'Unidad 9: Protección patrimonial e impuestos',
+        'videoUrl' => 'https://www.youtube.com/embed/QH2-TGUlwu4',
+        'book' => 'Planeación fiscal para personas físicas', 'author' => 'IMCP',
+        'lecciones' => [
+            65 => 'Seguros indispensables: gastos médicos mayores y vida',
+            66 => 'Cómo elegir deducible, coaseguro y suma asegurada',
+            67 => 'Regímenes fiscales en México y obligaciones ante el SAT',
+            68 => 'Deducciones personales para recuperar saldo a favor',
+            69 => 'Plan Personal de Retiro (PPR) y beneficios fiscales',
+            70 => 'AFORE, aportaciones voluntarias y retiro digno',
+            71 => 'Organización de facturas, CFDI y declaración anual',
+            72 => 'Blindaje patrimonial y prevención de riesgos legales',
+        ],
+    ],
+    10 => [
+        'id' => 10, 'semestre' => 3, 'icono' => 'fi-rr-bulb',
+        'titulo' => 'Unidad 10: Emprendimiento y modelos de negocio',
+        'videoUrl' => 'https://www.youtube.com/embed/SqcY0GlETPk',
+        'book' => 'El método Lean Startup', 'author' => 'Eric Ries',
+        'lecciones' => [
+            73 => 'Cómo validar una idea de negocio con bajo capital',
+            74 => 'Lienzo Canvas y propuesta de valor rentable',
+            75 => 'Separar finanzas personales de las del negocio',
+            76 => 'Flujo de caja, punto de equilibrio y capital de trabajo',
+            77 => 'Estrategias de pricing: costos, márgenes y valor',
+            78 => 'Ventas recurrentes y diversificación de ingresos',
+            79 => 'Financiamiento responsable para crecer sin ahogarte',
+            80 => 'Sistemas y delegación para escalar tus ingresos',
+        ],
+    ],
+    11 => [
+        'id' => 11, 'semestre' => 3, 'icono' => 'fi-rr-building',
+        'titulo' => 'Unidad 11: Inversión inmobiliaria y FIBRAs',
+        'videoUrl' => 'https://www.youtube.com/embed/WI5NKIe0DBk',
+        'book' => 'El ABC de la inversión en bienes raíces', 'author' => 'Ken McElroy',
+        'lecciones' => [
+            81 => 'Comprar vs rentar: decide con números reales',
+            82 => 'FIBRAs en México: bienes raíces desde poco capital',
+            83 => 'Cómo analizar distribuciones, ocupación y CAP rate',
+            84 => 'Rentas tradicionales vs rentas temporales',
+            85 => 'Enganche, crédito hipotecario y tabla de amortización',
+            86 => 'Costos ocultos: escrituración, mantenimiento y vacancia',
+            87 => 'Plusvalía vs flujo mensual: define tu objetivo',
+            88 => 'Evaluación integral de un proyecto inmobiliario',
+        ],
+    ],
+    12 => [
+        'id' => 12, 'semestre' => 3, 'icono' => 'fi-rr-trophy',
+        'titulo' => 'Unidad 12: Independencia y legado financiero',
+        'videoUrl' => 'https://www.youtube.com/embed/15RJzvoS2nc',
+        'book' => 'La bolsa o la vida', 'author' => 'Vicki Robin y Joe Dominguez',
+        'lecciones' => [
+            89 => 'Qué es la independencia financiera y cómo medirla',
+            90 => 'La regla del 4% y el cálculo de tu número mágico',
+            91 => 'Portafolio todo terreno (All-Weather) para preservar capital',
+            92 => 'Estrategias de retiro sostenible sin agotar tu patrimonio',
+            93 => 'Ingresos pasivos: dividendos, rentas e intereses',
+            94 => 'Plan financiero integral a 10 y 20 años',
+            95 => 'Educación financiera familiar, testamento y sucesión',
+            96 => 'Proyecto final: tu hoja de ruta de libertad financiera',
+        ],
+    ],
+];
 ?>
 <?php if (!$esDemo): ?>
 <!-- ============================================================
@@ -117,59 +318,27 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             </h3>
           </div>
 
-          <!-- UNIDAD 1 -->
-          <div class="unit-accordion">
-            <div class="unit-title-bar unit-active" id="unitBar1" onclick="toggleUnit('unit1')">
-              <span><i class="fi fi-rr-book-open-cover" style="margin-right:6px;"></i> Unidad 1: Psicología y hábitos financieros</span>
-              <span class="unit-badge badge-open">8 lecciones gratis</span>
+          <?php foreach ($semestresAula as $semId => $semInfo): ?>
+            <div class="semester-divider-bar">
+              <strong><?= htmlspecialchars($semInfo['titulo']) ?></strong>
+              <span><?= htmlspecialchars($semInfo['subtitulo']) ?></span>
             </div>
-            <ul class="lesson-list" id="unit1List">
-              <li class="lesson-item active" id="itemLesson1" onclick="selectLesson(1)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>1. Diagnóstico de tu dinero</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson2" onclick="selectLesson(2)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>2. Fugas de capital y micro-gastos hormiga</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson3" onclick="selectLesson(3)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>3. La Regla 50/30/20 simplificada</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson4" onclick="selectLesson(4)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>4. Método anti-deuda acelerado</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson5" onclick="selectLesson(5)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>5. Págate primero y colchón de emergencia</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson6" onclick="selectLesson(6)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>6. Presupuesto base cero</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson7" onclick="selectLesson(7)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>7. Aprende a ahorrar: CETES e interés compuesto</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-              <li class="lesson-item" id="itemLesson8" onclick="selectLesson(8)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span>8. Tu libertad financiera con hábitos sólidos</span></div><span class="lesson-status" style="color: var(--verde-claro);">Gratis</span></li>
-            </ul>
-          </div>
-
-          <!-- UNIDAD 2 -->
-          <div class="unit-accordion" id="unitAccordion2" style="display: none;">
-            <div class="unit-title-bar" id="unitBar2" onclick="toggleUnit('unit2')">
-              <span><i class="fi fi-rr-wallet" style="margin-right:6px;"></i> Unidad 2: Gastos, ahorro y tarjetas</span>
-              <span class="unit-badge badge-locked"><i class="fi fi-sr-lock"></i> 8 lecciones</span>
-            </div>
-            <ul class="lesson-list" id="unit2List" style="display: none;">
-              <li class="lesson-item locked" id="itemLesson9" onclick="selectLesson(9)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>9. Cómo leer tu estado de cuenta sin emociones</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson10" onclick="selectLesson(10)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>10. Gastos fijos vs variables: encuentra tu margen</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson11" onclick="selectLesson(11)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>11. Suscripciones y cargos automáticos</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson12" onclick="selectLesson(12)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>12. Compras inteligentes y costo de oportunidad</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson13" onclick="selectLesson(13)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>13. El fondo de emergencia paso a paso</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson14" onclick="selectLesson(14)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>14. Tarjetas de crédito: paga siempre el total</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson15" onclick="selectLesson(15)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>15. Negocia tasas y comisiones con tu banco</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson16" onclick="selectLesson(16)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>16. Metas de ahorro semanales automatizadas</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-            </ul>
-          </div>
-
-          <!-- UNIDAD 3 -->
-          <div class="unit-accordion" id="unitAccordion3" style="display: none;">
-            <div class="unit-title-bar" id="unitBar3" onclick="toggleUnit('unit3')">
-              <span><i class="fi fi-rr-chart-line-up" style="margin-right:6px;"></i> Unidad 3: Deuda, inversión y libertad</span>
-              <span class="unit-badge badge-locked"><i class="fi fi-sr-lock"></i> 8 lecciones</span>
-            </div>
-            <ul class="lesson-list" id="unit3List" style="display: none;">
-              <li class="lesson-item locked" id="itemLesson17" onclick="selectLesson(17)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>17. Deuda buena vs mala: criterios para decidir</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson18" onclick="selectLesson(18)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>18. Bola de nieve vs avalancha</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson19" onclick="selectLesson(19)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>19. Refinanciamiento y consolidación de deudas</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson20" onclick="selectLesson(20)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>20. CETES: tu primer rendimiento garantizado</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson21" onclick="selectLesson(21)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>21. Interés compuesto y el tiempo a tu favor</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson22" onclick="selectLesson(22)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>22. Fondos de inversión y ETFs para principiantes</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson23" onclick="selectLesson(23)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>23. Seguros y protección de tu patrimonio</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-              <li class="lesson-item locked" id="itemLesson24" onclick="selectLesson(24)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-sr-lock"></i></span><span>24. Plan de libertad financiera a 18 meses</span></div><span class="lesson-status" style="color: var(--gris-medio);">Bloqueada</span></li>
-            </ul>
-          </div>
+            <?php foreach ($unidadesAula as $u): ?>
+              <?php if ((int)$u['semestre'] !== (int)$semId) continue; ?>
+              <?php $uId = (int)$u['id']; $esGratis = ($uId === 1); ?>
+              <div class="unit-accordion" id="unitAccordion<?= $uId ?>">
+                <div class="unit-title-bar<?= $esGratis ? ' unit-active' : '' ?>" id="unitBar<?= $uId ?>" onclick="toggleUnit('unit<?= $uId ?>')">
+                  <span><i class="fi <?= htmlspecialchars($u['icono']) ?>" style="margin-right:6px;"></i> <?= htmlspecialchars($u['titulo']) ?></span>
+                  <span class="unit-badge <?= $esGratis ? 'badge-open' : 'badge-locked' ?>"><?= $esGratis ? '8 lecciones gratis' : '<i class="fi fi-sr-lock"></i> 8 lecciones' ?></span>
+                </div>
+                <ul class="lesson-list" id="unit<?= $uId ?>List"<?= $esGratis ? '' : ' style="display: none;"' ?>>
+                  <?php foreach ($u['lecciones'] as $lId => $lTitle): ?>
+                    <li class="lesson-item<?= $lId === 1 ? ' active' : '' ?><?= $esGratis ? '' : ' locked' ?>" id="itemLesson<?= (int)$lId ?>" onclick="selectLesson(<?= (int)$lId ?>)"><div class="lesson-info"><span class="lesson-icon"><i class="fi <?= $esGratis ? 'fi-rr-play-alt' : 'fi-sr-lock' ?>"></i></span><span><?= (int)$lId ?>. <?= htmlspecialchars($lTitle) ?></span></div><span class="lesson-status" style="color: <?= $esGratis ? 'var(--verde-claro)' : 'var(--gris-medio)' ?>;"><?= $esGratis ? 'Gratis' : 'Bloqueada' ?></span></li>
+                  <?php endforeach; ?>
+                </ul>
+              </div>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
 
         </div>
 
@@ -479,8 +648,8 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
           </div>
           <div class="modal-form-group">
             <label for="saveRegPass">Contraseña</label>
-            <input type="password" id="saveRegPass" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
-            <span class="input-hint">Mín. 8 caracteres, mayúscula, número y símbolo.</span>
+            <input type="password" id="saveRegPass" minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos" required autocomplete="new-password">
+            <span class="input-hint">Mín. 8 caracteres: solo minúsculas, números y símbolos (sin mayúsculas).</span>
           </div>
           <button type="submit" class="btn-submit-save" id="btnSubmitRegister">Crear cuenta</button>
         </form>
@@ -1634,25 +1803,40 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       };
     }
 
-    [
-      { id: 9, title: 'Cómo leer tu estado de cuenta sin emociones', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/vp_B6Z7eF68', audio: 'Estados de cuenta sin ansiedad', book: 'La psicología del dinero', author: 'Morgan Housel', exerciseTitle: '¿Cuál es el primer paso al revisar tu estado de cuenta?', options: ['Ignorar los cargos pequeños', 'Clasificar cada movimiento por categoría', 'Pagar todo en efectivo', 'Cancelar la cuenta'], correct: 1, explanation: 'Clasificar cada movimiento te da una radiografía real y evita decisiones emocionales.' },
-      { id: 10, title: 'Gastos fijos vs variables: encuentra tu margen', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/zA67rkRiGXI', audio: 'Encuentra tu margen mensual', book: 'Pequeño Cerdo Capitalista', author: 'Sofía Macías', exerciseTitle: '¿Qué gasto es variable por naturaleza?', options: ['Renta mensual', 'Suscripción anual fija', 'Comida y entretenimiento', 'Pago de hipoteca'], correct: 2, explanation: 'Los gastos variables cambian cada mes; ahí está tu margen de ajuste más flexible.' },
-      { id: 11, title: 'Suscripciones y cargos automáticos', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/pTFZrS_8jRk', audio: 'Auditoría de suscripciones', book: 'El milagro financiero', author: 'David Bach', exerciseTitle: '¿Cómo detectar una suscripción olvidada?', options: ['Revisando solo el saldo', 'Buscando cargos recurrentes en tu estado de cuenta', 'Preguntando a un amigo', 'Cancelando todas las tarjetas'], correct: 1, explanation: 'Los cargos recurrentes aparecen mes con mes; revisarlos es la forma más rápida de liberar dinero.' },
-      { id: 12, title: 'Compras inteligentes y costo de oportunidad', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/xnDpXyRsKlU', audio: 'El costo detrás de cada compra', book: 'Pensar, rápido y despacio', author: 'Daniel Kahneman', exerciseTitle: 'Si gastas $500 en algo innecesario, ¿qué debes comparar?', options: ['Solo el precio', 'Lo que ese dinero podría generar invertido', 'La marca del producto', 'La opinión de otros'], correct: 1, explanation: 'El costo de oportunidad mide lo que dejas de ganar al usar tu dinero de otra forma.' },
-      { id: 13, title: 'El fondo de emergencia paso a paso', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/9xHOEs6WtaM', audio: 'Construyendo tu colchón', book: 'Finanzas para mortales', author: 'Morgan Housel', exerciseTitle: '¿Cuántos meses de gastos cubre un fondo recomendable?', options: ['1 mes', 'De 3 a 6 meses', '12 meses', 'Solo 15 días'], correct: 1, explanation: 'De 3 a 6 meses de gastos esenciales te protege sin inmovilizar demasiado capital.' },
-      { id: 14, title: 'Tarjetas de crédito: paga siempre el total', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/H48qw1QRGSA', audio: 'Tarjetas sin intereses', book: 'Domina tu tarjeta de crédito', author: 'Equipo Educación Financiera', exerciseTitle: '¿Qué evitas al pagar el saldo total cada mes?', options: ['Comisiones por manejo de cuenta', 'Intereses revolventes', 'Impuestos', 'Seguros'], correct: 1, explanation: 'Pagar el total elimina los intereses revolventes, el costo más caro del crédito.' },
-      { id: 15, title: 'Negocia tasas y comisiones con tu banco', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/RgKAFK5djSk', audio: 'Negocia con tu banco', book: 'La banca explicada fácil', author: 'Equipo Educación Financiera', exerciseTitle: '¿Qué información necesitas antes de negociar?', options: ['Solo tu saldo', 'Tasas, comisiones y opciones de la competencia', 'Tu número de cliente', 'El nombre del ejecutivo'], correct: 1, explanation: 'Llegar con datos concretos te permite pedir mejoras con argumentos y no con suposiciones.' },
-      { id: 16, title: 'Metas de ahorro semanales automatizadas', unit: 'Unidad 2 · Mes 2', videoUrl: 'https://www.youtube.com/embed/NnL7zHjX0bU', audio: 'Ahorro automático cada semana', book: 'Hábitos atómicos', author: 'James Clear', exerciseTitle: '¿Qué hace efectiva a una transferencia automática?', options: ['Depender de tu memoria', 'Programarla el día de tu quincena', 'Esperar a que sobre dinero', 'Hacerla solo cuando hay descuentos'], correct: 1, explanation: 'Automatizar el día de ingresos convierte el ahorro en un hábito, no en una decisión diaria.' },
-      { id: 17, title: 'Deuda buena vs mala: criterios para decidir', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/SkHPWkxzE7o', audio: 'Cuándo endeudarte con criterio', book: 'Padre rico, padre pobre', author: 'Robert Kiyosaki', exerciseTitle: '¿Qué señala una deuda "buena"?', options: ['Que sea pequeña', 'Que financie un activo que genera ingresos', 'Que tenga muchos meses de plazo', 'Que la pida un amigo'], correct: 1, explanation: 'Una deuda es útil cuando el activo financiado genera flujo para pagarla y generar retorno.' },
-      { id: 18, title: 'Bola de nieve vs avalancha', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/FTQbiNvZqaY', audio: 'Elige tu método de pago', book: 'El plan de libertad financiera', author: 'Equipo Educación Financiera', exerciseTitle: '¿Qué prioriza el método avalancha?', options: ['La deuda más pequeña', 'La tasa de interés más alta', 'La deuda más antigua', 'El saldo más alto'], correct: 1, explanation: 'La avalancha ataca primero la tasa más alta y reduce el total de intereses pagados.' },
-      { id: 19, title: 'Refinanciamiento y consolidación de deudas', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/byA-aYNNkJk', audio: 'Consolida sin endeudarte más', book: 'Sal de deudas', author: 'Equipo Educación Financiera', exerciseTitle: '¿Cuál es el riesgo principal de consolidar deudas?', options: ['Bajar la tasa', 'Extender el plazo y pagar más intereses', 'Unir varios pagos', 'Mejorar tu historial'], correct: 1, explanation: 'Un plazo más largo puede reducir tu pago mensual pero aumentar el costo total.' },
-      { id: 20, title: 'CETES: tu primer rendimiento garantizado', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/d3UaX-s7eXU', audio: 'CETES sin complicaciones', book: 'Invierte con sentido común', author: 'John C. Bogle', exerciseTitle: '¿Qué respalda a los CETES?', options: ['Una empresa privada', 'El Gobierno de México', 'Un banco comercial', 'Una criptomoneda'], correct: 1, explanation: 'Los CETES son títulos de deuda del gobierno federal y son de los instrumentos más seguros.' },
-      { id: 21, title: 'Interés compuesto y el tiempo a tu favor', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/N2bXEUSAiTI', audio: 'La magia del interés compuesto', book: 'El pequeño libro para invertir', author: 'John C. Bogle', exerciseTitle: '¿Qué acelera el interés compuesto?', options: ['Retirar utilidades cada mes', 'Aportar de forma constante y reinvertir', 'Cambiar de instrumento cada semana', 'Guardar dinero en efectivo'], correct: 1, explanation: 'La constancia y reinvertir los rendimientos hacen que el crecimiento sea exponencial.' },
-      { id: 22, title: 'Fondos de inversión y ETFs para principiantes', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/WI5NKIe0DBk', audio: 'ETFs y fondos indexados', book: 'El camino simple a la riqueza', author: 'JL Collins', exerciseTitle: '¿Qué ventaja ofrece un ETF indexado?', options: ['Garantía de rendimiento', 'Diversificación con baja comisión', 'Evitar impuestos siempre', 'Comprar una sola acción'], correct: 1, explanation: 'Los ETFs indexados diversifican tu inversión con costos muy bajos.' },
-      { id: 23, title: 'Seguros y protección de tu patrimonio', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/SqcY0GlETPk', audio: 'Protege lo que construyes', book: 'Seguros sin letra pequeña', author: 'Equipo Educación Financiera', exerciseTitle: '¿Para qué sirve un fondo de emergencia junto a un seguro?', options: ['Para invertir en criptomonedas', 'Para cubrir deducibles y gastos no previstos', 'Para pagar comisiones', 'Para comprar lujos'], correct: 1, explanation: 'El seguro transfiere grandes riesgos y el fondo cubre los gastos que no cubre la póliza.' },
-      { id: 24, title: 'Plan de libertad financiera a 18 meses', unit: 'Unidad 3 · Mes 3', videoUrl: 'https://www.youtube.com/embed/vLnPwxZdW4Y', audio: 'Tu plan a 18 meses', book: 'La bolsa o la vida', author: 'Vicki Robin y Joe Dominguez', exerciseTitle: '¿Qué define tu número de libertad financiera?', options: ['Tu sueldo actual', 'Gasto anual x 25 según la regla del 4%', 'El saldo de tu tarjeta', 'El precio de tu casa'], correct: 1, explanation: 'Tu número es el patrimonio necesario para retirar el 4% anual sin agotar el capital.' }
-    ].forEach(function (cfg) {
-      lessonsData[cfg.id] = buildLesson(cfg);
+    const UNIDADES_CATALOGO = <?= json_encode(array_values($unidadesAula)) ?>;
+    const UNIDADES_QUIZ_DEFAULTS = {
+      2: { exerciseTitle: '¿Qué paso mejora de inmediato el control de tus gastos?', options: ['Ignorar compras menores a $100', 'Clasificar gastos y definir un presupuesto base cero', 'Usar la tarjeta para todo sin revisar', 'Esperar a fin de año para hacer cuentas'], correct: 1, explanation: 'Asignar cada peso con presupuesto base cero y clasificar movimientos elimina fugas de capital.' },
+      3: { exerciseTitle: '¿Qué estrategia reduce el costo total de intereses al salir de deudas?', options: ['Pagar solo el mínimo', 'Atacar primero la tasa más alta (avalancha) o saldo menor (bola de nieve)', 'Solicitar otro préstamo para pagar el mínimo', 'Dejar de revisar el estado de cuenta'], correct: 1, explanation: 'Tanto bola de nieve como avalancha ordenan tus pagos para liquidar deudas sin pedir nuevos préstamos.' },
+      4: { exerciseTitle: '¿Cuál es el propósito principal del fondo de emergencia?', options: ['Invertir en activos de alto riesgo', 'Cubrir de 3 a 6 meses de gastos esenciales ante imprevistos', 'Pagar vacaciones anuales', 'Reemplazar un presupuesto'], correct: 1, explanation: 'Un fondo líquido de 3 a 6 meses evita que cualquier imprevisto te obligue a endeudarte.' },
+      5: { exerciseTitle: '¿Qué factor pesa más para mantener un buen score en Buró de Crédito?', options: ['Tener muchas tarjetas al límite', 'Pagar puntualmente y mantener bajo el porcentaje de uso', 'Cerrar todas las cuentas el mismo día', 'Consultar el reporte cada hora'], correct: 1, explanation: 'La puntualidad y un uso moderado de tu línea de crédito fortalecen tu historial.' },
+      6: { exerciseTitle: '¿Qué ventaja ofrece automatizar tus finanzas con plantillas y apps?', options: ['Evitar revisar tus saldos', 'Detectar desviaciones y automatizar ahorro y pagos a tiempo', 'Gastar más sin darte cuenta', 'Sustituir los ingresos'], correct: 1, explanation: 'Las herramientas digitales convierten el seguimiento financiero en una rutina rápida y precisa.' },
+      7: { exerciseTitle: '¿Qué instrumento de renta fija en México está respaldado por el Gobierno Federal?', options: ['Criptomonedas', 'CETES y bonos gubernamentales', 'Acciones individuales', 'Préstamos informales'], correct: 1, explanation: 'CETES y bonos gubernamentales ofrecen rendimiento conocido y bajo riesgo para tus metas.' },
+      8: { exerciseTitle: '¿Qué caracteriza a la estrategia Dollar Cost Averaging (DCA) en ETFs?', options: ['Intentar adivinar el día más bajo del mercado', 'Invertir montos periódicos constantes sin importar el ruido diario', 'Invertir todo en una sola acción', 'Vender en cada caída'], correct: 1, explanation: 'Aportar periódicamente reduce el riesgo de entrar en un mal momento y aprovecha el largo plazo.' },
+      9: { exerciseTitle: '¿Qué beneficio combina un Plan Personal de Retiro (PPR)?', options: ['Liquidez diaria sin comisiones', 'Ahorro para el retiro con deducciones fiscales legales', 'Exención automática de cualquier seguro', 'Crédito inmediato'], correct: 1, explanation: 'El PPR permite construir patrimonio para el retiro mientras optimizas tu carga fiscal anual.' },
+      10: { exerciseTitle: '¿Qué regla financiera es clave al iniciar un emprendimiento?', options: ['Mezclar el dinero personal con el del negocio', 'Separar cuentas, validar demanda y cuidar el flujo de caja', 'Gastar todo el capital antes de vender', 'Fijar precios sin calcular costos'], correct: 1, explanation: 'Separar cuentas y controlar flujo de caja y márgenes mantiene sano el negocio.' },
+      11: { exerciseTitle: '¿Qué permiten las FIBRAs en México?', options: ['Comprar una propiedad solo con millones de pesos', 'Invertir en bienes raíces generadores de renta desde montos accesibles', 'Evitar cualquier mantenimiento', 'Obtener ganancias garantizadas sin riesgo'], correct: 1, explanation: 'Las FIBRAs democratizan la inversión inmobiliaria con distribuciones periódicas.' },
+      12: { exerciseTitle: '¿Cómo calcula la regla del 4% tu meta de independencia financiera?', options: ['Multiplicando tu salario mensual por 12', 'Multiplicando tu gasto anual necesario por 25', 'Sumando el límite de tus tarjetas', 'Dividiendo tus deudas entre 4'], correct: 1, explanation: 'Con un portafolio equivalente a 25 veces tu gasto anual, un retiro del 4% anual busca sostener tu estilo de vida.' }
+    };
+
+    UNIDADES_CATALOGO.forEach(function (u) {
+      if (u.id === 1) return;
+      const qDef = UNIDADES_QUIZ_DEFAULTS[u.id] || UNIDADES_QUIZ_DEFAULTS[2];
+      Object.keys(u.lecciones).forEach(function (lIdStr) {
+        const lId = Number(lIdStr);
+        lessonsData[lId] = buildLesson({
+          id: lId,
+          title: u.lecciones[lIdStr],
+          unit: 'Semestre ' + u.semestre + ' · Unidad ' + u.id,
+          videoUrl: u.videoUrl,
+          audio: u.lecciones[lIdStr],
+          book: u.book,
+          author: u.author,
+          exerciseTitle: qDef.exerciseTitle,
+          options: qDef.options,
+          correct: qDef.correct,
+          explanation: qDef.explanation
+        });
+      });
     });
 
     // ============================================================
@@ -1792,7 +1976,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
       }
 
       // Llenar contenido del modal en video
-      document.getElementById('vquizTimeBadge').textContent = '⏱️ Pausa en ' + cp.timeLabel;
+      document.getElementById('vquizTimeBadge').innerHTML = '<i class="fi fi-rr-clock"></i> Pausa en ' + cp.timeLabel;
       document.getElementById('vquizStepBadge').textContent = 'Pregunta ' + (index + 1) + ' de ' + lesson.videoCheckpoints.length;
       document.getElementById('vquizTitle').textContent = cp.title;
       document.getElementById('vquizDesc').textContent = cp.desc;
@@ -2191,7 +2375,7 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
             <i class="fi fi-sr-trophy"></i>
           </div>
           <h3 style="font-size:22px; font-weight:800; color:#064e3b; margin:0 0 6px;">
-            ${isPerfect ? '¡Puntaje Perfecto! 🌟' : '¡Excelente Trabajo! 👏'}
+            ${isPerfect ? '¡Puntaje Perfecto! <i class="fi fi-sr-star" style="color:#f59e0b;"></i>' : '¡Excelente Trabajo! <i class="fi fi-sr-trophy" style="color:#10b981;"></i>'}
           </h3>
           <p style="font-size:15px; color:#047857; margin:0 0 20px;">
             ${isPerfect ? 'Has dominado al 100% los conceptos de esta lección.' : 'Has completado todas las preguntas de evaluación práctica.'}
@@ -2299,93 +2483,94 @@ function membresiaLocalActiva() {
       }
     }
 
+    const TOTAL_UNIDADES = UNIDADES_CATALOGO.length || 12;
+    const TOTAL_LECCIONES = TOTAL_UNIDADES * 8;
     let currentLesson = 1;
     const CURSO_DEMO_ID = <?= (int)$cursoDemoId ?>;
     const LECCIONES_DEMO_IDS = <?= json_encode($leccionesDemoIds) ?>;
     const USUARIO_AUTENTICADO = <?= !empty($user) ? 'true' : 'false' ?>;
     const MEMBRESIA_ACTIVA_SERVER = <?= !empty($tieneMembresia) ? 'true' : 'false' ?>;
+    const UNIDADES_PAGADAS_SERVER = <?= json_encode(array_values(array_map('intval', $unidadesPagadas ?? []))) ?>;
     const STORAGE_UNIDADES = 'ef_unidades_desbloqueadas';
     const STORAGE_PENDIENTE = 'ef_unidad_pendiente_desbloqueo';
 
     let unidadesDesbloqueadas = [1];
+    if (USUARIO_AUTENTICADO) {
+      UNIDADES_PAGADAS_SERVER.forEach(function(u) {
+        if (u >= 2 && u <= TOTAL_UNIDADES && unidadesDesbloqueadas.indexOf(u) === -1) {
+          unidadesDesbloqueadas.push(u);
+        }
+      });
+      if (MEMBRESIA_ACTIVA_SERVER && unidadesDesbloqueadas.indexOf(2) === -1) {
+        unidadesDesbloqueadas.push(2);
+      }
+    }
+    try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
     try {
-      const guardadas = JSON.parse(localStorage.getItem(STORAGE_UNIDADES) || '[]');
-      if (Array.isArray(guardadas)) {
-        const validas = guardadas.map(Number).filter(function(n) { return n >= 1 && n <= 3; });
-        if (validas.length) unidadesDesbloqueadas = validas;
+      const pendiente = Number(localStorage.getItem(STORAGE_PENDIENTE) || 0);
+      if (pendiente && unidadesDesbloqueadas.indexOf(pendiente) !== -1) {
+        localStorage.removeItem(STORAGE_PENDIENTE);
       }
     } catch (e) {}
 
-    const MEMBRESIA_ACTIVA = MEMBRESIA_ACTIVA_SERVER || membresiaLocalActiva();
-    if (!MEMBRESIA_ACTIVA) {
-      unidadesDesbloqueadas = [1];
-    } else {
-      if (unidadesDesbloqueadas.indexOf(2) === -1) unidadesDesbloqueadas.push(2);
-      let pendiente = 0;
-      try { pendiente = Number(localStorage.getItem(STORAGE_PENDIENTE) || 0); } catch (e) {}
-      if (pendiente === 3 && unidadesDesbloqueadas.indexOf(3) === -1) unidadesDesbloqueadas.push(3);
-      try { localStorage.removeItem(STORAGE_PENDIENTE); } catch (e) {}
-    }
-    if (unidadesDesbloqueadas.indexOf(1) === -1) unidadesDesbloqueadas.push(1);
-    try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
-
     let unidadesCompletadas = [];
     try {
-      [1, 2, 3].forEach(function (unidad) {
-        if (localStorage.getItem('ef_progreso_unidad' + unidad) === 'completada') {
-          unidadesCompletadas.push(unidad);
+      for (let u = 1; u <= TOTAL_UNIDADES; u++) {
+        if (localStorage.getItem('ef_progreso_unidad' + u) === 'completada') {
+          unidadesCompletadas.push(u);
         }
-      });
+      }
     } catch (e) {}
 
     let MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas) * 8;
     let accesoUnidad2Activo = unidadesDesbloqueadas.indexOf(2) !== -1;
     let accesoUnidad3Activo = unidadesDesbloqueadas.indexOf(3) !== -1;
 
+    function getUnidadInfo(unidad) {
+      return UNIDADES_CATALOGO.find(function(u) { return Number(u.id) === Number(unidad); }) || null;
+    }
+
     function selectLesson(id) {
       const data = lessonsData[id];
       if (!data) return;
       currentLesson = id;
-      toggleUnit(id <= 8 ? 'unit1' : id <= 16 ? 'unit2' : 'unit3');
+      const unidadActual = Math.ceil(id / 8);
+      toggleUnit('unit' + unidadActual);
 
       const lockedOverlay = document.getElementById('lockedLessonOverlay');
-      if (id > MAX_FREE_LESSON) {
+      if (!tieneAccesoAUnidad(unidadActual)) {
         if (lockedOverlay) {
           lockedOverlay.style.display = 'flex';
-          const necesitaUnidad3 = id > 16;
+          const infoUnidad = getUnidadInfo(unidadActual);
+          const tituloUnidad = infoUnidad ? infoUnidad.titulo : ('Unidad ' + unidadActual);
+          const leccionRegreso = Math.max(1, (unidadActual - 1) * 8);
           const lockedTitle = document.getElementById('lockedLessonTitle');
-          if (lockedTitle) lockedTitle.textContent = necesitaUnidad3
-            ? 'Lección de la Unidad 3 bloqueada'
-            : 'Lección de la Unidad 2 bloqueada';
+          if (lockedTitle) lockedTitle.textContent = 'Lección de la Unidad ' + unidadActual + ' bloqueada';
           const lockedDesc = document.getElementById('lockedLessonDesc');
-          if (lockedDesc) lockedDesc.innerHTML = necesitaUnidad3
-            ? 'Ya tienes acceso a las Unidades 1 y 2. Para continuar con Deuda, inversión y libertad financiera, activa tu membresía mensual.'
-            : 'Tu acceso de prueba incluye las <strong>8 lecciones gratuitas de la Unidad 1</strong>. Inicia sesión y activa tu membresía para desbloquear la Unidad 2.';
+          if (lockedDesc) lockedDesc.innerHTML = unidadActual === 2
+            ? 'Tu acceso de prueba incluye las <strong>8 lecciones gratuitas de la Unidad 1</strong>. Inicia sesión y paga tu membresía para desbloquear <strong>' + tituloUnidad + '</strong>.'
+            : 'Para continuar con <strong>' + tituloUnidad + '</strong> (Semestre ' + (infoUnidad ? infoUnidad.semestre : Math.ceil(unidadActual / 4)) + '), paga tu membresía correspondiente.';
           const backBtn = document.getElementById('lockedBackBtn');
           if (backBtn) {
-            backBtn.textContent = necesitaUnidad3 ? 'Volver a la Lección 16' : 'Volver a la Lección 8';
-            backBtn.onclick = function() { selectLesson(necesitaUnidad3 ? 16 : 8); };
+            backBtn.textContent = 'Volver a la Lección ' + leccionRegreso;
+            backBtn.onclick = function() { selectLesson(leccionRegreso); };
           }
           const triggerBtn = document.getElementById('btnUnlockModalTrigger');
           const isLogged = (typeof getCurrentUser === 'function' && getCurrentUser()) || <?= !empty($user) ? 'true' : 'false' ?>;
           if (triggerBtn) {
             triggerBtn.innerHTML = isLogged
-              ? (necesitaUnidad3
-                ? '<i class="fi fi-rr-credit-card"></i> Activar membresía y desbloquear Unidad 3 →'
-                : '<i class="fi fi-rr-credit-card"></i> Activar membresía y desbloquear Unidad 2 →')
-              : (necesitaUnidad3
-                ? '<i class="fi fi-rr-credit-card"></i> Ver membresía para la Unidad 3 →'
-                : '<i class="fi fi-rr-trophy"></i> Iniciar sesión o crear cuenta →');
+              ? '<i class="fi fi-rr-credit-card"></i> Activar membresía y desbloquear Unidad ' + unidadActual + ' →'
+              : '<i class="fi fi-rr-trophy"></i> Iniciar sesión o crear cuenta →';
             triggerBtn.onclick = function() {
               if (isLogged) {
-                irASuscripcionDesdeModal(necesitaUnidad3 ? 3 : 2);
+                irASuscripcionDesdeModal(unidadActual);
               } else {
-                openSaveProgressModal(necesitaUnidad3 ? 'unidad3' : 'locked_unit2');
+                openSaveProgressModal('locked_unit' + unidadActual);
               }
             };
           }
         }
-        for (let i = 1; i <= Object.keys(lessonsData).length; i++) {
+        for (let i = 1; i <= TOTAL_LECCIONES; i++) {
           const item = document.getElementById('itemLesson' + i);
           if (item) {
             if (i === id) item.classList.add('active');
@@ -2468,30 +2653,31 @@ function membresiaLocalActiva() {
       const regGate = document.getElementById('registrationGate');
       if (regGate) regGate.style.display = 'none';
 
-      const completandoUnidad = (id === 8 && MAX_FREE_LESSON <= 8) || (id === 16 && MAX_FREE_LESSON <= 16);
+      const siguienteUnidad = unidadActual + 1;
+      const completandoUnidad = (id % 8 === 0) && (unidadActual < TOTAL_UNIDADES) && !tieneAccesoAUnidad(siguienteUnidad);
       const finishBanner = document.getElementById('finishUnitBanner');
       if (finishBanner) {
         finishBanner.style.display = completandoUnidad ? 'flex' : 'none';
         if (completandoUnidad) {
-          const unidad = id === 8 ? 1 : 2;
+          const infoSiguiente = getUnidadInfo(siguienteUnidad);
           const finishBadge = document.getElementById('finishUnitBadge');
-          if (finishBadge) finishBadge.innerHTML = '<i class="fi fi-sr-sparkles"></i> ¡Felicidades! Completaste la Unidad ' + unidad;
+          if (finishBadge) finishBadge.innerHTML = '<i class="fi fi-sr-sparkles"></i> ¡Felicidades! Completaste la Unidad ' + unidadActual;
           const finishTitle = document.getElementById('finishUnitTitle');
-          if (finishTitle) finishTitle.textContent = unidad === 1
+          if (finishTitle) finishTitle.textContent = unidadActual === 1
             ? '¿Listo para guardar tu avance y continuar a la Unidad 2?'
-            : '¿Listo para desbloquear la Unidad 3?';
+            : '¿Listo para desbloquear la Unidad ' + siguienteUnidad + '?';
           const finishDesc = document.getElementById('finishUnitBannerDesc');
-          if (finishDesc) finishDesc.textContent = unidad === 1
+          if (finishDesc) finishDesc.textContent = unidadActual === 1
             ? 'Completaste la Unidad 1. Crea tu cuenta y activa tu membresía para continuar.'
-            : 'Has terminado la Unidad 2. Activa tu membresía mensual para seguir con Deuda, inversión y libertad financiera.';
+            : 'Has terminado la Unidad ' + unidadActual + '. Paga tu membresía para desbloquear ' + (infoSiguiente ? infoSiguiente.titulo : ('Unidad ' + siguienteUnidad)) + '.';
           const finishButton = document.getElementById('finishUnitButton');
-          if (finishButton) finishButton.innerHTML = unidad === 1
+          if (finishButton) finishButton.innerHTML = unidadActual === 1
             ? '<i class="fi fi-rr-disk"></i> Guardar mi progreso →'
-            : '<i class="fi fi-rr-credit-card"></i> Desbloquear Unidad 3 →';
+            : '<i class="fi fi-rr-credit-card"></i> Desbloquear Unidad ' + siguienteUnidad + ' →';
         }
       }
 
-      for (let i = 1; i <= Object.keys(lessonsData).length; i++) {
+      for (let i = 1; i <= TOTAL_LECCIONES; i++) {
         const item = document.getElementById('itemLesson' + i);
         if (item) {
           if (i === id) item.classList.add('active');
@@ -2515,39 +2701,39 @@ function membresiaLocalActiva() {
             nextBtn.disabled = false;
             nextBtn.style.opacity = "1";
             nextBtn.classList.add('btn-next-finish');
-            nextBtn.innerHTML = '<span>🔒 Desbloquear Unidad 3</span> <span>→</span>';
+            nextBtn.innerHTML = '<span><i class="fi fi-sr-lock"></i> Desbloquear Unidad ' + siguienteUnidad + '</span> <span>→</span>';
           } else {
             nextBtn.classList.remove('btn-next-finish');
             nextBtn.innerHTML = '<span>Siguiente lección</span> <span>→</span>';
-            nextBtn.disabled = (id >= MAX_FREE_LESSON);
-            nextBtn.style.opacity = (id >= MAX_FREE_LESSON) ? "0.5" : "1";
+            const esUltimaTotal = id >= TOTAL_LECCIONES;
+            nextBtn.disabled = esUltimaTotal;
+            nextBtn.style.opacity = esUltimaTotal ? "0.5" : "1";
           }
         }
       }
+      actualizarMenuLateralPorAcceso();
     }
 
     function stepLesson(direction) {
-      if (direction === 1 && ((currentLesson === 8 && MAX_FREE_LESSON <= 8) || (currentLesson === 16 && MAX_FREE_LESSON <= 16))) {
+      const nextId = currentLesson + direction;
+      if (nextId < 1 || nextId > TOTAL_LECCIONES) return;
+      const nextUnit = Math.ceil(nextId / 8);
+      if (direction === 1 && !tieneAccesoAUnidad(nextUnit)) {
         onCompletarUnidadGratis();
         return;
       }
-      const nextId = currentLesson + direction;
-      if (nextId >= 1 && nextId <= MAX_FREE_LESSON) {
-        selectLesson(nextId);
-      } else if (nextId > MAX_FREE_LESSON) {
-        onCompletarUnidadGratis();
-      }
+      selectLesson(nextId);
     }
 
     function toggleUnit(unitId) {
-      const unidades = ['unit1', 'unit2', 'unit3'];
-      unidades.forEach(function (id) {
+      for (let u = 1; u <= TOTAL_UNIDADES; u++) {
+        const id = 'unit' + u;
         const list = document.getElementById(id + 'List');
         const bar = document.getElementById(id + 'Bar');
         const activa = (id === unitId);
         if (list) list.style.display = activa ? 'block' : 'none';
         if (bar) bar.classList.toggle('unit-active', activa);
-      });
+      }
     }
 
     function tieneInscripcionActiva() {
@@ -2555,18 +2741,19 @@ function membresiaLocalActiva() {
     }
 
     function actualizarMenuLateralPorAcceso() {
-      const conAcceso = unidadesDesbloqueadas.indexOf(2) !== -1;
-      const unidadMax = Math.max.apply(null, unidadesDesbloqueadas);
-      const totalLecciones = unidadMax * 8;
+      const conAcceso = unidadesDesbloqueadas.some(function(u) { return u >= 2; });
+      const totalLecciones = unidadesDesbloqueadas.length * 8;
+      const unidadActual = Math.ceil(currentLesson / 8);
+      const infoActual = getUnidadInfo(unidadActual);
       const menuTag = document.getElementById('menuStatusTag');
-      if (menuTag) menuTag.textContent = totalLecciones + ' lecciones disponibles';
+      if (menuTag) menuTag.textContent = totalLecciones + ' de ' + TOTAL_LECCIONES + ' lecciones disponibles';
       const stripStatus = document.getElementById('stripStatus');
       if (stripStatus) stripStatus.textContent = conAcceso
-        ? 'Acceso activo: Unidad ' + unidadMax + ' (' + totalLecciones + ' lecciones)'
+        ? 'Acceso activo: ' + unidadesDesbloqueadas.length + ' unidades (' + totalLecciones + ' lecciones)'
         : '';
       const stripUnit = document.getElementById('stripUnitName');
-      if (stripUnit) stripUnit.textContent = conAcceso
-        ? 'Unidad ' + unidadMax + ' — ' + (accesoUnidad3Activo ? 'Deuda, inversión y libertad' : 'Gastos, ahorro y tarjetas')
+      if (stripUnit) stripUnit.textContent = infoActual
+        ? 'Semestre ' + infoActual.semestre + ' · ' + infoActual.titulo
         : 'Unidad 1 — Psicología del dinero y cambio de hábitos';
       const pageTitle = document.getElementById('pageCurrentTitle');
       if (pageTitle && <?= $esDemo ? 'true' : 'false' ?>) {
@@ -2613,11 +2800,11 @@ function membresiaLocalActiva() {
         if (icon && unidad1Completada) icon.className = 'fi fi-rr-check-circle';
       }
 
-      [2, 3].forEach(function (u) {
-        const abierta = (u === 2) ? accesoUnidad2Activo : accesoUnidad3Activo;
+      for (let u = 2; u <= TOTAL_UNIDADES; u++) {
+        const abierta = tieneAccesoAUnidad(u);
         const completada = unidadesCompletadas.indexOf(u) !== -1;
         const accordion = document.getElementById('unitAccordion' + u);
-        if (accordion) accordion.style.display = abierta ? 'block' : 'none';
+        if (accordion) accordion.style.display = 'block';
 
         const badge = document.querySelector('#unitBar' + u + ' .unit-badge');
         if (badge) {
@@ -2627,7 +2814,7 @@ function membresiaLocalActiva() {
             : (abierta ? '8 lecciones disponibles' : '<i class="fi fi-sr-lock"></i> 8 lecciones');
         }
 
-        const inicio = (u === 2) ? 9 : 17;
+        const inicio = (u - 1) * 8 + 1;
         for (let i = inicio; i <= inicio + 7; i++) {
           const item = document.getElementById('itemLesson' + i);
           if (!item) continue;
@@ -2642,12 +2829,12 @@ function membresiaLocalActiva() {
             ? 'fi fi-rr-check-circle'
             : (abierta ? 'fi fi-rr-play-alt' : 'fi fi-sr-lock');
         }
-      });
+      }
       actualizarMenuLateralPorAcceso();
     }
 
     function desbloquearUnidad(unidad) {
-      if (unidad < 2 || unidad > 3) return;
+      if (unidad < 2 || unidad > TOTAL_UNIDADES) return;
       if (unidadesDesbloqueadas.indexOf(unidad) === -1) unidadesDesbloqueadas.push(unidad);
       try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
       try { localStorage.removeItem(STORAGE_PENDIENTE); } catch (e) {}
@@ -2655,11 +2842,11 @@ function membresiaLocalActiva() {
     }
 
     function tieneAccesoAUnidad(unidad) {
-      return unidadesDesbloqueadas.indexOf(unidad) !== -1;
+      return unidadesDesbloqueadas.indexOf(Number(unidad)) !== -1;
     }
 
     function marcarUnidadCompletada(unidad) {
-      if (unidad < 1 || unidad > 3) return;
+      if (unidad < 1 || unidad > TOTAL_UNIDADES) return;
       if (unidadesCompletadas.indexOf(unidad) === -1) unidadesCompletadas.push(unidad);
       try { localStorage.setItem('ef_progreso_unidad' + unidad, 'completada'); } catch (e) {}
       actualizarUnidadesPorAcceso();
@@ -2678,10 +2865,12 @@ function membresiaLocalActiva() {
           : [];
         const esperadas = LECCIONES_DEMO_IDS.length || 8;
         if (data.completado || ids.length >= esperadas) marcarUnidadCompletada(1);
-        [[9, 16, 2], [17, 24, 3]].forEach(function (bloque) {
-          const completadas = ids.filter(function (id) { return id >= bloque[0] && id <= bloque[1]; }).length;
-          if (completadas >= 8) marcarUnidadCompletada(bloque[2]);
-        });
+        for (let u = 2; u <= TOTAL_UNIDADES; u++) {
+          const inicio = (u - 1) * 8 + 1;
+          const fin = u * 8;
+          const completadas = ids.filter(function (id) { return id >= inicio && id <= fin; }).length;
+          if (completadas >= 8) marcarUnidadCompletada(u);
+        }
       } catch (e) {}
     }
 
@@ -2689,8 +2878,8 @@ function membresiaLocalActiva() {
       return tieneAccesoAUnidad(unidad);
     }
 
-    async function irASuscripcionDesdeModal(unidad) {
-      const destino = 'index.php?page=suscripcion&checkout=1&unidad=' + unidad;
+    async function irASuscripcionDesdeModal(unidad, esRegistro) {
+      const destino = 'index.php?page=suscripcion&checkout=1&unidad=' + unidad + (esRegistro ? '&registro=1' : '');
       if (unidad) {
         try { localStorage.setItem(STORAGE_PENDIENTE, String(unidad)); } catch (e) {}
       }
@@ -2705,29 +2894,29 @@ function membresiaLocalActiva() {
       window.location.href = destino;
     }
 
-    async function continuarConUnidad2DesdeModal() {
-      if (!tieneMembresiaParaSiguienteUnidad(2)) {
-        await irASuscripcionDesdeModal(2);
+    async function continuarConUnidadDesdeModal(unidad) {
+      const u = Math.min(TOTAL_UNIDADES, Math.max(2, Number(unidad) || 2));
+      if (!tieneMembresiaParaSiguienteUnidad(u)) {
+        await irASuscripcionDesdeModal(u);
         return;
       }
       closeSaveProgressModal();
-      selectLesson(9);
+      selectLesson((u - 1) * 8 + 1);
+    }
+
+    async function continuarConUnidad2DesdeModal() {
+      await continuarConUnidadDesdeModal(2);
     }
 
     async function continuarConUnidad3DesdeModal() {
-      if (!tieneMembresiaParaSiguienteUnidad(3)) {
-        await irASuscripcionDesdeModal(3);
-        return;
-      }
-      closeSaveProgressModal();
-      selectLesson(17);
+      await continuarConUnidadDesdeModal(3);
     }
 
     // ============================================================
     // OPCIÓN 4: FLUJO INTELIGENTE "GUARDAR PROGRESO / MEMBRESÍA"
     // ============================================================
     function onCompletarUnidadGratis() {
-      const unidad = currentLesson >= 16 ? 2 : 1;
+      const unidad = Math.min(TOTAL_UNIDADES - 1, Math.max(1, Math.ceil(currentLesson / 8)));
       marcarUnidadCompletada(unidad);
       try {
         if (unidad === 1) {
@@ -2747,33 +2936,45 @@ function membresiaLocalActiva() {
       modal.style.display = 'flex';
 
       const origen = String(triggerSource || '');
-      const esBloqueoUnidad2 = origen.indexOf('locked_unit2') !== -1;
-      const esUnidad3 = origen.indexOf('unit2') !== -1
-        || origen.indexOf('unidad3') !== -1
-        || /lesson_(1[7-9]|2[0-4])$/.test(origen);
-      const motivo = esUnidad3 ? 'unidad3' : 'unidad2';
-      modal.dataset.motivo = motivo;
+      let unidadObjetivo = 2;
+      let esBloqueo = false;
+      const mLocked = origen.match(/locked_unit(\d+)/);
+      const mComplete = origen.match(/unit(\d+)_complete/);
+      const mUnidad = origen.match(/unidad(\d+)/);
+      if (mLocked) {
+        esBloqueo = true;
+        unidadObjetivo = Number(mLocked[1]);
+      } else if (mComplete) {
+        unidadObjetivo = Math.min(TOTAL_UNIDADES, Number(mComplete[1]) + 1);
+      } else if (mUnidad) {
+        unidadObjetivo = Number(mUnidad[1]);
+      }
+      unidadObjetivo = Math.min(TOTAL_UNIDADES, Math.max(2, unidadObjetivo));
+      const unidadPrevia = unidadObjetivo - 1;
+      const infoObjetivo = getUnidadInfo(unidadObjetivo);
+      const tituloObjetivo = infoObjetivo ? infoObjetivo.titulo : ('Unidad ' + unidadObjetivo);
+
+      modal.dataset.motivo = 'unidad' + unidadObjetivo;
+      modal.dataset.unidad = String(unidadObjetivo);
 
       const badge = document.getElementById('saveProgressBadge');
-      if (badge) badge.textContent = esBloqueoUnidad2
-        ? '🔒 Unidad 2 bloqueada'
-        : (esUnidad3 ? 'Unidad 2 completada' : 'Unidad 1 completada');
+      if (badge) badge.innerHTML = esBloqueo
+        ? '<i class="fi fi-sr-lock"></i> Unidad ' + unidadObjetivo + ' bloqueada'
+        : 'Unidad ' + unidadPrevia + ' completada';
       const title = document.getElementById('saveProgressTitle');
-      if (title) title.textContent = esBloqueoUnidad2
-        ? 'Desbloquea la Unidad 2 con tu cuenta'
-        : (esUnidad3 ? '¡Felicidades por completar la Unidad 2!' : '¡Felicidades por completar la Unidad 1!');
+      if (title) title.textContent = esBloqueo
+        ? 'Desbloquea la Unidad ' + unidadObjetivo + ' con tu cuenta'
+        : '¡Felicidades por completar la Unidad ' + unidadPrevia + '!';
       const subtitle = document.getElementById('saveProgressSubtitle');
-      if (subtitle) subtitle.textContent = esBloqueoUnidad2
-        ? 'Inicia sesión y activa tu membresía para desbloquear las 8 lecciones de Gastos, ahorro y tarjetas.'
-        : (esUnidad3
-          ? 'Completaste la Unidad 2. Activa tu membresía para continuar.'
-          : 'Completaste 8 lecciones. Crea tu cuenta o inicia sesión para continuar.');
+      if (subtitle) subtitle.textContent = esBloqueo
+        ? 'Inicia sesión y activa tu membresía para desbloquear ' + tituloObjetivo + '.'
+        : (unidadObjetivo === 2
+          ? 'Completaste 8 lecciones. Crea tu cuenta o inicia sesión para pagar tu membresía y continuar.'
+          : 'Completaste la Unidad ' + unidadPrevia + '. Paga tu membresía para desbloquear ' + tituloObjetivo + '.');
       const lessons = document.getElementById('saveProgressLessons');
-      if (lessons) lessons.innerHTML = esUnidad3 ? '<strong>16/16</strong> lecciones' : '<strong>8/8</strong> lecciones';
+      if (lessons) lessons.innerHTML = '<strong>' + (unidadPrevia * 8) + '/' + TOTAL_LECCIONES + '</strong> lecciones';
       const foot = document.querySelector('.save-modal-foot-note');
-      if (foot) foot.innerHTML = '<i class="fi fi-rr-shield-check"></i> ' + (esUnidad3
-        ? 'Al activar la membresía se desbloquea la Unidad 3.'
-        : 'Requiere sesión y membresía activa.');
+      if (foot) foot.innerHTML = '<i class="fi fi-rr-shield-check"></i> Al activar la membresía se desbloquea la Unidad ' + unidadObjetivo + '.';
 
       const user = <?= !empty($user) ? json_encode($user) : 'null' ?>;
       const loggedSection = document.getElementById('saveProgressLoggedInSection');
@@ -2810,58 +3011,33 @@ function membresiaLocalActiva() {
       if (!box) return;
 
       const modal = document.getElementById('saveProgressModal');
-      const motivo = modal ? (modal.dataset.motivo || 'unidad2') : 'unidad2';
-      const accesoUnidad2 = tieneAccesoAUnidad(2);
-      const accesoUnidad3 = tieneAccesoAUnidad(3);
+      const unidadObjetivo = Math.min(TOTAL_UNIDADES, Math.max(2, Number((modal && modal.dataset.unidad) || 2)));
+      const infoObjetivo = getUnidadInfo(unidadObjetivo);
+      const tituloObjetivo = infoObjetivo ? infoObjetivo.titulo : ('Unidad ' + unidadObjetivo);
+      const primeraLeccion = (unidadObjetivo - 1) * 8 + 1;
+      const leccionRepaso = Math.max(1, (unidadObjetivo - 1) * 8);
+      const tieneAcceso = tieneAccesoAUnidad(unidadObjetivo);
 
-      if (motivo === 'unidad2') {
-        if (accesoUnidad2) {
-          box.innerHTML = `
-            <div class="membership-card-active">
-              <h4><i class="fi fi-rr-check-circle"></i> Unidad 2 disponible</h4>
-              <p>Ya pagaste la membresía de esta unidad. Puedes continuar con Gastos, ahorro y tarjetas.</p>
-              <button type="button" class="btn-membership-action success" onclick="continuarConUnidad2DesdeModal();">
-                <i class="fi fi-rr-play"></i> Continuar a la Unidad 2 (Lección 9) →
-              </button>
-            </div>
-          `;
-        } else {
-          box.innerHTML = `
-            <div class="membership-card-paywall">
-              <h4><i class="fi fi-rr-lock"></i> Desbloquea la Unidad 2</h4>
-              <p>Para continuar con Gastos, ahorro y tarjetas necesitas activar tu membresía de esta unidad.</p>
-              <a href="index.php?page=suscripcion&checkout=1&unidad=2" class="btn-membership-action primary" onclick="event.preventDefault(); irASuscripcionDesdeModal(2);">
-                <i class="fi fi-rr-credit-card"></i> Pagar membresía ($1,500 MXN/mes) →
-              </a>
-              <button type="button" class="btn-membership-action secondary" onclick="closeSaveProgressModal(); selectLesson(8);">
-                Repasar Lección 8
-              </button>
-            </div>
-          `;
-        }
-        return;
-      }
-
-      if (accesoUnidad3) {
+      if (tieneAcceso) {
         box.innerHTML = `
           <div class="membership-card-active">
-            <h4><i class="fi fi-rr-check-circle"></i> Unidad 3 disponible</h4>
-            <p>Ya pagaste la membresía de esta unidad. Puedes continuar con Deuda, inversión y libertad financiera.</p>
-            <button type="button" class="btn-membership-action success" onclick="continuarConUnidad3DesdeModal();">
-              <i class="fi fi-rr-play"></i> Continuar a la Unidad 3 (Lección 17) →
+            <h4><i class="fi fi-rr-check-circle"></i> Unidad ${unidadObjetivo} disponible</h4>
+            <p>Ya pagaste la membresía de ${tituloObjetivo}. Puedes continuar.</p>
+            <button type="button" class="btn-membership-action success" onclick="continuarConUnidadDesdeModal(${unidadObjetivo});">
+              <i class="fi fi-rr-play"></i> Continuar a la Unidad ${unidadObjetivo} (Lección ${primeraLeccion}) →
             </button>
           </div>
         `;
       } else {
         box.innerHTML = `
           <div class="membership-card-paywall">
-            <h4><i class="fi fi-rr-lock"></i> Desbloquea la Unidad 3</h4>
-            <p>Completaste la Unidad 2. Para seguir con Deuda, inversión y libertad financiera, paga la membresía de esta unidad.</p>
-            <a href="index.php?page=suscripcion&checkout=1&unidad=3" class="btn-membership-action primary" onclick="event.preventDefault(); irASuscripcionDesdeModal(3);">
+            <h4><i class="fi fi-rr-lock"></i> Desbloquea la Unidad ${unidadObjetivo}</h4>
+            <p>Para continuar con <strong>${tituloObjetivo}</strong> necesitas pagar la membresía de esta unidad.</p>
+            <a href="index.php?page=suscripcion&checkout=1&unidad=${unidadObjetivo}" class="btn-membership-action primary" onclick="event.preventDefault(); irASuscripcionDesdeModal(${unidadObjetivo});">
               <i class="fi fi-rr-credit-card"></i> Pagar membresía ($1,500 MXN/mes) →
             </a>
-            <button type="button" class="btn-membership-action secondary" onclick="closeSaveProgressModal(); selectLesson(16);">
-              Repasar Lección 16
+            <button type="button" class="btn-membership-action secondary" onclick="closeSaveProgressModal(); selectLesson(${leccionRepaso});">
+              Repasar Lección ${leccionRepaso}
             </button>
           </div>
         `;
@@ -2916,13 +3092,21 @@ function membresiaLocalActiva() {
         showSaveAlert('Todos los campos son obligatorios.', 'error');
         return;
       }
-      if (pass.length < 8) {
-        showSaveAlert('La contraseña debe tener al menos 8 caracteres.', 'error');
-        return;
-      }
-      if (!/[A-Z]/.test(pass) || !/[0-9]/.test(pass) || !/[!@#$%^&*(),.?":{}|<>]/.test(pass)) {
-        showSaveAlert('La contraseña debe incluir al menos una mayúscula, un número y un símbolo especial.', 'error');
-        return;
+      if (typeof validateSignupPassword === 'function') {
+        const passError = validateSignupPassword(pass);
+        if (passError) {
+          showSaveAlert(passError, 'error');
+          return;
+        }
+      } else {
+        if (pass.length < 8) {
+          showSaveAlert('La contraseña debe tener al menos 8 caracteres.', 'error');
+          return;
+        }
+        if (!/^[a-z0-9\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]+$/.test(pass) || !/[a-z]/.test(pass) || !/[0-9]/.test(pass) || !/[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]/.test(pass)) {
+          showSaveAlert('La contraseña solo permite minúsculas, números y símbolos (sin mayúsculas ni espacios), e incluir al menos uno de cada uno.', 'error');
+          return;
+        }
       }
 
       if (submitBtn) {
@@ -2948,7 +3132,7 @@ function membresiaLocalActiva() {
           if (typeof syncMembresiaDesdeAPI === 'function') await syncMembresiaDesdeAPI();
           if (typeof updateAuthUI === 'function') updateAuthUI();
 
-          showSaveAlert('¡Cuenta creada! Ahora te llevamos al pago de membresía para guardar tu avance.', 'success');
+          showSaveAlert('¡Cuenta creada! Ahora realiza el pago de tu membresía para desbloquear la siguiente unidad.', 'success');
 
           try {
             localStorage.setItem('ef_progreso_unidad1', 'completada');
@@ -2956,14 +3140,13 @@ function membresiaLocalActiva() {
 
           setTimeout(async function() {
             const modalEl = document.getElementById('saveProgressModal');
-            const motivo = modalEl ? (modalEl.dataset.motivo || 'unidad2') : 'unidad2';
-            const unidad = motivo === 'unidad3' ? 3 : 2;
+            const unidad = Math.min(TOTAL_UNIDADES, Math.max(2, Number((modalEl && modalEl.dataset.unidad) || 2)));
             closeSaveProgressModal();
             if (data.user && data.user.rol === 'admin') {
-              selectLesson(unidad === 3 ? 17 : 9);
+              selectLesson((unidad - 1) * 8 + 1);
               return;
             }
-            await irASuscripcionDesdeModal(unidad);
+            await irASuscripcionDesdeModal(unidad, true);
           }, 900);
 
         } else {
@@ -3022,21 +3205,21 @@ function membresiaLocalActiva() {
 
           setTimeout(async function() {
             const modalEl = document.getElementById('saveProgressModal');
-            const motivo = modalEl ? (modalEl.dataset.motivo || 'unidad2') : 'unidad2';
-            const unidad = motivo === 'unidad3' ? 3 : 2;
+            const unidad = Math.min(TOTAL_UNIDADES, Math.max(2, Number((modalEl && modalEl.dataset.unidad) || 2)));
             await guardarProgresoPendiente();
             if (typeof sincronizarProgresoUnidades === 'function') await sincronizarProgresoUnidades();
             const tieneMem = (data.user && data.user.rol === 'admin') || (typeof tieneMembresiaActiva === 'function' && tieneMembresiaActiva());
+            const pagadas = (typeof getUnidadesPagadas === 'function') ? getUnidadesPagadas() : [];
+            const tieneUnidad = (data.user && data.user.rol === 'admin')
+              || pagadas.indexOf(unidad) !== -1
+              || (unidad === 2 && tieneMem);
             closeSaveProgressModal();
-            if (!tieneAccesoAUnidad(unidad)) {
-              if (unidad === 2 && tieneMem) {
-                desbloquearUnidad(2);
-              } else {
-                await irASuscripcionDesdeModal(unidad);
-                return;
-              }
+            if (!tieneUnidad) {
+              await irASuscripcionDesdeModal(unidad);
+              return;
             }
-            selectLesson(unidad === 3 ? 17 : 9);
+            desbloquearUnidad(unidad);
+            selectLesson((unidad - 1) * 8 + 1);
           }, 1400);
 
         } else {
@@ -3068,9 +3251,10 @@ function membresiaLocalActiva() {
       sincronizarProgresoUnidades();
       selectLesson(1);
       setTimeout(actualizarUnidadesPorAcceso, 400);
-      if (accesoUnidad2Activo) {
+      const maxUnlocked = Math.max.apply(null, unidadesDesbloqueadas);
+      if (maxUnlocked > 1) {
         setTimeout(function() {
-          toggleUnit(accesoUnidad3Activo ? 'unit3' : 'unit2');
+          toggleUnit('unit' + maxUnlocked);
         }, 450);
       }
       // Inicializar YouTube si la API ya estuviese disponible

@@ -68,7 +68,7 @@ class MembershipController extends Controller {
         }
 
         $unidad = (int)($data['unidad'] ?? 2);
-        if (!in_array($unidad, [2, 3], true)) {
+        if ($unidad < 2 || $unidad > 12) {
             $this->jsonResponse(['success' => false, 'message' => 'Unidad no válida'], 400);
         }
 

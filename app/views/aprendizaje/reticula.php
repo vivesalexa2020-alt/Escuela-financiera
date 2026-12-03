@@ -659,7 +659,7 @@
         <div>
           <label style="font-size: 14px; font-weight: 600; color: var(--text-dark);">Contraseña</label>
           <div class="password-field">
-            <input type="password" id="signupPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+            <input type="password" id="signupPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
             <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('signupPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -667,12 +667,12 @@
               </svg>
             </button>
           </div>
-          <span id="signupPasswordErr" style="display:none; color: #e11d48; font-size: 13px; margin-top: 2px;">La contraseña debe tener al menos 6 caracteres.</span>
+          <span id="signupPasswordErr" style="display:none; color: #e11d48; font-size: 13px; margin-top: 2px;">La contraseña debe tener al menos 8 caracteres, solo con minúsculas, números y símbolos.</span>
         </div>
         <div>
           <label style="font-size: 14px; font-weight: 600; color: var(--text-dark);">Confirmar contraseña</label>
           <div class="password-field">
-            <input type="password" id="signupConfirm" required minlength="6" placeholder="Repite tu contraseña">
+            <input type="password" id="signupConfirm" required minlength="8" placeholder="Repite tu contraseña">
             <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('signupConfirm', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>

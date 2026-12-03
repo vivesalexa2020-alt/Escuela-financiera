@@ -386,58 +386,57 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     </button>
     <div class="adm-topbar-badge">
       <svg viewBox="0 0 240 210" style="width:20px;height:18px" fill="none" aria-hidden="true"><rect x="26" y="162" width="188" height="30" rx="8" fill="#fabb15"/><path d="M120,14 L216,58 L120,102 L24,58 Z" fill="#ffffff"/></svg>
-      <span>PANEL ADMINISTRATIVO</span>
+      <span>ADMIN</span>
     </div>
   </div>
-  <div class="adm-topbar-center">Bienvenido, <strong><?= $adminName ?></strong> (Super Admin)</div>
+  <div class="adm-topbar-center"><strong><?= $adminName ?></strong></div>
   <div class="adm-topbar-right">
     <div class="adm-theme-picker" title="Cambiar tema visual" role="group" aria-label="Selector de tema">
-      <span style="font-size:11px;font-weight:700;color:var(--adm-muted);margin-right:3px">Tema:</span>
       <button class="adm-theme-btn adm-theme-emerald" onclick="setAdminTheme('emerald')" title="Esmeralda & Oro" aria-label="Tema Esmeralda"></button>
       <button class="adm-theme-btn adm-theme-fintech" onclick="setAdminTheme('fintech')" title="Azul Fintech" aria-label="Tema Azul Fintech"></button>
       <button class="adm-theme-btn adm-theme-dark" onclick="setAdminTheme('dark')" title="Modo Oscuro" aria-label="Tema Modo Oscuro"></button>
     </div>
-    <a href="index.php?page=aula" class="adm-btn-student" target="_blank" title="Abrir vista de estudiante en el aula virtual"><i class="fi fi-sr-graduation-cap"></i> <span>Ir al Aula</span></a>
-    <button class="adm-btn-logout" onclick="adminLogout()" title="Cerrar sesión de administrador"><i class="fi fi-sr-sign-out-alt"></i> <span>Salir</span></button>
+    <a href="index.php?page=aula" class="adm-btn-student" target="_blank" title="Abrir aula virtual"><i class="fi fi-sr-graduation-cap"></i> <span>Aula</span></a>
+    <button class="adm-btn-logout" onclick="adminLogout()" title="Cerrar sesión"><i class="fi fi-sr-sign-out-alt"></i> <span>Salir</span></button>
   </div>
 </header>
 
 <!-- Sidebar de Navegación -->
 <aside class="adm-sidebar" id="admSidebar" aria-label="Menú principal de administración">
   <nav class="adm-sidebar-nav" role="tablist" aria-orientation="vertical">
-    <div class="adm-sidebar-title">PANEL PRINCIPAL</div>
+    <div class="adm-sidebar-title">PRINCIPAL</div>
     <a class="adm-sidebar-link active" id="tab-btn-dashboard" role="tab" aria-selected="true" aria-controls="tab-dashboard" data-tab="dashboard" onclick="showAdminTab('dashboard')" tabindex="0">
-      <i class="fi fi-sr-chart-pie adm-icon"></i> Resumen General
+      <i class="fi fi-sr-chart-pie adm-icon"></i> Resumen
     </a>
     
-    <div class="adm-sidebar-title">ACADÉMICO Y MULTIMEDIA</div>
+    <div class="adm-sidebar-title">CONTENIDO</div>
     <a class="adm-sidebar-link" id="tab-btn-contenido" role="tab" aria-selected="false" aria-controls="tab-contenido" data-tab="contenido" onclick="showAdminTab('contenido')" tabindex="0">
-      <i class="fi fi-sr-film adm-icon"></i> Cursos y Contenidos
+      <i class="fi fi-sr-film adm-icon"></i> Cursos
     </a>
     <a class="adm-sidebar-link" id="tab-btn-inscripciones" role="tab" aria-selected="false" aria-controls="tab-inscripciones" data-tab="inscripciones" onclick="showAdminTab('inscripciones')" tabindex="0">
       <i class="fi fi-sr-document-signed adm-icon"></i> Inscripciones
     </a>
     <a class="adm-sidebar-link" id="tab-btn-progreso" role="tab" aria-selected="false" aria-controls="tab-progreso" data-tab="progreso" onclick="showAdminTab('progreso')" tabindex="0">
-      <i class="fi fi-sr-chart-histogram adm-icon"></i> Progreso Alumnos
+      <i class="fi fi-sr-chart-histogram adm-icon"></i> Progreso
     </a>
     <a class="adm-sidebar-link" id="tab-btn-logros" role="tab" aria-selected="false" aria-controls="tab-logros" data-tab="logros" onclick="showAdminTab('logros')" tabindex="0">
-      <i class="fi fi-sr-trophy adm-icon"></i> Logros y Medallas
+      <i class="fi fi-sr-trophy adm-icon"></i> Logros
     </a>
     
-    <div class="adm-sidebar-title">USUARIOS Y ACCESOS</div>
+    <div class="adm-sidebar-title">USUARIOS</div>
     <a class="adm-sidebar-link" id="tab-btn-usuarios" role="tab" aria-selected="false" aria-controls="tab-usuarios" data-tab="usuarios" onclick="showAdminTab('usuarios')" tabindex="0">
-      <i class="fi fi-sr-users-alt adm-icon"></i> Usuarios y Alumnos
+      <i class="fi fi-sr-users-alt adm-icon"></i> Usuarios
     </a>
     <a class="adm-sidebar-link" id="tab-btn-membresias" role="tab" aria-selected="false" aria-controls="tab-membresias" data-tab="membresias" onclick="showAdminTab('membresias')" tabindex="0">
-      <i class="fi fi-sr-credit-card adm-icon"></i> Membresías y Planes
+      <i class="fi fi-sr-credit-card adm-icon"></i> Membresías
     </a>
     
-    <div class="adm-sidebar-title">SISTEMA Y CONTROL</div>
+    <div class="adm-sidebar-title">SISTEMA</div>
     <a class="adm-sidebar-link" id="tab-btn-auditoria" role="tab" aria-selected="false" aria-controls="tab-auditoria" data-tab="auditoria" onclick="showAdminTab('auditoria')" tabindex="0">
-      <i class="fi fi-sr-shield-check adm-icon"></i> Auditoría de Seguridad
+      <i class="fi fi-sr-shield-check adm-icon"></i> Auditoría
     </a>
     <a class="adm-sidebar-link" id="tab-btn-config" role="tab" aria-selected="false" aria-controls="tab-config" data-tab="config" onclick="showAdminTab('config')" tabindex="0">
-      <i class="fi fi-sr-settings adm-icon"></i> Configuración Global
+      <i class="fi fi-sr-settings adm-icon"></i> Configuración
     </a>
   </nav>
   <div class="adm-sidebar-footer">
@@ -465,31 +464,30 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-dashboard" class="adm-tab-content active" role="tabpanel" aria-labelledby="tab-btn-dashboard" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-chart-pie" style="color:var(--adm-primary)"></i> Resumen General</h2>
-        <p>Visión completa de estudiantes, cursos, materiales multimedia y rendimiento académico</p>
+        <h2><i class="fi fi-sr-chart-pie" style="color:var(--adm-primary)"></i> Resumen</h2>
       </div>
     </div>
     
     <div class="adm-kpi-grid">
-      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-users-alt"></i></div><div class="adm-kpi-number"><?= $totalEstudiantes ?></div><div class="adm-kpi-label">Estudiantes registrados</div></div>
-      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-shield-check"></i></div><div class="adm-kpi-number"><?= $totalAdmins ?></div><div class="adm-kpi-label">Administradores</div></div>
+      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-users-alt"></i></div><div class="adm-kpi-number"><?= $totalEstudiantes ?></div><div class="adm-kpi-label">Estudiantes</div></div>
+      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-shield-check"></i></div><div class="adm-kpi-number"><?= $totalAdmins ?></div><div class="adm-kpi-label">Admins</div></div>
       <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-book-alt"></i></div><div class="adm-kpi-number"><?= $totalCursosActivos ?> / <?= $totalCursos ?></div><div class="adm-kpi-label">Cursos activos</div></div>
-      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-video-camera-alt"></i></div><div class="adm-kpi-number"><?= $totalLecciones ?></div><div class="adm-kpi-label">Videos y Lecciones</div></div>
-      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-book-open-cover"></i></div><div class="adm-kpi-number"><?= $totalLibros ?></div><div class="adm-kpi-label">Libros y Ebooks</div></div>
-      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-headphones"></i></div><div class="adm-kpi-number"><?= $totalAudios ?></div><div class="adm-kpi-label">Audios Educativos</div></div>
-      <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-edit"></i></div><div class="adm-kpi-number"><?= $totalEjercicios ?></div><div class="adm-kpi-label">Ejercicios y Prácticas</div></div>
-      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-credit-card"></i></div><div class="adm-kpi-number"><?= $totalMembresias ?></div><div class="adm-kpi-label">Membresías activas</div></div>
+      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-video-camera-alt"></i></div><div class="adm-kpi-number"><?= $totalLecciones ?></div><div class="adm-kpi-label">Lecciones</div></div>
+      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-book-open-cover"></i></div><div class="adm-kpi-number"><?= $totalLibros ?></div><div class="adm-kpi-label">Libros</div></div>
+      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-headphones"></i></div><div class="adm-kpi-number"><?= $totalAudios ?></div><div class="adm-kpi-label">Audios</div></div>
+      <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-edit"></i></div><div class="adm-kpi-number"><?= $totalEjercicios ?></div><div class="adm-kpi-label">Ejercicios</div></div>
+      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-credit-card"></i></div><div class="adm-kpi-number"><?= $totalMembresias ?></div><div class="adm-kpi-label">Membresías</div></div>
     </div>
 
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3><i class="fi fi-sr-bolt" style="color:#f5b800"></i> Accesos Rápidos y Gestión Inmediata</h3></div>
+      <div class="adm-table-header"><h3><i class="fi fi-sr-bolt" style="color:#f5b800"></i> Accesos rápidos</h3></div>
       <div style="padding:18px 20px">
         <div class="adm-quick-grid">
-          <a class="adm-quick-btn" onclick="showAdminTab('contenido')"><i class="fi fi-sr-film" style="font-size:20px;color:var(--adm-primary)"></i> Gestionar Cursos y Videos</a>
-          <a class="adm-quick-btn" onclick="showAdminTab('usuarios')"><i class="fi fi-sr-users-alt" style="font-size:20px;color:#0284c7"></i> Control de Alumnos</a>
-          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> Reporte Alumnos (PDF)</a>
-          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> Reporte Avances (PDF)</a>
-          <a class="adm-quick-btn" onclick="showAdminTab('config')"><i class="fi fi-sr-bullhorn" style="font-size:20px;color:#f59e0b"></i> Publicar Aviso Global</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('contenido')"><i class="fi fi-sr-film" style="font-size:20px;color:var(--adm-primary)"></i> Cursos</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('usuarios')"><i class="fi fi-sr-users-alt" style="font-size:20px;color:#0284c7"></i> Usuarios</a>
+          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Alumnos</a>
+          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Avances</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('config')"><i class="fi fi-sr-bullhorn" style="font-size:20px;color:#f59e0b"></i> Aviso global</a>
         </div>
       </div>
     </div>
@@ -499,13 +497,12 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-contenido" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-contenido" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-film" style="color:var(--adm-primary)"></i> Cursos y Contenidos</h2>
-        <p>Selecciona una unidad para configurar su contenido.</p>
+        <h2><i class="fi fi-sr-film" style="color:var(--adm-primary)"></i> Cursos</h2>
       </div>
       <?php if (!empty($showUnitsGrid)): ?>
-        <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo curso</button>
+        <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo</button>
       <?php else: ?>
-        <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Todas las unidades</a>
+        <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Unidades</a>
       <?php endif; ?>
     </div>
 
@@ -513,11 +510,11 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <form method="post" action="index.php?page=admin/cursos/crear" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
         <div class="adm-form-row" style="margin-bottom:12px">
-          <div class="adm-form-group"><label>C?digo</label><input class="adm-input" name="codigo" required></div>
-          <div class="adm-form-group"><label>T?tulo</label><input class="adm-input" name="titulo" required></div>
+          <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" required></div>
+          <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" required></div>
           <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=8;$ss++): ?><option value="<?= $ss ?>">Semestre <?= $ss ?></option><?php endfor; ?></select></div>
         </div>
-        <div class="adm-form-group"><label>Descripci?n</label><textarea class="adm-input" name="descripcion" rows="2"></textarea></div>
+        <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"></textarea></div>
         <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-nuevo-curso')">Cancelar</button></div>
       </form>
     </div>
@@ -537,7 +534,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <div class="adm-course-card">
         <div style="flex:1">
           <div style="font-size:1.1rem;font-weight:800;color:var(--adm-text)"><?= htmlspecialchars($selectedCurso['titulo']) ?></div>
-          <div style="font-size:.84rem;color:var(--adm-muted);margin-top:3px"><?= htmlspecialchars($selectedCurso['codigo']) ?> ? Semestre <?= (int)$selectedCurso['semestre'] ?></div>
+          <div style="font-size:.84rem;color:var(--adm-muted);margin-top:3px"><?= htmlspecialchars($selectedCurso['codigo']) ?> · Semestre <?= (int)$selectedCurso['semestre'] ?></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="adm-action-btn warning" onclick="toggleElem('box-editar-curso')"><i class="fi fi-sr-edit"></i> Editar</button>
@@ -548,11 +545,11 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
         <form method="post" action="index.php?page=admin/cursos/actualizar" enctype="multipart/form-data">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>"><input type="hidden" name="id" value="<?= (int)$selectedCurso['id'] ?>">
           <div class="adm-form-row" style="margin-bottom:12px">
-            <div class="adm-form-group"><label>C?digo</label><input class="adm-input" name="codigo" value="<?= htmlspecialchars($selectedCurso['codigo']) ?>" required></div>
-            <div class="adm-form-group"><label>T?tulo</label><input class="adm-input" name="titulo" value="<?= htmlspecialchars($selectedCurso['titulo']) ?>" required></div>
+            <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" value="<?= htmlspecialchars($selectedCurso['codigo']) ?>" required></div>
+            <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" value="<?= htmlspecialchars($selectedCurso['titulo']) ?>" required></div>
             <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=8;$ss++): ?><option value="<?= $ss ?>" <?= (int)$selectedCurso['semestre']===$ss?'selected':'' ?>>Semestre <?= $ss ?></option><?php endfor; ?></select></div>
           </div>
-          <div class="adm-form-group"><label>Descripci?n</label><textarea class="adm-input" name="descripcion" rows="2"><?= htmlspecialchars((string)$selectedCurso['descripcion']) ?></textarea></div>
+          <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"><?= htmlspecialchars((string)$selectedCurso['descripcion']) ?></textarea></div>
           <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-editar-curso')">Cancelar</button></div>
         </form>
       </div>
@@ -564,8 +561,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       </div>
       <div id="sub-videos" class="adm-subcontent active">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Lista de Lecciones y Clases Grabadas</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nueva-leccion')"><i class="fi fi-sr-plus"></i> Agregar Nueva Lección</button>
+          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Lecciones</h3>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nueva-leccion')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nueva-leccion" class="adm-collapse-box" style="display:none">
@@ -618,11 +615,11 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                         <?= htmlspecialchars($lec['contenido'] ?: 'Sin notas') ?>
                       </div>
                     </td>
-                    <td><span class="adm-badge pill">⏱ <?= htmlspecialchars($lec['duracion']) ?></span></td>
+                    <td><span class="adm-badge pill"><i class="fi fi-rr-clock"></i> <?= htmlspecialchars($lec['duracion']) ?></span></td>
                     <td>
                       <?php if (!empty($lec['video_url'])): ?>
                         <a href="<?= htmlspecialchars($lec['video_url']) ?>" target="_blank" style="color:#0ea5e9;font-weight:600;font-size:.82rem" title="<?= htmlspecialchars($lec['video_url']) ?>">
-                          ▶ Ver enlace
+                          <i class="fi fi-sr-play"></i> Ver enlace
                         </a>
                       <?php else: ?>
                         <span style="color:#94a3b8;font-size:.8rem">Sin video</span>
@@ -667,8 +664,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <!-- SUB-TAB: LIBROS / EBOOKS -->
       <div id="sub-libros" class="adm-subcontent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Libros, Ebooks y Manuales en PDF</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-libro')"><i class="fi fi-sr-plus"></i> Agregar Libro / Ebook</button>
+          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Libros</h3>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-libro')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nuevo-libro" class="adm-collapse-box" style="display:none">
@@ -731,7 +728,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <td style="font-weight:700;color:var(--adm-muted)">#<?= (int)$lib['orden'] ?></td>
                     <td>
                       <div style="font-weight:700;color:var(--adm-text)"><i class="fi fi-sr-file-pdf" style="color:#ef4444;margin-right:4px;"></i> <?= htmlspecialchars($lib['titulo']) ?></div>
-                      <div style="font-size:.78rem;color:var(--adm-muted)"><?= htmlspecialchars($lib['descripcion'] ?: 'Sin descripción') ?></div>
+                      <div style="font-size:.78rem;color:var(--adm-muted);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><?= htmlspecialchars($lib['descripcion'] ?: '-') ?></div>
                     </td>
                     <td><?= htmlspecialchars($lib['autor'] ?: 'Anónimo') ?></td>
                     <td><span class="adm-badge pill"><?= ucfirst(htmlspecialchars($lib['tipo'])) ?></span></td>
@@ -786,8 +783,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <!-- SUB-TAB: AUDIOS / PODCASTS -->
       <div id="sub-audios" class="adm-subcontent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Audios y Podcasts Educativos</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-audio')"><i class="fi fi-sr-plus"></i> Agregar Audio</button>
+          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Audios</h3>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-audio')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nuevo-audio" class="adm-collapse-box" style="display:none">
@@ -841,9 +838,9 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <td style="font-weight:700;color:var(--adm-muted)">#<?= (int)$aud['orden'] ?></td>
                     <td>
                       <div style="font-weight:700;color:var(--adm-text)"><i class="fi fi-sr-headphones"></i> <?= htmlspecialchars($aud['titulo']) ?></div>
-                      <div style="font-size:.78rem;color:var(--adm-muted)"><?= htmlspecialchars($aud['descripcion'] ?: 'Sin notas') ?></div>
+                      <div style="font-size:.78rem;color:var(--adm-muted);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><?= htmlspecialchars($aud['descripcion'] ?: '-') ?></div>
                     </td>
-                    <td><span class="adm-badge pill">⏱ <?= htmlspecialchars($aud['duracion']) ?></span></td>
+                    <td><span class="adm-badge pill"><i class="fi fi-rr-clock"></i> <?= htmlspecialchars($aud['duracion']) ?></span></td>
                     <td>
                       <?php if (!empty($aud['audio_url'])): ?>
                         <audio controls style="height:32px;max-width:220px">
@@ -895,8 +892,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <!-- SUB-TAB: EJERCICIOS / QUIZZES -->
       <div id="sub-ejercicios" class="adm-subcontent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Ejercicios Prácticos, Evaluaciones y Simulaciones</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-ejercicio')"><i class="fi fi-sr-plus"></i> Agregar Ejercicio</button>
+          <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Ejercicios</h3>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-ejercicio')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nuevo-ejercicio" class="adm-collapse-box" style="display:none">
@@ -996,18 +993,18 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-usuarios" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-usuarios" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-users-alt" style="color:var(--adm-primary)"></i> Directorio de Usuarios y Alumnos</h2>
-        <p><?= $totalUsuarios ?> cuentas registradas (<?= $totalEstudiantes ?> estudiantes, <?= $totalAdmins ?> administradores)</p>
+        <h2><i class="fi fi-sr-users-alt" style="color:var(--adm-primary)"></i> Usuarios</h2>
+        <p><?= $totalEstudiantes ?> estudiantes · <?= $totalAdmins ?> admins</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="adm-action-btn success" onclick="toggleElem('box-nuevo-usuario')">
-          <i class="fi fi-sr-user-add"></i> + Registrar Nuevo Alumno
+          <i class="fi fi-sr-user-add"></i> Nuevo
         </button>
         <a href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank" class="adm-action-btn primary">
-          <i class="fi fi-sr-file-pdf"></i> Reporte en PDF
+          <i class="fi fi-sr-file-pdf"></i> PDF
         </a>
-        <a href="index.php?page=admin/exportar&tipo=usuarios" class="adm-action-btn" title="Descargar versión Excel CSV">
-          <i class="fi fi-sr-file-spreadsheet"></i> Excel (.csv)
+        <a href="index.php?page=admin/exportar&tipo=usuarios" class="adm-action-btn" title="Descargar Excel CSV">
+          <i class="fi fi-sr-file-spreadsheet"></i> CSV
         </a>
       </div>
     </div>
@@ -1059,7 +1056,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     
     <div class="adm-table-card">
       <div class="adm-table-header">
-        <h3>Lista General de Usuarios (<span id="userCountVisible"><?= count($usuarios) ?></span>)</h3>
+        <h3>Usuarios (<span id="userCountVisible"><?= count($usuarios) ?></span>)</h3>
         <div class="adm-table-actions">
           <input id="userSearch" class="adm-search-input" placeholder="Buscar por nombre o correo..." oninput="filtrarUsuarios()" aria-label="Buscar usuarios">
           <select id="rolFilter" class="adm-filter-select" onchange="filtrarUsuarios()" aria-label="Filtrar por rol">
@@ -1184,22 +1181,21 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-inscripciones" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-inscripciones" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-document-signed" style="color:var(--adm-primary)"></i> Inscripciones de Alumnos</h2>
-        <p>Materias y asignaturas inscritas por los estudiantes en la retícula académica</p>
+        <h2><i class="fi fi-sr-document-signed" style="color:var(--adm-primary)"></i> Inscripciones</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="index.php?page=admin/exportar-pdf&tipo=inscripciones" target="_blank" class="adm-action-btn primary">
-          <i class="fi fi-sr-file-pdf"></i> Reporte en PDF
+          <i class="fi fi-sr-file-pdf"></i> PDF
         </a>
-        <a href="index.php?page=admin/exportar&tipo=inscripciones" class="adm-action-btn" title="Descargar versión Excel">
-          <i class="fi fi-sr-file-spreadsheet"></i> Excel (.csv)
+        <a href="index.php?page=admin/exportar&tipo=inscripciones" class="adm-action-btn" title="Descargar Excel">
+          <i class="fi fi-sr-file-spreadsheet"></i> CSV
         </a>
       </div>
     </div>
     
     <div class="adm-table-card">
       <div class="adm-table-header">
-        <h3>Historial de Inscripciones (<span id="inscCountVisible"><?= $totalInscripciones ?></span>)</h3>
+        <h3>Registros (<span id="inscCountVisible"><?= $totalInscripciones ?></span>)</h3>
         <div class="adm-table-actions">
           <input id="inscSearch" class="adm-search-input" placeholder="Buscar por alumno o materia..." oninput="filtrarInscripciones()" aria-label="Buscar inscripciones">
         </div>
@@ -1239,22 +1235,21 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-progreso" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-progreso" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-chart-histogram" style="color:var(--adm-primary)"></i> Progreso y Rendimiento Académico</h2>
-        <p>Monitorea qué porcentaje lleva completado cada alumno en los cursos matriculados</p>
+        <h2><i class="fi fi-sr-chart-histogram" style="color:var(--adm-primary)"></i> Progreso</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank" class="adm-action-btn primary">
-          <i class="fi fi-sr-file-pdf"></i> Reporte en PDF
+          <i class="fi fi-sr-file-pdf"></i> PDF
         </a>
-        <a href="index.php?page=admin/exportar&tipo=progreso" class="adm-action-btn" title="Descargar versión Excel">
-          <i class="fi fi-sr-file-spreadsheet"></i> Excel (.csv)
+        <a href="index.php?page=admin/exportar&tipo=progreso" class="adm-action-btn" title="Descargar Excel">
+          <i class="fi fi-sr-file-spreadsheet"></i> CSV
         </a>
       </div>
     </div>
 
     <div class="adm-table-card">
       <div class="adm-table-header">
-        <h3>Avance por Curso y Alumno (<span id="progCountVisible"><?= $totalProgresos ?></span>)</h3>
+        <h3>Avances (<span id="progCountVisible"><?= $totalProgresos ?></span>)</h3>
         <div class="adm-table-actions">
           <input id="progSearch" class="adm-search-input" placeholder="Buscar por alumno o curso..." oninput="filtrarProgreso()" aria-label="Buscar avance">
         </div>
@@ -1306,11 +1301,10 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-logros" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-logros" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-trophy" style="color:#f59e0b"></i> Logros e Insignias (Gamificación)</h2>
-        <p>Insignias y medallas que los alumnos desbloquean al completar retos y acumular puntos</p>
+        <h2><i class="fi fi-sr-trophy" style="color:#f59e0b"></i> Logros</h2>
       </div>
       <div>
-        <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-logro')"><i class="fi fi-sr-plus"></i> Crear Nuevo Logro</button>
+        <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-logro')"><i class="fi fi-sr-plus"></i> Nuevo</button>
       </div>
     </div>
 
@@ -1337,7 +1331,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     </div>
 
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3>Catálogo de Insignias y Logros (<?= count($logros) ?>)</h3></div>
+      <div class="adm-table-header"><h3>Insignias (<?= count($logros) ?>)</h3></div>
       <div class="adm-table-responsive">
         <table class="adm-table">
           <thead>
@@ -1402,13 +1396,12 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-membresias" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-membresias" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-credit-card" style="color:var(--adm-primary)"></i> Planes y Membresías de Estudiantes</h2>
-        <p>Control de planes activos, renovaciones y vencimientos de suscripción</p>
+        <h2><i class="fi fi-sr-credit-card" style="color:var(--adm-primary)"></i> Membresías</h2>
       </div>
     </div>
     
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3>Pagos pendientes de verificación (<?= count($pagosPendientes ?? []) ?>)</h3></div>
+      <div class="adm-table-header"><h3>Pagos pendientes (<?= count($pagosPendientes ?? []) ?>)</h3></div>
       <div class="adm-table-responsive">
         <table class="adm-table">
           <thead>
@@ -1458,13 +1451,13 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     </div>
 
     <div class="adm-mem-grid" style="margin-top:20px">
-      <div class="adm-mem-card adm-mem-gratis"><div class="mem-icon"><i class="fi fi-sr-leaf"></i></div><h4>Plan Gratis</h4><p class="mem-desc">Acceso inicial ? 1 mes</p><span class="adm-badge gratis"><?= $memPorTipo['gratis'] ?> activas</span></div>
-      <div class="adm-mem-card adm-mem-pro"><div class="mem-icon"><i class="fi fi-sr-star"></i></div><h4>Plan Pro</h4><p class="mem-desc">Acceso ampliado</p><span class="adm-badge pro"><?= $memPorTipo['pro'] ?> activas</span></div>
-      <div class="adm-mem-card adm-mem-premium"><div class="mem-icon"><i class="fi fi-sr-gem"></i></div><h4>Plan Premium</h4><p class="mem-desc">Acceso total anual</p><span class="adm-badge premium"><?= $memPorTipo['premium'] ?> activas</span></div>
+      <div class="adm-mem-card adm-mem-gratis"><div class="mem-icon"><i class="fi fi-sr-leaf"></i></div><h4>Gratis</h4><p class="mem-desc">Unidad 1 · 1 mes</p><span class="adm-badge gratis"><?= $memPorTipo['gratis'] ?> activas</span></div>
+      <div class="adm-mem-card adm-mem-pro"><div class="mem-icon"><i class="fi fi-sr-star"></i></div><h4>Pro</h4><p class="mem-desc">Unidades pagadas</p><span class="adm-badge pro"><?= $memPorTipo['pro'] ?> activas</span></div>
+      <div class="adm-mem-card adm-mem-premium"><div class="mem-icon"><i class="fi fi-sr-gem"></i></div><h4>Premium</h4><p class="mem-desc">Acceso anual</p><span class="adm-badge premium"><?= $memPorTipo['premium'] ?> activas</span></div>
     </div>
 
     <div class="adm-table-card" style="margin-top:20px">
-      <div class="adm-table-header"><h3>Asignación de Membresías a Alumnos (<?= count($membresias) ?>)</h3></div>
+      <div class="adm-table-header"><h3>Membresías (<?= count($membresias) ?>)</h3></div>
       <div class="adm-table-responsive">
         <table class="adm-table">
           <thead>
@@ -1513,13 +1506,12 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-auditoria" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-auditoria" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-shield-check" style="color:var(--adm-primary)"></i> Auditoría de Seguridad</h2>
-        <p>Bitácora de inicios de sesión y modificaciones de perfiles en tiempo real</p>
+        <h2><i class="fi fi-sr-shield-check" style="color:var(--adm-primary)"></i> Auditoría</h2>
       </div>
     </div>
     
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3>Últimos Intentos de Inicio de Sesión</h3></div>
+      <div class="adm-table-header"><h3>Inicios de sesión</h3></div>
       <div class="adm-table-responsive">
         <table class="adm-table">
           <thead>
@@ -1549,7 +1541,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     </div>
 
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3>Cambios Recientes en Cuentas y Perfiles</h3></div>
+      <div class="adm-table-header"><h3>Cambios de perfil</h3></div>
       <div class="adm-table-responsive">
         <table class="adm-table">
           <thead>
@@ -1583,8 +1575,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-config" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-config" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-settings" style="color:var(--adm-primary)"></i> Configuración Global y Avisos</h2>
-        <p>Ajustes de la plataforma, avisos en vivo a estudiantes y credenciales de seguridad</p>
+        <h2><i class="fi fi-sr-settings" style="color:var(--adm-primary)"></i> Configuración</h2>
       </div>
     </div>
 
@@ -1593,29 +1584,23 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       
       <!-- Anuncio Global para Estudiantes -->
       <div class="adm-config-card" style="margin-bottom:20px;border-left:4px solid #0ea5e9">
-        <h3><i class="fi fi-sr-bullhorn" style="color:#0ea5e9;margin-right:6px;"></i> Anuncio Global para Estudiantes</h3>
-        <p style="font-size:.85rem;color:var(--adm-muted);margin:0 0 14px">
-          Muestra una barra destacada en la parte superior del aula virtual para todos los estudiantes conectados.
-        </p>
+        <h3><i class="fi fi-sr-bullhorn" style="color:#0ea5e9;margin-right:6px;"></i> Aviso global</h3>
         <div class="adm-check-row">
           <input type="hidden" name="anuncio_activo" value="0">
           <input type="checkbox" id="anuncio_activo" name="anuncio_activo" value="1" <?= $config['anuncio_activo']==='1'?'checked':'' ?>>
-          <label for="anuncio_activo">
-            Activar banner de aviso global
-            <small>Los estudiantes verán este mensaje fijo en la parte superior del aula.</small>
-          </label>
+          <label for="anuncio_activo">Mostrar aviso en el aula</label>
         </div>
         <div class="adm-form-row">
           <div class="adm-form-group" style="flex:2">
-            <label for="anuncio_texto">Mensaje del Anuncio</label>
-            <input id="anuncio_texto" class="adm-input" name="anuncio_texto" placeholder="Ej: ¡Nuevo taller de Finanzas e Inversiones este sábado a las 6:00 PM!" value="<?= htmlspecialchars($config['anuncio_texto']) ?>">
+            <label for="anuncio_texto">Mensaje</label>
+            <input id="anuncio_texto" class="adm-input" name="anuncio_texto" placeholder="Ej: Nuevo taller este sábado 6:00 PM" value="<?= htmlspecialchars($config['anuncio_texto']) ?>">
           </div>
           <div class="adm-form-group">
-            <label for="anuncio_tipo">Estilo Visual</label>
+            <label for="anuncio_tipo">Estilo</label>
             <select id="anuncio_tipo" class="adm-input" name="anuncio_tipo">
-              <option value="info" <?= $config['anuncio_tipo']==='info'?'selected':'' ?>>Informativo (Azul)</option>
-              <option value="exito" <?= $config['anuncio_tipo']==='exito'?'selected':'' ?>>Éxito / Novedad (Verde)</option>
-              <option value="alerta" <?= $config['anuncio_tipo']==='alerta'?'selected':'' ?>>Alerta / Urgente (Rojo)</option>
+              <option value="info" <?= $config['anuncio_tipo']==='info'?'selected':'' ?>>Informativo</option>
+              <option value="exito" <?= $config['anuncio_tipo']==='exito'?'selected':'' ?>>Novedad</option>
+              <option value="alerta" <?= $config['anuncio_tipo']==='alerta'?'selected':'' ?>>Alerta</option>
             </select>
           </div>
         </div>
@@ -1623,13 +1608,13 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 
       <div class="adm-config-grid">
         <div class="adm-config-card">
-          <h3>Plataforma General</h3>
+          <h3>Plataforma</h3>
           <div class="adm-form-group">
-            <label for="cfg_nombre">Nombre de la Escuela</label>
+            <label for="cfg_nombre">Nombre</label>
             <input id="cfg_nombre" class="adm-input" name="nombre_plataforma" maxlength="80" required value="<?= htmlspecialchars($config['nombre_plataforma']) ?>">
           </div>
           <div class="adm-form-group">
-            <label for="cfg_soporte">Correo de Soporte Técnico</label>
+            <label for="cfg_soporte">Correo de soporte</label>
             <input id="cfg_soporte" class="adm-input" type="email" name="correo_soporte" value="<?= htmlspecialchars($config['correo_soporte']) ?>">
           </div>
           <div class="adm-form-row">
@@ -1642,58 +1627,52 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
               </select>
             </div>
             <div class="adm-form-group">
-              <label for="cfg_zona">Zona Horaria</label>
+              <label for="cfg_zona">Zona horaria</label>
               <input id="cfg_zona" class="adm-input" name="zona_horaria" value="<?= htmlspecialchars($config['zona_horaria']) ?>">
             </div>
           </div>
         </div>
 
         <div class="adm-config-card">
-          <h3>Registro y Seguridad</h3>
+          <h3>Acceso</h3>
           <div class="adm-check-row">
             <input type="hidden" name="permitir_registro" value="0">
             <input type="checkbox" id="permitir_registro" name="permitir_registro" value="1" <?= $config['permitir_registro']==='1'?'checked':'' ?>>
-            <label for="permitir_registro">
-              Permitir registro público
-              <small>Habilita o deshabilita la creación de nuevas cuentas desde el inicio.</small>
-            </label>
+            <label for="permitir_registro">Permitir registro público</label>
           </div>
           <div class="adm-form-row">
             <div class="adm-form-group">
-              <label for="cfg_intentos">Máx. Intentos Login</label>
+              <label for="cfg_intentos">Máx. intentos</label>
               <input id="cfg_intentos" class="adm-input" type="number" name="login_max_intentos" min="1" max="20" value="<?= htmlspecialchars($config['login_max_intentos']) ?>">
             </div>
             <div class="adm-form-group">
-              <label for="cfg_ventana">Minutos Bloqueo</label>
+              <label for="cfg_ventana">Bloqueo (min)</label>
               <input id="cfg_ventana" class="adm-input" type="number" name="login_ventana_minutos" min="1" max="120" value="<?= htmlspecialchars($config['login_ventana_minutos']) ?>">
             </div>
           </div>
         </div>
 
         <div class="adm-config-card">
-          <h3>Modo Mantenimiento</h3>
+          <h3>Mantenimiento</h3>
           <div class="adm-check-row">
             <input type="hidden" name="modo_mantenimiento" value="0">
             <input type="checkbox" id="modo_mantenimiento" name="modo_mantenimiento" value="1" <?= $config['modo_mantenimiento']==='1'?'checked':'' ?>>
-            <label for="modo_mantenimiento">
-              Activar Mantenimiento
-              <small>Los estudiantes verán pantalla de mantenimiento; administradores acceden normalmente.</small>
-            </label>
+            <label for="modo_mantenimiento">Activar mantenimiento</label>
           </div>
           <div class="adm-form-group">
-            <label for="cfg_msg_mant">Mensaje de Mantenimiento</label>
+            <label for="cfg_msg_mant">Mensaje</label>
             <textarea id="cfg_msg_mant" class="adm-input" name="mensaje_mantenimiento" rows="3" maxlength="500"><?= htmlspecialchars($config['mensaje_mantenimiento']) ?></textarea>
           </div>
         </div>
       </div>
 
       <div style="margin-bottom:28px">
-        <button type="submit" class="adm-action-btn primary" style="padding:10px 22px;font-size:.9rem"><i class="fi fi-sr-disk"></i> Guardar Toda la Configuración</button>
+        <button type="submit" class="adm-action-btn primary" style="padding:10px 22px;font-size:.9rem"><i class="fi fi-sr-disk"></i> Guardar</button>
       </div>
     </form>
 
     <div class="adm-config-card" style="margin-bottom:24px">
-      <h3><i class="fi fi-sr-key" style="margin-right:6px;color:var(--adm-primary)"></i> Seguridad: Actualizar Contraseña del Administrador</h3>
+      <h3><i class="fi fi-sr-key" style="margin-right:6px;color:var(--adm-primary)"></i> Contraseña de administrador</h3>
       <form method="post" action="index.php?page=admin/password">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
         <div class="adm-form-row" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">

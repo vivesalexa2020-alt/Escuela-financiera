@@ -546,6 +546,20 @@ function clearSignupErrors() {
   });
 }
 
+function validateSignupPassword(pass) {
+  if (!pass || pass.length < 8) {
+    return 'La contraseña debe tener al menos 8 caracteres.';
+  }
+  const onlyAllowedChars = /^[a-z0-9\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]+$/.test(pass);
+  const hasLower = /[a-z]/.test(pass);
+  const hasNumber = /[0-9]/.test(pass);
+  const hasSymbol = /[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]/.test(pass);
+  if (!onlyAllowedChars || !hasLower || !hasNumber || !hasSymbol) {
+    return 'La contraseña solo permite minúsculas, números y símbolos (sin mayúsculas ni espacios), e incluir al menos uno de cada uno.';
+  }
+  return '';
+}
+
 async function handleSignupSubmit(e) {
   e.preventDefault();
   clearSignupErrors();
@@ -568,22 +582,11 @@ async function handleSignupSubmit(e) {
     if (signupEmailErr) signupEmailErr.style.display = 'block';
     valid = false;
   }
-  if (pass.length < 8) {
+  const passError = validateSignupPassword(pass);
+  if (passError) {
     if (signupPassword) signupPassword.classList.add('input-invalid');
     if (signupPasswordErr) {
-      signupPasswordErr.textContent = 'La contraseña debe tener al menos 8 caracteres.';
-      signupPasswordErr.style.display = 'block';
-    }
-    valid = false;
-  }
-  // Validar complejidad: al menos una mayúscula, un número y un carácter especial
-  const hasUpper = /[A-Z]/.test(pass);
-  const hasNumber = /[0-9]/.test(pass);
-  const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(pass);
-  if (!hasUpper || !hasNumber || !hasSpecial) {
-    if (signupPassword) signupPassword.classList.add('input-invalid');
-    if (signupPasswordErr) {
-      signupPasswordErr.textContent = 'La contraseña debe incluir mayúscula, número y carácter especial (!@#$%...).';
+      signupPasswordErr.textContent = passError;
       signupPasswordErr.style.display = 'block';
     }
     valid = false;
@@ -618,13 +621,22 @@ async function handleSignupSubmit(e) {
       await guardarProgresoPendiente();
       if (typeof sincronizarProgresoUnidades === 'function') await sincronizarProgresoUnidades();
       const enCheckoutSuscripcion = /[?&]page=suscripcion(?:&|$)/.test(window.location.search);
-      if (!enCheckoutSuscripcion && typeof irASuscripcionDesdeModal === 'function') {
-        const memActiva = (data.user && data.user.rol === 'admin') || (typeof tieneMembresiaActiva === 'function' && tieneMembresiaActiva());
-        if (!memActiva) {
-          await irASuscripcionDesdeModal(2);
+      const memActiva = (data.user && data.user.rol === 'admin') || (typeof tieneMembresiaActiva === 'function' && tieneMembresiaActiva());
+      if (!enCheckoutSuscripcion && !memActiva) {
+        if (signupMsg) {
+          signupMsg.className = 'form-message success';
+          signupMsg.textContent = '¡Cuenta creada! Redirigiendo al pago de membresía...';
+        }
+        if (typeof irASuscripcionDesdeModal === 'function') {
+          await irASuscripcionDesdeModal(2, true);
           return;
         }
-        if (typeof desbloquearUnidad === 'function') desbloquearUnidad(2);
+        try { localStorage.setItem('ef_unidad_pendiente_desbloqueo', '2'); } catch (e) {}
+        window.location.href = 'index.php?page=suscripcion&checkout=1&unidad=2&registro=1';
+        return;
+      }
+      if (!enCheckoutSuscripcion && typeof desbloquearUnidad === 'function' && memActiva) {
+        desbloquearUnidad(2);
       }
       updateAuthUI();
       closeSignupModal();
@@ -729,15 +741,16 @@ async function syncMembresiaDesdeAPI() {
     const data = await res.json();
     if (data.success && data.membresia) {
       const user = getCurrentUser();
-      const key = MEMBRESIA_KEY + ((user && user.email) ? user.email.toLowerCase() : 'invitado');
+      const email = (user && user.email) ? String(user.email).toLowerCase() : 'invitado';
+      const key = MEMBRESIA_KEY + email;
       const activa = data.membresia.tipo_membresia !== 'gratis' && !!data.membresia.activa;
       localStorage.setItem(key, JSON.stringify({
         activa: activa,
         tipo: data.membresia.tipo_membresia,
         fecha: data.membresia.fecha_inicio
       }));
-      if (Array.isArray(data.unidades_pagadas)) {
-        localStorage.setItem(RETICULA_PAGADAS_KEY + String(user.email).toLowerCase(), JSON.stringify(data.unidades_pagadas));
+      if (user && user.email && Array.isArray(data.unidades_pagadas)) {
+        localStorage.setItem(RETICULA_PAGADAS_KEY + email, JSON.stringify(data.unidades_pagadas));
       }
     }
   } catch (e) { /* sin conexión, usar cache local */ }
@@ -1231,9 +1244,9 @@ const RETICULA_ARRAY_KEY = 'edu_fin_reticula_';
 const RETICULA_PAGADAS_KEY = 'edu_fin_unidades_pagadas_';
 
 const RETICULA_SEMESTRES = [
-  { id: 1, nivel: 'Básico', titulo: 'Nivel 1 (Básico — Unidad 1 gratis)', limite: 4, requeridoPrevio: 0, gratis: true },
-  { id: 2, nivel: 'Intermedio', titulo: 'Nivel 2 (Intermedio)', limite: 4, requeridoPrevio: 4, gratis: false },
-  { id: 3, nivel: 'Avanzado', titulo: 'Nivel 3 (Avanzado)', limite: 4, requeridoPrevio: 1, gratis: false }
+  { id: 1, nivel: 'Básico', titulo: 'Semestre 1 · Nivel 1 (Básico — Unidad 1 gratis)', limite: 4, requeridoPrevio: 0, gratis: true },
+  { id: 2, nivel: 'Intermedio', titulo: 'Semestre 2 · Nivel 2 (Intermedio)', limite: 4, requeridoPrevio: 4, gratis: false },
+  { id: 3, nivel: 'Avanzado', titulo: 'Semestre 3 · Nivel 3 (Avanzado)', limite: 4, requeridoPrevio: 1, gratis: false }
 ];
 
 const RETICULA_MATERIAS = [
@@ -1316,7 +1329,7 @@ const RETICULA_MATERIAS = [
   // NIVEL 2 (Intermedio)
   {
     id: 'fondo-emergencia', semestre: 1, icon: '<i class="fi fi-rr-shield-check"></i>',
-    nombre: 'Aprende a ahorrar y crea tu fondo de emergencia',
+    nombre: 'Unidad 4: Aprende a ahorrar y crea tu fondo de emergencia',
     desc: 'Págate primero (principio de Clason) y construye tu escudo de 3 a 6 meses de gastos con un hábito de ahorro automático.',
     temario: ['Págate primero: el 10% mágico (Clason)', 'Cálculo de tu fondo de paz mental', 'Cuentas de ahorro de alta liquidez', 'Estrategias antibloqueo'],
     videos: [
@@ -1340,7 +1353,7 @@ const RETICULA_MATERIAS = [
   },
   {
     id: 'control-deudas', semestre: 2, icon: '<i class="fi fi-rr-credit-card"></i>',
-    nombre: 'Crédito bancario y Buró: negocia como un experto',
+    nombre: 'Unidad 5: Crédito bancario y Buró: negocia como un experto',
     desc: 'Score crediticio, renegociación sin quitas y cómo usar el crédito a tu favor: CAT, historial, rebus créditos.',
     temario: ['El CAT y el costo real de las tarjetas', 'Score crediticio: cómo subirlo y cuidarlo', 'Negociación de créditos sin quitas destructivas'],
     videos: [
@@ -1363,7 +1376,7 @@ const RETICULA_MATERIAS = [
   },
   {
     id: 'materiales-herramientas', semestre: 2, icon: '<i class="fi fi-rr-tools"></i>',
-    nombre: 'Materiales y herramientas digitales',
+    nombre: 'Unidad 6: Materiales y herramientas digitales',
     desc: 'Plantillas automatizadas en Excel, calculadoras y apps para gestionar tus finanzas.',
     temario: ['Plantillas financieras automatizadas', 'Apps de seguimiento en tiempo real', 'Calculadoras de amortización'],
     videos: [
@@ -1387,7 +1400,7 @@ const RETICULA_MATERIAS = [
   // NIVELES 2 y 3 (Inversiones y Patrimonio)
   {
     id: 'ahorro-inversion', semestre: 2, icon: '<i class="fi fi-rr-chart-line-up"></i>',
-    nombre: 'Estrategias de inversión y renta fija',
+    nombre: 'Unidad 7: Estrategias de inversión y renta fija',
     desc: 'Pon tu dinero a trabajar con instrumentos regulados de bajo riesgo y renta fija.',
     temario: ['CETES Directo y Bonos gubernamentales', 'Interés compuesto y valor del dinero en el tiempo', 'Inflación vs rendimiento real'],
     videos: [
@@ -1410,7 +1423,7 @@ const RETICULA_MATERIAS = [
   },
   {
     id: 'fondos-bolsa', semestre: 2, icon: '<i class="fi fi-rr-chart-histogram"></i>',
-    nombre: 'Fondos indexados y renta variable',
+    nombre: 'Unidad 8: Fondos indexados y renta variable',
     desc: 'Aprende a invertir a largo plazo en índices globales como el S&P 500.',
     temario: ['Qué son los ETFs y fondos indexados', 'Aportaciones periódicas (Dollar Cost Averaging)', 'Gestión del riesgo y horizonte temporal'],
     videos: [
@@ -1434,7 +1447,7 @@ const RETICULA_MATERIAS = [
   },
   {
     id: 'proteccion-impuestos', semestre: 3, icon: '<i class="fi fi-rr-bank"></i>',
-    nombre: 'Protección patrimonial e impuestos',
+    nombre: 'Unidad 9: Protección patrimonial e impuestos',
     desc: 'Seguros indispensables y optimización fiscal para proteger tu capital.',
     temario: ['Seguros de gastos médicos y vida', 'Deducciones personales para devolución de impuestos', 'Plan personal de retiro (PPR)'],
     videos: [
@@ -1459,7 +1472,7 @@ const RETICULA_MATERIAS = [
   // NIVEL 3 (Avanzado - Libertad Financiera)
   {
     id: 'emprendimiento', semestre: 3, icon: '<i class="fi fi-rr-bulb"></i>',
-    nombre: 'Emprendimiento y modelos de negocio',
+    nombre: 'Unidad 10: Emprendimiento y modelos de negocio',
     desc: 'Valida ideas, crea negocios rentables y diversifica tus fuentes de ingresos.',
     temario: ['Validación de ideas de negocio con bajo capital', 'Flujo de caja del negocio', 'Estrategias de ventas y pricing'],
     videos: [
@@ -1483,7 +1496,7 @@ const RETICULA_MATERIAS = [
   },
   {
     id: 'bienes-raices', semestre: 3, icon: '<i class="fi fi-rr-building"></i>',
-    nombre: 'Inversión inmobiliaria y FIBRAs',
+    nombre: 'Unidad 11: Inversión inmobiliaria y FIBRAs',
     desc: 'Participa en el sector inmobiliario con bajo capital a través de FIBRAs y rentas.',
     temario: ['Fideicomisos de bienes raíces (FIBRAs)', 'Rentas tradicionales vs temporales', 'Plusvalía y flujo constante'],
     videos: [
@@ -1506,7 +1519,7 @@ const RETICULA_MATERIAS = [
   },
   {
     id: 'libertad-financiera', semestre: 3, icon: '<i class="fi fi-rr-trophy"></i>',
-    nombre: 'Independencia y legado financiero',
+    nombre: 'Unidad 12: Independencia y legado financiero',
     desc: 'Consolida tu portafolio patrimonial definitivo para vivir de tus rentas e inversiones.',
     temario: ['La regla del 4% para retiro', 'Portafolios todo terreno', 'Plan financiero a 10 y 20 años'],
     videos: [
@@ -1760,20 +1773,8 @@ function getMembresia() {
   try {
     const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : null;
-    if (parsed && parsed.activa) return parsed;
+    if (parsed && parsed.activa === true && parsed.tipo !== 'gratis') return parsed;
   } catch (e) {}
-
-  // Si pagó como invitado y después creó su cuenta, heredar la inscripción.
-  if (getCurrentUser()) {
-    try {
-      const rawInvitado = localStorage.getItem(MEMBRESIA_KEY + 'invitado');
-      const parsedInvitado = rawInvitado ? JSON.parse(rawInvitado) : null;
-      if (parsedInvitado && parsedInvitado.activa) {
-        localStorage.setItem(key, rawInvitado);
-        return parsedInvitado;
-      }
-    } catch (e) {}
-  }
 
   return { activa: false };
 }
@@ -2663,7 +2664,9 @@ function inscribirMateriaActual() {
   const chk = puedeInscribir(id);
   if (!chk.ok) {
     if (chk.motivo === 'pago') {
-      window.location.href = 'index.php?page=suscripcion';
+      const unidad = Math.min(12, Math.max(2, getUnidadMateria(getMateriaPorId(id)) || 2));
+      try { localStorage.setItem('ef_unidad_pendiente_desbloqueo', String(unidad)); } catch (e) {}
+      window.location.href = 'index.php?page=suscripcion&checkout=1&unidad=' + unidad;
       return;
     }
     openReticulaModal(id);
@@ -3203,8 +3206,15 @@ async function syncMembershipFromBackend() {
     if (data && data.success && data.membresia) {
       const m = data.membresia;
       const isPaid = (m.activa == 1 && (m.tipo_membresia === 'pro' || m.tipo_membresia === 'premium'));
+      localStorage.setItem(getMembresiaStorageKey(), JSON.stringify({
+        activa: isPaid,
+        tipo: m.tipo_membresia,
+        fecha: m.fecha_inicio
+      }));
+      if (user.email && Array.isArray(data.unidades_pagadas)) {
+        localStorage.setItem(RETICULA_PAGADAS_KEY + String(user.email).toLowerCase(), JSON.stringify(data.unidades_pagadas));
+      }
       if (isPaid) {
-        localStorage.setItem(getMembresiaStorageKey(), JSON.stringify({ activa: true, tipo: m.tipo_membresia }));
         const memLockBanner = document.getElementById('membershipLockBanner');
         if (memLockBanner) memLockBanner.style.display = 'none';
         const protectedSection = document.getElementById('protectedContent');

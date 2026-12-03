@@ -126,8 +126,14 @@ class AuthController extends Controller {
             $this->jsonResponse(['success' => false, 'message' => 'La contraseña debe tener al menos 8 caracteres'], 400);
         }
 
-        if (!preg_match('/[A-Z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[!@#$%^&*(),.?":{}|<>]/', $password)) {
-            $this->jsonResponse(['success' => false, 'message' => 'La contraseña debe incluir mayúscula, número y carácter especial'], 400);
+        if (!preg_match('/^[a-z0-9\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]+$/', $password)
+            || !preg_match('/[a-z]/', $password)
+            || !preg_match('/[0-9]/', $password)
+            || !preg_match('/[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]/', $password)) {
+            $this->jsonResponse([
+                'success' => false,
+                'message' => 'La contraseña solo permite letras minúsculas, números y símbolos (sin mayúsculas ni espacios), e incluir al menos una minúscula, un número y un símbolo'
+            ], 400);
         }
 
         // Rate limiting: 3 intentos cada 60 min
