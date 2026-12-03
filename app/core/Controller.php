@@ -128,6 +128,22 @@ abstract class Controller {
     }
 
     /**
+     * Valida que la contraseña tenga mín. 8 caracteres y solo use minúsculas, números y símbolos.
+     */
+    protected function validatePasswordFormat(string $password): ?string {
+        if (strlen($password) < 8) {
+            return 'La contraseña debe tener al menos 8 caracteres';
+        }
+        if (!preg_match('/^[a-z0-9\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]+$/', $password)
+            || !preg_match('/[a-z]/', $password)
+            || !preg_match('/[0-9]/', $password)
+            || !preg_match('/[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]/', $password)) {
+            return 'La contraseña solo permite letras minúsculas, números y símbolos (sin mayúsculas ni espacios), e incluir al menos una minúscula, un número y un símbolo';
+        }
+        return null;
+    }
+
+    /**
      * Renderiza una vista MVC
      */
     protected function view(string $viewPath, array $data = [], ?string $layout = 'main'): void {

@@ -4,6 +4,35 @@ namespace App\Models;
 use App\Core\Model;
 
 class MembershipModel extends Model {
+    private static bool $pagosTableChecked = false;
+
+    public function ensurePagosTable(): void {
+        if (self::$pagosTableChecked) {
+            return;
+        }
+        self::$pagosTableChecked = true;
+        $this->db->exec("
+            CREATE TABLE IF NOT EXISTS `pagos` (
+              `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `usuario_id` INT UNSIGNED NOT NULL,
+              `unidad` TINYINT UNSIGNED NOT NULL DEFAULT 2,
+              `monto` DECIMAL(10,2) NOT NULL,
+              `metodo_pago` ENUM('spei','tarjeta') NOT NULL,
+              `referencia` VARCHAR(100) NOT NULL,
+              `estado` ENUM('pendiente','aprobado','rechazado') NOT NULL DEFAULT 'pendiente',
+              `fecha_creacion` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+              `fecha_revision` DATETIME NULL DEFAULT NULL,
+              `revisado_por` INT UNSIGNED NULL DEFAULT NULL,
+              `notas` VARCHAR(255) NULL DEFAULT NULL,
+              PRIMARY KEY (`id`),
+              UNIQUE KEY `uq_pagos_referencia` (`referencia`),
+              KEY `idx_pagos_usuario_id` (`usuario_id`),
+              KEY `idx_pagos_estado` (`estado`),
+              CONSTRAINT `fk_pagos_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ");
+    }
+
     public function getByUser(int $userId): array {
         $stmt = $this->db->prepare("
             SELECT activa, tipo_membresia, fecha_inicio, fecha_vencimiento 
@@ -80,6 +109,7 @@ class MembershipModel extends Model {
     }
 
     public function crearSolicitudPago(int $userId, int $unidad, float $monto, string $metodo, string $referencia): int {
+        $this->ensurePagosTable();
         $stmt = $this->db->prepare("
             INSERT INTO pagos (usuario_id, unidad, monto, metodo_pago, referencia, estado)
             VALUES (?, ?, ?, ?, ?, 'pendiente')
@@ -89,6 +119,7 @@ class MembershipModel extends Model {
     }
 
     public function referenciaPagoExiste(string $referencia): bool {
+        $this->ensurePagosTable();
         $stmt = $this->db->prepare("SELECT COUNT(*) FROM pagos WHERE referencia = ?");
         $stmt->execute([$referencia]);
         return (int)$stmt->fetchColumn() > 0;
@@ -102,6 +133,7 @@ class MembershipModel extends Model {
     }
 
     public function obtenerPagosPendientes(): array {
+        $this->ensurePagosTable();
         $stmt = $this->db->query("
             SELECT p.id, p.usuario_id, p.unidad, p.monto, p.metodo_pago, p.referencia, p.estado, p.fecha_creacion,
                    u.nombre AS usuario_nombre, u.email AS usuario_email
@@ -114,6 +146,7 @@ class MembershipModel extends Model {
     }
 
     public function obtenerUnidadesPagadas(int $userId): array {
+        $this->ensurePagosTable();
         $stmt = $this->db->prepare("
             SELECT DISTINCT unidad
             FROM pagos

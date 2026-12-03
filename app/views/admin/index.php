@@ -1680,7 +1680,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
           <div class="adm-form-group"><label for="pwd_new">Nueva Contraseña</label><input id="pwd_new" class="adm-input" type="password" name="password_nueva" minlength="8" required></div>
           <div class="adm-form-group"><label for="pwd_conf">Confirmar Nueva Contraseña</label><input id="pwd_conf" class="adm-input" type="password" name="password_confirmar" minlength="8" required></div>
         </div>
-        <p class="adm-help" style="margin:0 0 12px">Mínimo 8 caracteres, al menos una mayúscula, un número y un carácter especial.</p>
+        <p class="adm-help" style="margin:0 0 12px">Mínimo 8 caracteres: solo minúsculas, números y símbolos (sin mayúsculas).</p>
         <button type="submit" class="adm-action-btn primary">Actualizar Contraseña</button>
       </form>
     </div>

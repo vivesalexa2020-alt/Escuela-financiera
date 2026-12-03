@@ -80,12 +80,9 @@ class UserController extends Controller {
             $this->jsonResponse(['success' => false, 'message' => 'Todos los campos son obligatorios'], 400);
         }
 
-        if (strlen($passwordNueva) < 8) {
-            $this->jsonResponse(['success' => false, 'message' => 'La contraseña debe tener al menos 8 caracteres'], 400);
-        }
-
-        if (!preg_match('/[A-Z]/', $passwordNueva) || !preg_match('/[0-9]/', $passwordNueva) || !preg_match('/[!@#$%^&*(),.?":{}|<>]/', $passwordNueva)) {
-            $this->jsonResponse(['success' => false, 'message' => 'La contraseña debe incluir mayúscula, número y carácter especial'], 400);
+        $passwordError = $this->validatePasswordFormat($passwordNueva);
+        if ($passwordError !== null) {
+            $this->jsonResponse(['success' => false, 'message' => $passwordError], 400);
         }
 
         try {

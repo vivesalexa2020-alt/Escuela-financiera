@@ -122,18 +122,9 @@ class AuthController extends Controller {
             $this->jsonResponse(['success' => false, 'message' => 'Correo electrónico inválido'], 400);
         }
 
-        if (strlen($password) < 8) {
-            $this->jsonResponse(['success' => false, 'message' => 'La contraseña debe tener al menos 8 caracteres'], 400);
-        }
-
-        if (!preg_match('/^[a-z0-9\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]+$/', $password)
-            || !preg_match('/[a-z]/', $password)
-            || !preg_match('/[0-9]/', $password)
-            || !preg_match('/[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]/', $password)) {
-            $this->jsonResponse([
-                'success' => false,
-                'message' => 'La contraseña solo permite letras minúsculas, números y símbolos (sin mayúsculas ni espacios), e incluir al menos una minúscula, un número y un símbolo'
-            ], 400);
+        $passwordError = $this->validatePasswordFormat($password);
+        if ($passwordError !== null) {
+            $this->jsonResponse(['success' => false, 'message' => $passwordError], 400);
         }
 
         // Rate limiting: 3 intentos cada 60 min
@@ -174,6 +165,55 @@ class AuthController extends Controller {
         } catch (\Exception $e) {
             Logger::error('Excepción en registro', ['error' => $e->getMessage()]);
             $this->jsonResponse(['success' => false, 'message' => 'Error al crear la cuenta'], 500);
+        }
+    }
+
+    public function resetPassword(): void {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->jsonResponse(['success' => false, 'message' => 'Método no permitido'], 405);
+        }
+
+        $data = $this->getRequestData();
+        $this->validateCsrf();
+
+        $email    = strtolower(trim($data['email'] ?? ''));
+        $password = $data['password'] ?? '';
+
+        if (empty($email) || empty($password)) {
+            $this->jsonResponse(['success' => false, 'message' => 'Correo y nueva contraseña son obligatorios'], 400);
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->jsonResponse(['success' => false, 'message' => 'Correo electrónico inválido'], 400);
+        }
+
+        $passwordError = $this->validatePasswordFormat($password);
+        if ($passwordError !== null) {
+            $this->jsonResponse(['success' => false, 'message' => $passwordError], 400);
+        }
+
+        $rateLimit = $this->rateLimiter->check('recuperar_password', 5, 15);
+        if (!$rateLimit['permitido']) {
+            $this->jsonResponse(['success' => false, 'message' => $rateLimit['mensaje']], 429);
+        }
+
+        try {
+            $usuario = $this->userModel->findByEmail($email);
+            if (!$usuario) {
+                $this->jsonResponse(['success' => false, 'message' => 'No existe una cuenta activa con ese correo electrónico'], 404);
+            }
+
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $this->userModel->updatePassword((int)$usuario['id'], $hash);
+
+            $this->jsonResponse([
+                'success'    => true,
+                'message'    => 'Tu contraseña ha sido actualizada. Ya puedes iniciar sesión.',
+                'csrf_token' => Csrf::generateToken()
+            ]);
+        } catch (\Throwable $e) {
+            Logger::error('Error al restablecer contraseña', ['error' => $e->getMessage()]);
+            $this->jsonResponse(['success' => false, 'message' => 'Error al restablecer la contraseña'], 500);
         }
     }
 

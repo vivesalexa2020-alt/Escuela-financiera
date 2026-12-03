@@ -456,22 +456,11 @@ async function handleForgotSubmit(e) {
     if (forgotEmailErr) forgotEmailErr.style.display = 'block';
     valid = false;
   }
-  if (pass.length < 8) {
+  const passError = validateSignupPassword(pass);
+  if (passError) {
     if (forgotPassword) forgotPassword.classList.add('input-invalid');
     if (forgotPasswordErr) {
-      forgotPasswordErr.textContent = 'La contraseña debe tener al menos 8 caracteres.';
-      forgotPasswordErr.style.display = 'block';
-    }
-    valid = false;
-  }
-  // Validar complejidad: al menos una mayúscula, un número y un carácter especial
-  const hasUpper = /[A-Z]/.test(pass);
-  const hasNumber = /[0-9]/.test(pass);
-  const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(pass);
-  if (!hasUpper || !hasNumber || !hasSpecial) {
-    if (forgotPassword) forgotPassword.classList.add('input-invalid');
-    if (forgotPasswordErr) {
-      forgotPasswordErr.textContent = 'La contraseña debe incluir mayúscula, número y carácter especial (!@#$%...).';
+      forgotPasswordErr.textContent = passError;
       forgotPasswordErr.style.display = 'block';
     }
     valid = false;
@@ -483,13 +472,41 @@ async function handleForgotSubmit(e) {
   }
   if (!valid) return;
 
-  // NOTA: La recuperación real de contraseña requiere un flujo por email (token).
-  // Por ahora se muestra un mensaje informativo ya que no existe endpoint de reset.
-  if (forgotMsg) {
-    forgotMsg.className = 'form-message success';
-    forgotMsg.innerHTML = 'Si existe una cuenta con ese correo, recibirás instrucciones para restablecer tu contraseña.<br><button type="button" onclick="openLoginModal()" class="btn-cta-yellow" style="margin-top:12px; width:100%; justify-content:center; padding:9px;">Volver al inicio de sesión</button>';
+  if (!CSRF_TOKEN) await loadCsrfToken();
+
+  const submitBtn = forgotForm ? forgotForm.querySelector('button[type="submit"]') : null;
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Actualizando...'; }
+
+  try {
+    const res = await fetch(API_BASE + '/index.php?endpoint=recuperar-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getCsrfHeaders() },
+      credentials: 'include',
+      body: JSON.stringify({ email, password: pass, csrf_token: CSRF_TOKEN })
+    });
+    const data = await res.json();
+    if (data.csrf_token) CSRF_TOKEN = data.csrf_token;
+
+    if (data.success) {
+      if (forgotMsg) {
+        forgotMsg.className = 'form-message success';
+        forgotMsg.innerHTML = (data.message || 'Tu contraseña ha sido actualizada.') + '<br><button type="button" onclick="openLoginModal()" class="btn-cta-yellow" style="margin-top:12px; width:100%; justify-content:center; padding:9px;">Iniciar sesión</button>';
+      }
+      if (forgotForm) forgotForm.reset();
+    } else {
+      if (forgotMsg) {
+        forgotMsg.className = 'form-message error';
+        forgotMsg.textContent = data.message || 'No se pudo restablecer la contraseña.';
+      }
+    }
+  } catch (err) {
+    if (forgotMsg) {
+      forgotMsg.className = 'form-message error';
+      forgotMsg.textContent = 'Error de conexión. Verifica que el servidor esté activo.';
+    }
+  } finally {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Restablecer mi contraseña'; }
   }
-  if (forgotForm) forgotForm.reset();
 }
 
 // ------------------------------------------------------------
@@ -2808,18 +2825,10 @@ async function handlePasswordSubmit(e) {
     if (msg) { msg.className = 'form-message error'; msg.textContent = 'Ingresa tu contraseña actual.'; }
     return;
   }
-  if (nueva.length < 8) {
+  const passError = validateSignupPassword(nueva);
+  if (passError) {
     if (newEl) newEl.classList.add('input-invalid');
-    if (msg) { msg.className = 'form-message error'; msg.textContent = 'La nueva contraseña debe tener al menos 8 caracteres.'; }
-    return;
-  }
-  // Validar complejidad: al menos una mayúscula, un número y un carácter especial
-  const hasUpper = /[A-Z]/.test(nueva);
-  const hasNumber = /[0-9]/.test(nueva);
-  const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(nueva);
-  if (!hasUpper || !hasNumber || !hasSpecial) {
-    if (newEl) newEl.classList.add('input-invalid');
-    if (msg) { msg.className = 'form-message error'; msg.textContent = 'La contraseña debe incluir mayúscula, número y carácter especial (!@#$%...).'; }
+    if (msg) { msg.className = 'form-message error'; msg.textContent = passError; }
     return;
   }
   if (nueva !== conf) {

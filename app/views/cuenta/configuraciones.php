@@ -233,11 +233,11 @@
               </div>
               <div class="settings-field">
                 <label for="configNewPassword">Nueva contraseña</label>
-                <input type="password" id="configNewPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+                <input type="password" id="configNewPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
               </div>
               <div class="settings-field">
                 <label for="configConfirmPassword">Confirmar nueva contraseña</label>
-                <input type="password" id="configConfirmPassword" required minlength="6" placeholder="Repite tu nueva contraseña">
+                <input type="password" id="configConfirmPassword" required minlength="8" placeholder="Repite tu nueva contraseña">
               </div>
               <button type="submit" class="btn-cta-yellow settings-btn">Actualizar contraseña</button>
             </form>
@@ -608,7 +608,7 @@
         <div>
           <label style="font-size: 14px; font-weight: 600; color: var(--text-dark);">Nueva contraseña</label>
           <div class="password-field">
-            <input type="password" id="forgotPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+            <input type="password" id="forgotPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
             <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('forgotPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>

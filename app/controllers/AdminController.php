@@ -843,7 +843,7 @@ class AdminController extends Controller {
         $usuario = $this->userModel->findByEmail((string)Session::get('email', ''));
         if (!$usuario || !password_verify($actual, $usuario['password_hash'])) { $this->redirectTo('admin', ['error' => 'password_actual', 'tab' => 'config']); }
         if ($nueva !== $confirmar) { $this->redirectTo('admin', ['error' => 'password_coincide', 'tab' => 'config']); }
-        if (strlen($nueva) < 8 || !preg_match('/[A-Z]/', $nueva) || !preg_match('/[0-9]/', $nueva) || !preg_match('/[!@#$%^&*(),.?":{}|<>]/', $nueva)) {
+        if ($this->validatePasswordFormat($nueva) !== null) {
             $this->redirectTo('admin', ['error' => 'password_debil', 'tab' => 'config']);
         }
         $hash = password_hash($nueva, PASSWORD_DEFAULT);
@@ -1137,7 +1137,7 @@ class AdminController extends Controller {
                 'password_actual'  => 'La contraseña actual no es correcta.',
                 'email_exists'     => 'Ya existe una cuenta registrada con ese correo electrónico.',
                 'password_coincide'=> 'La nueva contraseña y su confirmación no coinciden.',
-                'password_debil'   => 'La nueva contraseña debe tener al menos 8 caracteres e incluir mayúscula, número y carácter especial.',
+                'password_debil'   => 'La nueva contraseña debe tener mín. 8 caracteres y solo usar minúsculas, números y símbolos.',
             ];
             $key = is_string($_GET['error']) ? $_GET['error'] : 'datos';
             return ['tipo' => 'error', 'texto' => $map[$key] ?? 'Ocurrió un error.'];
