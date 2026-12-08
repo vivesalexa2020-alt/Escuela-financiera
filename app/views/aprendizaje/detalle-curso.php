@@ -11,9 +11,9 @@ $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
     : [];
 
 $semestresAula = [
-    1 => ['titulo' => 'Semestre 1 · Nivel Básico', 'subtitulo' => 'Unidades 1 a 4'],
-    2 => ['titulo' => 'Semestre 2 · Nivel Intermedio', 'subtitulo' => 'Unidades 5 a 8'],
-    3 => ['titulo' => 'Semestre 3 · Nivel Avanzado', 'subtitulo' => 'Unidades 9 a 12'],
+    1 => ['titulo' => 'Semestre 1 · Básico', 'subtitulo' => 'U1–U4'],
+    2 => ['titulo' => 'Semestre 2 · Intermedio', 'subtitulo' => 'U5–U8'],
+    3 => ['titulo' => 'Semestre 3 · Avanzado', 'subtitulo' => 'U9–U12'],
 ];
 
 $unidadesAula = [
@@ -252,14 +252,14 @@ $unidadesAula = [
             <path d="M199,130 l1,14 M204,130 l0,14 M209,130 l-1,14" stroke="#fabb15" stroke-width="4" stroke-linecap="round"/>
           </g>
         </svg>
-        <div class="page-current-title" id="pageCurrentTitle"><?= $esDemo ? 'Unidad 1 Gratis' : 'Aula Virtual Demo' ?></div>
+        <div class="page-current-title" id="pageCurrentTitle"><?= $esDemo ? 'Unidad 1' : 'Aula Virtual' ?></div>
       </div>
     </div>
     <div class="logged-topbar-right">
       <?php if ($esDemo): ?>
         <a href="index.php?page=home&skip_splash=1" class="demo-login-btn">
           <i class="fi fi-rr-home"></i>
-          <span>Regresar al inicio</span>
+          <span>Inicio</span>
         </a>
       <?php else: ?>
         <span class="topbar-greeting">Hola, <strong id="topbarUserName">Estudiante</strong></span>
@@ -285,7 +285,7 @@ $unidadesAula = [
             <circle cx="120" cy="58" r="7" fill="#F5B800"/>
           </g>
         </svg>
-        <span>Educación <strong>Financiera</strong> | Aula Virtual</span>
+        <span>Educación <strong>Financiera</strong></span>
       </a>
     </div>
   </header>
@@ -294,11 +294,11 @@ $unidadesAula = [
   <aside class="demo-progress-bar-strip">
     <div class="container progress-strip-inner">
       <div class="progress-strip-info">
-        <span><i class="fi fi-rr-book-open-cover" style="margin-right:5px;"></i> Estudiando: <strong id="stripUnitName">Unidad 1 — Psicología del dinero y cambio de hábitos</strong></span>
+        <span><i class="fi fi-rr-book-open-cover" style="margin-right:5px;"></i> <strong id="stripUnitName">Unidad 1 — Psicología y hábitos financieros</strong></span>
       </div>
       <div>
         <a href="index.php?page=home&skip_splash=1#testimonios" style="color: var(--verde-principal); font-weight: 600; font-size: 14.5px;">
-          Ver historias de éxito y testimonios →
+          Testimonios →
         </a>
       </div>
     </div>
@@ -313,8 +313,8 @@ $unidadesAula = [
         <div class="course-menu-card">
           <div class="menu-card-header">
             <h3>
-              <span>Plan de Aprendizaje</span>
-              <span class="status-tag" id="menuStatusTag">8 lecciones gratis</span>
+              <span>Temario</span>
+              <span class="status-tag" id="menuStatusTag">8 / 96</span>
             </h3>
           </div>
 
@@ -329,11 +329,11 @@ $unidadesAula = [
               <div class="unit-accordion" id="unitAccordion<?= $uId ?>">
                 <div class="unit-title-bar<?= $esGratis ? ' unit-active' : '' ?>" id="unitBar<?= $uId ?>" onclick="toggleUnit('unit<?= $uId ?>')">
                   <span><i class="fi <?= htmlspecialchars($u['icono']) ?>" style="margin-right:6px;"></i> <?= htmlspecialchars($u['titulo']) ?></span>
-                  <span class="unit-badge <?= $esGratis ? 'badge-open' : 'badge-locked' ?>"><?= $esGratis ? '8 lecciones gratis' : '<i class="fi fi-sr-lock"></i> 8 lecciones' ?></span>
+                  <span class="unit-badge <?= $esGratis ? 'badge-open' : 'badge-locked' ?>"><?= $esGratis ? 'Gratis' : '<i class="fi fi-sr-lock"></i>' ?></span>
                 </div>
                 <ul class="lesson-list" id="unit<?= $uId ?>List"<?= $esGratis ? '' : ' style="display: none;"' ?>>
                   <?php foreach ($u['lecciones'] as $lId => $lTitle): ?>
-                    <li class="lesson-item<?= $lId === 1 ? ' active' : '' ?><?= $esGratis ? '' : ' locked' ?>" id="itemLesson<?= (int)$lId ?>" onclick="selectLesson(<?= (int)$lId ?>)"><div class="lesson-info"><span class="lesson-icon"><i class="fi <?= $esGratis ? 'fi-rr-play-alt' : 'fi-sr-lock' ?>"></i></span><span><?= (int)$lId ?>. <?= htmlspecialchars($lTitle) ?></span></div><span class="lesson-status" style="color: <?= $esGratis ? 'var(--verde-claro)' : 'var(--gris-medio)' ?>;"><?= $esGratis ? 'Gratis' : 'Bloqueada' ?></span></li>
+                    <li class="lesson-item<?= $lId === 1 ? ' active' : '' ?><?= $esGratis ? '' : ' locked' ?>" id="itemLesson<?= (int)$lId ?>" onclick="selectLesson(<?= (int)$lId ?>)"><div class="lesson-info"><span class="lesson-icon"><i class="fi <?= $esGratis ? 'fi-rr-play-alt' : 'fi-sr-lock' ?>"></i></span><span><?= (int)$lId ?>. <?= htmlspecialchars($lTitle) ?></span></div><span class="lesson-status" style="color: <?= $esGratis ? 'var(--verde-claro)' : 'var(--gris-medio)' ?>;"></span></li>
                   <?php endforeach; ?>
                 </ul>
               </div>
@@ -348,9 +348,9 @@ $unidadesAula = [
           <div class="lesson-player-header">
             <span class="lesson-meta-tag" id="lessonTag">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-              <span id="lessonTagText">Lección 1 de 8 (Mes Gratis)</span>
+              <span id="lessonTagText">Lección 1 de 8</span>
             </span>
-            <span style="font-size: 15px; color: var(--gris-medio);" id="lessonDuration">Duración: 12 min</span>
+            <span style="font-size: 15px; color: var(--gris-medio);" id="lessonDuration">12 min</span>
           </div>
 
           <h3 class="lesson-title" id="playerTitle">1. Diagnóstico de tu dinero: ¿A dónde se va lo que ganas?</h3>
@@ -358,19 +358,19 @@ $unidadesAula = [
           <!-- TABS DE RECURSOS DE LA LECCIÓN -->
           <div class="lesson-content-tabs">
             <button type="button" class="lesson-tab-btn active" id="btnTabVideo" onclick="switchLessonTab('video')">
-              <i class="fi fi-rr-play-alt" style="margin-right:5px;"></i> Video Clase
+              <i class="fi fi-rr-play-alt" style="margin-right:5px;"></i> Video
             </button>
             <button type="button" class="lesson-tab-btn" id="btnTabEjercicio" onclick="switchLessonTab('ejercicio')">
-              <i class="fi fi-rr-edit" style="margin-right:5px;"></i> Ejercicio Práctico
+              <i class="fi fi-rr-edit" style="margin-right:5px;"></i> Ejercicio
             </button>
             <button type="button" class="lesson-tab-btn" id="btnTabAudio" onclick="switchLessonTab('audio')">
-              <i class="fi fi-rr-headphones" style="margin-right:5px;"></i> Audio / Podcast
+              <i class="fi fi-rr-headphones" style="margin-right:5px;"></i> Audio
             </button>
             <button type="button" class="lesson-tab-btn" id="btnTabLibro" onclick="switchLessonTab('libro')">
-              <i class="fi fi-rr-book-alt" style="margin-right:5px;"></i> Lectura / Libro
+              <i class="fi fi-rr-book-alt" style="margin-right:5px;"></i> Lectura
             </button>
             <button type="button" class="lesson-tab-btn" id="btnTabTexto" onclick="switchLessonTab('texto')">
-              <i class="fi fi-rr-document" style="margin-right:5px;"></i> Resumen Teórico
+              <i class="fi fi-rr-document" style="margin-right:5px;"></i> Resumen
             </button>
           </div>
 
@@ -530,10 +530,10 @@ $unidadesAula = [
           <!-- NAVEGACIÓN ENTRE LECCIONES -->
           <div class="lesson-nav-actions" id="playerNavActions">
             <button class="btn-step-prev" id="btnPrevLesson" onclick="stepLesson(-1)" disabled style="opacity: 0.5;">
-              ← Lección anterior
+              ← Anterior
             </button>
             <button class="btn-step-next" id="btnNextLesson" onclick="stepLesson(1)">
-              <span>Siguiente lección</span>
+              <span>Siguiente</span>
               <span>→</span>
             </button>
           </div>
@@ -541,25 +541,25 @@ $unidadesAula = [
           <!-- BANNER AL COMPLETAR UNIDAD 1 (OPCIÓN 4: GUARDAR PROGRESO) -->
           <div class="finish-unit-banner" id="finishUnitBanner" style="display: none;">
             <div class="finish-unit-banner-content">
-              <div class="finish-unit-badge" id="finishUnitBadge"><i class="fi fi-sr-sparkles"></i> ¡Felicidades! Completaste la Unidad 1</div>
-              <h4 id="finishUnitTitle">¿Listo para guardar tu avance y continuar a la Unidad 2?</h4>
-              <p id="finishUnitBannerDesc">Completaste la Unidad 1. Crea tu cuenta y activa tu membresía para continuar.</p>
+              <div class="finish-unit-badge" id="finishUnitBadge"><i class="fi fi-sr-sparkles"></i> Unidad 1 completada</div>
+              <h4 id="finishUnitTitle">Continúa a la Unidad 2</h4>
+              <p id="finishUnitBannerDesc">Crea tu cuenta y paga tu membresía para desbloquear la siguiente unidad.</p>
             </div>
             <button type="button" class="btn-goto-sub" id="finishUnitButton" onclick="onCompletarUnidadGratis()">
-              <i class="fi fi-rr-disk"></i> Guardar mi progreso →
+              <i class="fi fi-rr-disk"></i> Continuar →
             </button>
           </div>
 
           <div class="locked-lesson-overlay" id="lockedLessonOverlay" style="display: none;">
             <div class="locked-lesson-card">
               <div class="locked-lesson-icon"><i class="fi fi-sr-lock"></i></div>
-              <h4 id="lockedLessonTitle">Lección de la Unidad 2 bloqueada</h4>
-              <p id="lockedLessonDesc">Tu acceso de prueba incluye las <strong>8 lecciones gratuitas de la Unidad 1</strong>. Inicia sesión y activa tu membresía para desbloquear la Unidad 2.</p>
+              <h4 id="lockedLessonTitle">Unidad 2 bloqueada</h4>
+              <p id="lockedLessonDesc">Solo la Unidad 1 es gratis. Paga tu membresía para desbloquear esta unidad.</p>
               <div class="locked-lesson-btn-group">
                 <button type="button" class="btn-unlock-unit" id="btnUnlockModalTrigger" onclick="openSaveProgressModal('locked_unit2')">
-                  <i class="fi fi-rr-trophy"></i> Desbloquear Unidad 2 →
+                  <i class="fi fi-rr-trophy"></i> Desbloquear →
                 </button>
-                <button type="button" class="locked-back-btn" id="lockedBackBtn" onclick="selectLesson(8)">Volver a la Lección 8</button>
+                <button type="button" class="locked-back-btn" id="lockedBackBtn" onclick="selectLesson(8)">Volver</button>
               </div>
             </div>
           </div>
@@ -588,16 +588,13 @@ $unidadesAula = [
         </div>
         <div class="badge-completed-unit"><span id="saveProgressBadge">Unidad 1 completada</span></div>
         <h3 id="saveProgressTitle">¡Buen avance!</h3>
-        <p id="saveProgressSubtitle">Completaste las 8 lecciones gratuitas. Crea tu cuenta o inicia sesión para continuar.</p>
+        <p id="saveProgressSubtitle">Crea tu cuenta o inicia sesión para continuar.</p>
       </div>
 
-      <div id="saveProgressCreateAccountBar" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:10px 12px;border:1px solid #d1fae5;background:#f0fdf4;border-radius:10px;">
-        <div style="font-size:13px;color:#065f46;font-weight:700;">Crear cuenta</div>
-        <button type="button" class="btn-membership-action secondary" style="width:auto;padding:7px 12px;margin-top:0;font-size:13px;" onclick="cambiarCuentaDesdeModal()">Crear cuenta</button>
-      </div>
+      <div id="saveProgressCreateAccountBar" style="display:none;"></div>
 
       <div class="save-progress-summary-card">
-        <div class="summary-pill"><i class="fi fi-rr-check-circle" style="color:#28C76F;"></i><span id="saveProgressLessons"><strong>8/8</strong> lecciones</span></div>
+        <div class="summary-pill"><i class="fi fi-rr-check-circle" style="color:#28C76F;"></i><span id="saveProgressLessons"><strong>8/8</strong></span></div>
         <div class="summary-pill"><i class="fi fi-rr-flame" style="color:#f59e0b;"></i><span><strong>+400 XP</strong></span></div>
       </div>
 
@@ -605,7 +602,7 @@ $unidadesAula = [
       <div id="saveProgressLoggedInSection" style="display: none;">
         <div class="logged-save-box">
           <p class="logged-save-msg" id="loggedSaveMsg">
-            ¡Hola, <strong id="loggedSaveName">Estudiante</strong>! Tu avance de las 8 lecciones ha sido guardado exitosamente en tu cuenta.
+            Hola, <strong id="loggedSaveName">Estudiante</strong>. Tu avance está guardado.
           </p>
           <div id="membershipStatusBox" class="membership-status-box">
             <!-- Rellenado dinámicamente si tiene membresía o si necesita pagar membresía -->
@@ -2545,22 +2542,20 @@ function membresiaLocalActiva() {
           const tituloUnidad = infoUnidad ? infoUnidad.titulo : ('Unidad ' + unidadActual);
           const leccionRegreso = Math.max(1, (unidadActual - 1) * 8);
           const lockedTitle = document.getElementById('lockedLessonTitle');
-          if (lockedTitle) lockedTitle.textContent = 'Lección de la Unidad ' + unidadActual + ' bloqueada';
+          if (lockedTitle) lockedTitle.textContent = 'Unidad ' + unidadActual + ' bloqueada';
           const lockedDesc = document.getElementById('lockedLessonDesc');
-          if (lockedDesc) lockedDesc.innerHTML = unidadActual === 2
-            ? 'Tu acceso de prueba incluye las <strong>8 lecciones gratuitas de la Unidad 1</strong>. Inicia sesión y paga tu membresía para desbloquear <strong>' + tituloUnidad + '</strong>.'
-            : 'Para continuar con <strong>' + tituloUnidad + '</strong> (Semestre ' + (infoUnidad ? infoUnidad.semestre : Math.ceil(unidadActual / 4)) + '), paga tu membresía correspondiente.';
+          if (lockedDesc) lockedDesc.innerHTML = 'Paga tu membresía para desbloquear <strong>' + tituloUnidad + '</strong>.';
           const backBtn = document.getElementById('lockedBackBtn');
           if (backBtn) {
-            backBtn.textContent = 'Volver a la Lección ' + leccionRegreso;
+            backBtn.textContent = 'Volver';
             backBtn.onclick = function() { selectLesson(leccionRegreso); };
           }
           const triggerBtn = document.getElementById('btnUnlockModalTrigger');
           const isLogged = (typeof getCurrentUser === 'function' && getCurrentUser()) || <?= !empty($user) ? 'true' : 'false' ?>;
           if (triggerBtn) {
             triggerBtn.innerHTML = isLogged
-              ? '<i class="fi fi-rr-credit-card"></i> Activar membresía y desbloquear Unidad ' + unidadActual + ' →'
-              : '<i class="fi fi-rr-trophy"></i> Iniciar sesión o crear cuenta →';
+              ? '<i class="fi fi-rr-credit-card"></i> Desbloquear Unidad ' + unidadActual + ' →'
+              : '<i class="fi fi-rr-trophy"></i> Iniciar sesión o registrarse →';
             triggerBtn.onclick = function() {
               if (isLogged) {
                 irASuscripcionDesdeModal(unidadActual);
@@ -2589,7 +2584,7 @@ function membresiaLocalActiva() {
 
       document.getElementById('playerTitle').textContent = data.title;
       document.getElementById('lessonTagText').textContent = data.tag;
-      document.getElementById('lessonDuration').textContent = "Duración: " + data.duration;
+      document.getElementById('lessonDuration').textContent = data.duration;
       document.getElementById('playerBody').innerHTML = data.body;
 
       // Cerrar cualquier overlay de video activo
@@ -2704,7 +2699,7 @@ function membresiaLocalActiva() {
             nextBtn.innerHTML = '<span><i class="fi fi-sr-lock"></i> Desbloquear Unidad ' + siguienteUnidad + '</span> <span>→</span>';
           } else {
             nextBtn.classList.remove('btn-next-finish');
-            nextBtn.innerHTML = '<span>Siguiente lección</span> <span>→</span>';
+            nextBtn.innerHTML = '<span>Siguiente</span> <span>→</span>';
             const esUltimaTotal = id >= TOTAL_LECCIONES;
             nextBtn.disabled = esUltimaTotal;
             nextBtn.style.opacity = esUltimaTotal ? "0.5" : "1";
@@ -2746,18 +2741,18 @@ function membresiaLocalActiva() {
       const unidadActual = Math.ceil(currentLesson / 8);
       const infoActual = getUnidadInfo(unidadActual);
       const menuTag = document.getElementById('menuStatusTag');
-      if (menuTag) menuTag.textContent = totalLecciones + ' de ' + TOTAL_LECCIONES + ' lecciones disponibles';
+      if (menuTag) menuTag.textContent = totalLecciones + ' / ' + TOTAL_LECCIONES;
       const stripStatus = document.getElementById('stripStatus');
       if (stripStatus) stripStatus.textContent = conAcceso
-        ? 'Acceso activo: ' + unidadesDesbloqueadas.length + ' unidades (' + totalLecciones + ' lecciones)'
+        ? unidadesDesbloqueadas.length + ' unidades activas'
         : '';
       const stripUnit = document.getElementById('stripUnitName');
       if (stripUnit) stripUnit.textContent = infoActual
         ? 'Semestre ' + infoActual.semestre + ' · ' + infoActual.titulo
-        : 'Unidad 1 — Psicología del dinero y cambio de hábitos';
+        : 'Unidad 1 — Psicología y hábitos financieros';
       const pageTitle = document.getElementById('pageCurrentTitle');
       if (pageTitle && <?= $esDemo ? 'true' : 'false' ?>) {
-        pageTitle.textContent = conAcceso ? 'Aula Virtual · Acceso activo' : 'Unidad 1 Gratis';
+        pageTitle.textContent = conAcceso ? 'Aula Virtual' : 'Unidad 1';
       }
 
       const sidebar = document.getElementById('sidebarLeft');
@@ -2785,16 +2780,15 @@ function membresiaLocalActiva() {
       if (badge1) {
         badge1.className = 'unit-badge badge-open';
         badge1.innerHTML = unidad1Completada
-          ? '<i class="fi fi-rr-check-circle"></i> Completada'
-          : '8 lecciones gratis';
+          ? '<i class="fi fi-rr-check-circle"></i>'
+          : 'Gratis';
       }
       for (let i = 1; i <= 8; i++) {
         const item = document.getElementById('itemLesson' + i);
         if (!item) continue;
         const status = item.querySelector('.lesson-status');
         if (status) {
-          status.textContent = unidad1Completada ? 'Completada' : 'Gratis';
-          status.style.color = 'var(--verde-claro)';
+          status.textContent = '';
         }
         const icon = item.querySelector('.lesson-icon i');
         if (icon && unidad1Completada) icon.className = 'fi fi-rr-check-circle';
@@ -2810,8 +2804,8 @@ function membresiaLocalActiva() {
         if (badge) {
           badge.className = 'unit-badge ' + (abierta ? 'badge-open' : 'badge-locked');
           badge.innerHTML = completada
-            ? '<i class="fi fi-rr-check-circle"></i> Completada'
-            : (abierta ? '8 lecciones disponibles' : '<i class="fi fi-sr-lock"></i> 8 lecciones');
+            ? '<i class="fi fi-rr-check-circle"></i>'
+            : (abierta ? 'Activa' : '<i class="fi fi-sr-lock"></i>');
         }
 
         const inicio = (u - 1) * 8 + 1;
@@ -2821,8 +2815,7 @@ function membresiaLocalActiva() {
           item.classList.toggle('locked', !abierta);
           const status = item.querySelector('.lesson-status');
           if (status) {
-            status.textContent = completada ? 'Completada' : (abierta ? 'Disponible' : 'Bloqueada');
-            status.style.color = abierta ? 'var(--verde-claro)' : 'var(--gris-medio)';
+            status.textContent = '';
           }
           const icon = item.querySelector('.lesson-icon i');
           if (icon) icon.className = completada
