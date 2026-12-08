@@ -102,7 +102,8 @@ class AdminController extends Controller {
             'logros'          => $logros,
             'logins'          => $this->userModel->getRecentLogins(15),
             'cambios'         => $this->userModel->getRecentProfileChanges(15),
-            'config'          => $this->settingsModel->getAll(),
+            'config'          => ($config = $this->settingsModel->getAll()),
+            'totalSemestres'  => max(1, (int)($config['total_semestres'] ?? 3)),
             'flash'           => $this->flashMessage(),
         ], 'main');
     }
@@ -331,6 +332,43 @@ class AdminController extends Controller {
 
         $this->courseModel->deleteCourse($id);
         $this->redirectTo('admin', ['ok' => 'curso_eliminado', 'tab' => 'contenido']);
+    }
+
+    public function addSemester(): void {
+        $this->requireAdmin();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'contenido']); }
+        $data = $this->getRequestData();
+        if (!Csrf::validateToken($data['csrf_token'] ?? '')) { $this->redirectTo('admin', ['error' => 'csrf', 'tab' => 'contenido']); }
+
+        $config = $this->settingsModel->getAll();
+        $total = max(1, (int)($config['total_semestres'] ?? 3));
+        $maxDb = $this->courseModel->getMaxSemester();
+        $total = max($total, $maxDb);
+        if ($total >= 12) { $this->redirectTo('admin', ['error' => 'semestre_limite', 'tab' => 'contenido']); }
+
+        $ok = $this->settingsModel->setMany(['total_semestres' => (string)($total + 1)]);
+        $this->redirectTo('admin', $ok ? ['ok' => 'semestre_agregado', 'tab' => 'contenido'] : ['error' => 'db', 'tab' => 'contenido']);
+    }
+
+    public function removeSemester(): void {
+        $this->requireAdmin();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { $this->redirectTo('admin', ['tab' => 'contenido']); }
+        $data = $this->getRequestData();
+        if (!Csrf::validateToken($data['csrf_token'] ?? '')) { $this->redirectTo('admin', ['error' => 'csrf', 'tab' => 'contenido']); }
+
+        $config = $this->settingsModel->getAll();
+        $total = max(1, (int)($config['total_semestres'] ?? 3));
+        $maxDb = $this->courseModel->getMaxSemester();
+        $total = max($total, $maxDb);
+        if ($total <= 1) { $this->redirectTo('admin', ['error' => 'semestre_minimo', 'tab' => 'contenido']); }
+
+        $cursosEnUltimo = $this->courseModel->countCoursesBySemester($total);
+        if ($cursosEnUltimo > 0) {
+            $this->redirectTo('admin', ['error' => 'semestre_no_vacio', 'tab' => 'contenido']);
+        }
+
+        $ok = $this->settingsModel->setMany(['total_semestres' => (string)($total - 1)]);
+        $this->redirectTo('admin', $ok ? ['ok' => 'semestre_quitado', 'tab' => 'contenido'] : ['error' => 'db', 'tab' => 'contenido']);
     }
 
     // ── GESTIÓN DE LECCIONES / VIDEOS ────────────────────────────────
@@ -1110,6 +1148,8 @@ class AdminController extends Controller {
                 'curso_creado'        => 'Curso creado exitosamente.',
                 'curso_actualizado'   => 'Datos del curso actualizados correctamente.',
                 'curso_eliminado'     => 'Curso eliminado del sistema.',
+                'semestre_agregado'   => 'Semestre agregado correctamente.',
+                'semestre_quitado'    => 'Semestre quitado correctamente.',
                 'usuario_creado'      => 'Nuevo usuario registrado correctamente.',
                 'usuario_actualizado' => 'Usuario actualizado correctamente.',
                 'leccion_creada'      => 'Lección agregada correctamente.',
@@ -1138,6 +1178,9 @@ class AdminController extends Controller {
                 'email_exists'     => 'Ya existe una cuenta registrada con ese correo electrónico.',
                 'password_coincide'=> 'La nueva contraseña y su confirmación no coinciden.',
                 'password_debil'   => 'La nueva contraseña debe tener mín. 8 caracteres y solo usar minúsculas, números y símbolos.',
+                'semestre_limite'  => 'No se pueden agregar más semestres (máximo 12).',
+                'semestre_minimo'  => 'Debe existir al menos 1 semestre.',
+                'semestre_no_vacio'=> 'No puedes quitar ese semestre porque todavía tiene cursos. Muévelos o elimínalos primero.',
             ];
             $key = is_string($_GET['error']) ? $_GET['error'] : 'datos';
             return ['tipo' => 'error', 'texto' => $map[$key] ?? 'Ocurrió un error.'];

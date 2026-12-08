@@ -17,6 +17,7 @@ class SettingsModel extends Model {
         'anuncio_activo'         => '0',
         'anuncio_texto'          => '',
         'anuncio_tipo'           => 'info',
+        'total_semestres'        => '3',
     ];
 
     public function getAll(): array {

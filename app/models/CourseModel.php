@@ -18,6 +18,17 @@ class CourseModel extends Model {
         return $stmt->fetchAll();
     }
 
+    public function getMaxSemester(): int {
+        $stmt = $this->db->query("SELECT COALESCE(MAX(semestre), 0) FROM cursos");
+        return (int)$stmt->fetchColumn();
+    }
+
+    public function countCoursesBySemester(int $semestre): int {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM cursos WHERE semestre = ?");
+        $stmt->execute([$semestre]);
+        return (int)$stmt->fetchColumn();
+    }
+
     public function findByIdAdmin(int $id): ?array {
         $stmt = $this->db->prepare("SELECT * FROM cursos WHERE id = ?");
         $stmt->execute([$id]);

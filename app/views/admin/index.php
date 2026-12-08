@@ -43,6 +43,7 @@ $leccionesCurso  = $leccionesCurso ?? [];
 $librosCurso     = $librosCurso ?? [];
 $audiosCurso     = $audiosCurso ?? [];
 $ejerciciosCurso = $ejerciciosCurso ?? [];
+$totalSemestres  = max(1, (int)($totalSemestres ?? ($config['total_semestres'] ?? 3)));
 ?>
 <style>
 :root{
@@ -499,11 +500,22 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <div>
         <h2><i class="fi fi-sr-film" style="color:var(--adm-primary)"></i> Cursos</h2>
       </div>
-      <?php if (!empty($showUnitsGrid)): ?>
-        <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo</button>
-      <?php else: ?>
-        <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Unidades</a>
-      <?php endif; ?>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="adm-action-btn" style="pointer-events:none;opacity:.9"><i class="fi fi-sr-calendar"></i> Semestres: <?= (int)$totalSemestres ?></span>
+        <form method="post" action="index.php?page=admin/semestres/agregar" style="display:inline">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
+          <button type="submit" class="adm-action-btn success"><i class="fi fi-sr-plus"></i> Semestre</button>
+        </form>
+        <form method="post" action="index.php?page=admin/semestres/quitar" style="display:inline" onsubmit="return confirm('¿Quitar el último semestre? Solo se permite si no tiene cursos.');">
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
+          <button type="submit" class="adm-action-btn danger"><i class="fi fi-sr-minus-small"></i> Quitar semestre</button>
+        </form>
+        <?php if (!empty($showUnitsGrid)): ?>
+          <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo curso</button>
+        <?php else: ?>
+          <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Unidades</a>
+        <?php endif; ?>
+      </div>
     </div>
 
     <div id="box-nuevo-curso" class="adm-collapse-box" style="display:none">
@@ -512,7 +524,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
         <div class="adm-form-row" style="margin-bottom:12px">
           <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" required></div>
           <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" required></div>
-          <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=8;$ss++): ?><option value="<?= $ss ?>">Semestre <?= $ss ?></option><?php endfor; ?></select></div>
+          <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=$totalSemestres;$ss++): ?><option value="<?= $ss ?>">Semestre <?= $ss ?></option><?php endfor; ?></select></div>
         </div>
         <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"></textarea></div>
         <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-nuevo-curso')">Cancelar</button></div>
@@ -547,7 +559,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
           <div class="adm-form-row" style="margin-bottom:12px">
             <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" value="<?= htmlspecialchars($selectedCurso['codigo']) ?>" required></div>
             <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" value="<?= htmlspecialchars($selectedCurso['titulo']) ?>" required></div>
-            <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=8;$ss++): ?><option value="<?= $ss ?>" <?= (int)$selectedCurso['semestre']===$ss?'selected':'' ?>>Semestre <?= $ss ?></option><?php endfor; ?></select></div>
+            <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=max($totalSemestres,(int)$selectedCurso['semestre']);$ss++): ?><option value="<?= $ss ?>" <?= (int)$selectedCurso['semestre']===$ss?'selected':'' ?>>Semestre <?= $ss ?></option><?php endfor; ?></select></div>
           </div>
           <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"><?= htmlspecialchars((string)$selectedCurso['descripcion']) ?></textarea></div>
           <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-editar-curso')">Cancelar</button></div>

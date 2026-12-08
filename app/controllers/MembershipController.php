@@ -62,9 +62,9 @@ class MembershipController extends Controller {
             ], 400);
         }
 
-        $monto = (float)($data['monto'] ?? 1500);
-        if (abs($monto - 1500.0) > 0.01) {
-            $this->jsonResponse(['success' => false, 'message' => 'El monto de la membresía debe ser $1,500 MXN'], 400);
+        $monto = (float)($data['monto'] ?? 300);
+        if (abs($monto - 300.0) > 0.01) {
+            $this->jsonResponse(['success' => false, 'message' => 'El monto de la membresía debe ser $300 MXN'], 400);
         }
 
         $unidad = (int)($data['unidad'] ?? 2);
@@ -80,7 +80,7 @@ class MembershipController extends Controller {
                 ], 409);
             }
 
-            $pagoId = $this->membershipModel->crearSolicitudPago($userId, $unidad, 1500.0, $metodoPago, $referencia);
+            $pagoId = $this->membershipModel->crearSolicitudPago($userId, $unidad, 300.0, $metodoPago, $referencia);
 
             Logger::info('Solicitud de pago registrada pendiente de revisión', [
                 'pago_id'    => $pagoId,

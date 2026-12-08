@@ -30,6 +30,8 @@ return static function (Router $router): void {
     $router->post('/admin/cursos/crear',          'AdminController@createCourse');
     $router->post('/admin/cursos/actualizar',     'AdminController@updateCourse');
     $router->post('/admin/cursos/eliminar',       'AdminController@deleteCourse');
+    $router->post('/admin/semestres/agregar',     'AdminController@addSemester');
+    $router->post('/admin/semestres/quitar',      'AdminController@removeSemester');
     $router->post('/admin/lecciones/crear',       'AdminController@createLesson');
     $router->post('/admin/lecciones/actualizar',  'AdminController@updateLesson');
     $router->post('/admin/lecciones/eliminar',    'AdminController@deleteLesson');

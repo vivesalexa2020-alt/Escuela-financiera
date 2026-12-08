@@ -92,7 +92,7 @@ $requiereLogin = $esCheckout && empty($user);
       </div>
       <h1>Inscripción a la Carrera de Educación Financiera</h1>
       <p>
-        Carrera formativa de 18 meses estructurada en 3 niveles de 6 meses cada uno (Básico, Intermedio y Avanzado). Tu <strong>Primer Mes del Nivel 1 es de prueba 100% GRATIS</strong>; para continuar del <strong>Segundo Mes en adelante</strong> necesitas pagar tu inscripción de $1,500 MXN/mes con cancelación libre.
+        Carrera formativa de 18 meses estructurada en 3 niveles de 6 meses cada uno (Básico, Intermedio y Avanzado). Tu <strong>Primer Mes del Nivel 1 es de prueba 100% GRATIS</strong>; para continuar del <strong>Segundo Mes en adelante</strong> necesitas pagar tu inscripción de $300 MXN/mes con cancelación libre.
       </p>
     </div>
   </section>
@@ -105,7 +105,7 @@ $requiereLogin = $esCheckout && empty($user);
       <div class="plan-summary-card">
         <span class="plan-tag">INSCRIPCIÓN A LA CARRERA</span>
         <div class="plan-price-wrap">
-          <span class="amount">$1,500</span>
+          <span class="amount">$300</span>
           <span class="period">MXN / mes</span>
         </div>
         <p class="plan-desc">
@@ -184,7 +184,7 @@ $requiereLogin = $esCheckout && empty($user);
           </div>
           <div class="bank-data-row">
             <span class="bank-label">Monto exacto:</span>
-            <span class="bank-val" style="color: var(--verde-principal); font-size: 17px;">$1,500.00 MXN</span>
+            <span class="bank-val" style="color: var(--verde-principal); font-size: 17px;">$300.00 MXN</span>
           </div>
           <div class="bank-data-row">
             <span class="bank-label">Concepto / Referencia:</span>
@@ -264,7 +264,7 @@ $requiereLogin = $esCheckout && empty($user);
         <?php endif; ?>
 
         <button class="btn-complete-pay" onclick="handlePayAction()">
-          Paso 2: Registrar pago para revisión ($1,500 MXN)
+          Paso 2: Registrar pago para revisión ($300 MXN)
         </button>
         <div id="pagoMsg" class="form-message" style="margin-top:12px;"></div>
 
@@ -431,7 +431,7 @@ $requiereLogin = $esCheckout && empty($user);
             tipo: 'pro',
             metodo_pago: metodoPago,
             referencia: referencia,
-            monto: 1500,
+            monto: 300,
             unidad: Number(unidadPendiente) || 2,
             csrf_token: CSRF_TOKEN
           })
@@ -450,7 +450,7 @@ $requiereLogin = $esCheckout && empty($user);
       } finally {
         if (botonPago) {
           botonPago.disabled = false;
-          botonPago.textContent = 'Paso 2: Registrar pago para revisión ($1,500 MXN)';
+          botonPago.textContent = 'Paso 2: Registrar pago para revisión ($300 MXN)';
         }
       }
     }
