@@ -1,6 +1,6 @@
 <?php
 /**
- * Vista: ConfiguraciÃ³n de Perfil
+ * Vista: Configuración de Perfil
  * Contenido migrado desde configuraciones.html (legacy/html).
  * Variables: $pageTitle, $pageCss, $bodyClass, $user
  */

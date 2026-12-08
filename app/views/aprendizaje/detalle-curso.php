@@ -20,9 +20,9 @@ foreach ($unidadesPagadas as $up) {
 $unidadesVisibles = array_values(array_unique($unidadesVisibles));
 
 $semestresAula = [
-    1 => ['titulo' => 'Semestre 1 · Básico', 'subtitulo' => 'U1–U4'],
-    2 => ['titulo' => 'Semestre 2 · Intermedio', 'subtitulo' => 'U5–U8'],
-    3 => ['titulo' => 'Semestre 3 · Avanzado', 'subtitulo' => 'U9–U12'],
+    1 => ['titulo' => 'Semestre 1 — Básico', 'subtitulo' => 'U1–U4'],
+    2 => ['titulo' => 'Semestre 2 — Intermedio', 'subtitulo' => 'U5–U8'],
+    3 => ['titulo' => 'Semestre 3 — Avanzado', 'subtitulo' => 'U9–U12'],
 ];
 
 $unidadesAula = [

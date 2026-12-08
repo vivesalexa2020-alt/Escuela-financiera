@@ -13,17 +13,21 @@ class Session {
         $isSecure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443);
 
-        session_set_cookie_params([
-            'lifetime' => 86400, // 24 horas
-            'path'     => '/',
-            'domain'   => '',
-            'secure'   => $isSecure,
-            'httponly' => true,
-            'samesite' => 'Lax'
-        ]);
+        if (!headers_sent()) {
+            session_set_cookie_params([
+                'lifetime' => 86400, // 24 horas
+                'path'     => '/',
+                'domain'   => '',
+                'secure'   => $isSecure,
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+        }
 
-        session_start();
-        self::$started = true;
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            @session_start();
+        }
+        self::$started = session_status() === PHP_SESSION_ACTIVE;
     }
 
     public static function get(string $key, mixed $default = null): mixed {

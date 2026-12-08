@@ -106,7 +106,7 @@ class Router {
 
         // Normalizar URI eliminando carpetas base si se ejecuta en subcarpetas
         if (!$isApiEndpoint) {
-            $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+            $scriptDir = rawurldecode(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')));
             if ($scriptDir !== '/' && strpos($uri, $scriptDir) === 0) {
                 $uri = substr($uri, strlen($scriptDir));
             }

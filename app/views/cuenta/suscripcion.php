@@ -1,6 +1,6 @@
 <?php
 /**
- * Vista: Planes y MembresÃ­as
+ * Vista: Planes y Membresías
  * Contenido migrado desde suscripcion.html (legacy/html).
  * Variables: $pageTitle, $pageCss, $bodyClass, $user, $esCheckout, $unidadCheckout, $pagoPendiente
   */

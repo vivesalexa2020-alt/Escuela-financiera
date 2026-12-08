@@ -260,7 +260,7 @@
                   <i class="fi fi-rr-sack-dollar"></i> Simulador de Ahorro Paso a Paso
                 </span>
                 <h3 style="font-size: 23.5px; font-weight: 900; color: #064e3b; margin: 0 0 4px;">&iquest;Qu&eacute; sue&ntilde;o o meta quieres alcanzar?</h3>
-                <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta e ingresa un aporte mensual c&oacute;modo (Â¡incluso desde $500 o $1,500 MXN!).</p>
+                <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta e ingresa un aporte mensual c&oacute;modo (¡incluso desde $500 o $1,500 MXN!).</p>
               </div>
             </div>
 

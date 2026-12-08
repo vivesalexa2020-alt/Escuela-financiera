@@ -1,6 +1,6 @@
 <?php
 /**
- * Vista: RetÃ­cula AcadÃ©mica
+ * Vista: Retícula Académica
  * Contenido migrado desde reticula.html (legacy/html).
  * Variables: $pageTitle, $pageCss, $bodyClass, $user
  */
