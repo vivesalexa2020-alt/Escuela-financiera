@@ -314,17 +314,24 @@ $unidadesAula = [
           <div class="menu-card-header">
             <h3>
               <span>Temario</span>
-              <span class="status-tag" id="menuStatusTag">8 / 96</span>
+              <span class="status-tag" id="menuStatusTag"><?= $esDemo ? 'Unidad 1' : '8 / 96' ?></span>
             </h3>
           </div>
 
           <?php foreach ($semestresAula as $semId => $semInfo): ?>
+            <?php
+              $unidadesSemestre = array_filter($unidadesAula, function($u) use ($semId, $esDemo) {
+                if ((int)$u['semestre'] !== (int)$semId) return false;
+                if ($esDemo && (int)$u['id'] !== 1) return false;
+                return true;
+              });
+              if (empty($unidadesSemestre)) continue;
+            ?>
             <div class="semester-divider-bar">
               <strong><?= htmlspecialchars($semInfo['titulo']) ?></strong>
               <span><?= htmlspecialchars($semInfo['subtitulo']) ?></span>
             </div>
-            <?php foreach ($unidadesAula as $u): ?>
-              <?php if ((int)$u['semestre'] !== (int)$semId) continue; ?>
+            <?php foreach ($unidadesSemestre as $u): ?>
               <?php $uId = (int)$u['id']; $esGratis = ($uId === 1); ?>
               <div class="unit-accordion" id="unitAccordion<?= $uId ?>">
                 <div class="unit-title-bar<?= $esGratis ? ' unit-active' : '' ?>" id="unitBar<?= $uId ?>" onclick="toggleUnit('unit<?= $uId ?>')">
@@ -2741,7 +2748,7 @@ function membresiaLocalActiva() {
       const unidadActual = Math.ceil(currentLesson / 8);
       const infoActual = getUnidadInfo(unidadActual);
       const menuTag = document.getElementById('menuStatusTag');
-      if (menuTag) menuTag.textContent = totalLecciones + ' / ' + TOTAL_LECCIONES;
+      if (menuTag) menuTag.textContent = ES_DEMO ? (totalLecciones + ' lecciones') : (totalLecciones + ' / ' + TOTAL_LECCIONES);
       const stripStatus = document.getElementById('stripStatus');
       if (stripStatus) stripStatus.textContent = conAcceso
         ? unidadesDesbloqueadas.length + ' unidades activas'
