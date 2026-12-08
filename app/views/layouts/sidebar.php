@@ -50,15 +50,11 @@ if (($user['rol'] ?? '') === 'admin') {
 
     <nav class="sidebar-nav">
       <?php if (empty($user)): ?>
-        <div class="sidebar-nav-title">ACCESO REQUERIDO</div>
-        <p class="sidebar-gate-text">Inicia sesión o crea tu cuenta para ver el menú y acceder a todas las herramientas.</p>
+        <div class="sidebar-nav-title">ACCESO</div>
+        <p class="sidebar-gate-text">Inicia sesión para ver el menú.</p>
         <button type="button" class="sidebar-link sidebar-gate-btn sidebar-gate-primary" onclick="openLoginModal()">
           <i class="fi fi-sr-sign-in-alt sidebar-icon"></i>
           <span>Iniciar sesión</span>
-        </button>
-        <button type="button" class="sidebar-link sidebar-gate-btn sidebar-gate-secondary" onclick="openSignupModal()">
-          <i class="fi fi-rr-user-add sidebar-icon"></i>
-          <span>Crear cuenta gratis</span>
         </button>
       <?php else: ?>
         <div class="sidebar-nav-title">PRINCIPAL</div>

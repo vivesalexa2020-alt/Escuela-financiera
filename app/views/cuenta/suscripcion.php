@@ -87,13 +87,8 @@ $requiereLogin = $esCheckout && empty($user);
   <!-- HERO -->
   <section class="pricing-hero">
     <div class="container">
-      <div class="pricing-badge">
-        <span><i class="fi fi-sr-lock"></i> Inversión en tu futuro</span>
-      </div>
-      <h1>Inscripción a la Carrera de Educación Financiera</h1>
-      <p>
-        Carrera formativa de 18 meses estructurada en 3 niveles de 6 meses cada uno (Básico, Intermedio y Avanzado). Tu <strong>Primer Mes del Nivel 1 es de prueba 100% GRATIS</strong>; para continuar del <strong>Segundo Mes en adelante</strong> necesitas pagar tu inscripción de $1,500 MXN/mes con cancelación libre.
-      </p>
+      <h1>Membresía Completa</h1>
+      <p>Acceso total a los 3 niveles, herramientas y certificados. Cancela cuando quieras.</p>
     </div>
   </section>
 
@@ -103,35 +98,33 @@ $requiereLogin = $esCheckout && empty($user);
 
       <!-- COLUMNA 1: RESUMEN DE BENEFICIOS -->
       <div class="plan-summary-card">
-        <span class="plan-tag">INSCRIPCIÓN A LA CARRERA</span>
+        <span class="plan-tag">PLAN MENSUAL</span>
         <div class="plan-price-wrap">
           <span class="amount">$1,500</span>
           <span class="period">MXN / mes</span>
         </div>
-        <p class="plan-desc">
-          Cancela en cualquier momento sin penalizaciones. Formación práctica enfocada en resultados reales en tus finanzas.
-        </p>
+        <p class="plan-desc">Cancela en cualquier momento sin penalizaciones.</p>
 
         <ul class="benefit-list">
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Programa completo de 18 meses (3 niveles de 6 meses)</strong>: Básico, Intermedio y Avanzado.</span>
+            <span><strong>3 niveles completos</strong> (Básico, Intermedio y Avanzado).</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Método anti-deuda guiado</strong> con plantillas de amortización en Excel.</span>
+            <span><strong>Método anti-deuda</strong> con plantillas en Excel.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Fondo de emergencia e inversión inicial</strong> explicados sin rodeos.</span>
+            <span><strong>Fondo de emergencia e inversión</strong> paso a paso.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Calculadoras interactivas</strong> y recursos exclusivos para alumnos.</span>
+            <span><strong>Calculadoras y recursos</strong> para alumnos.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Certificado de acreditación</strong> al completar cada nivel formativo.</span>
+            <span><strong>Certificado</strong> al completar cada nivel.</span>
           </li>
         </ul>
       </div>
@@ -301,12 +294,14 @@ $requiereLogin = $esCheckout && empty($user);
           <label style="font-size:14px;font-weight:600;">Contraseña</label>
           <div class="password-field">
             <input type="password" id="loginPassword" required placeholder="••••••••">
+            <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
           <span id="loginPasswordErr" style="display:none;color:#e11d48;font-size:13px;">Ingresa tu contraseña.</span>
         </div>
         <button type="submit" class="btn-cta-yellow" style="width:100%;justify-content:center;margin-top:8px;">Iniciar sesión</button>
       </form>
-      <p class="modal-switch-text">¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button></p>
     </div>
   </div>
 
@@ -331,6 +326,9 @@ $requiereLogin = $esCheckout && empty($user);
           <label style="font-size:14px;font-weight:600;">Contraseña</label>
           <div class="password-field">
             <input type="password" id="signupPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
+            <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('signupPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
           <span id="signupPasswordErr" style="display:none;color:#e11d48;font-size:13px;">Mín. 8 caracteres: solo minúsculas, números y símbolos.</span>
         </div>
@@ -338,6 +336,9 @@ $requiereLogin = $esCheckout && empty($user);
           <label style="font-size:14px;font-weight:600;">Confirmar contraseña</label>
           <div class="password-field">
             <input type="password" id="signupConfirm" required minlength="8" placeholder="Repite tu contraseña">
+            <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('signupConfirm', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
           <span id="signupConfirmErr" style="display:none;color:#e11d48;font-size:13px;">Las contraseñas no coinciden.</span>
         </div>

@@ -138,10 +138,9 @@
       <path d="M199,130 l1,14 M204,130 l0,14 M209,130 l-1,14" stroke="#fabb15" stroke-width="4" stroke-linecap="round"/>
     </g>
   </svg>
-        <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-settings"></i> Cuenta y Preferencias</span>
       </div>
-      <h1>Configuraciones de tu <span>Cuenta</span></h1>
-      <p>Administra tu perfil, tu seguridad y tus preferencias de aprendizaje en un solo lugar.</p>
+      <h1><span>Configuraciones</span></h1>
+      <p>Administra tu perfil y seguridad.</p>
     </div>
   </section>
 
@@ -180,7 +179,6 @@
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
         <button class="btn-cta-yellow" onclick="openLoginModal()" style="padding: 10px 22px;">Iniciar sesión</button>
-        <button class="btn-cta-outline" onclick="openSignupModal()" style="padding: 10px 22px; color: var(--text-dark); border-color: var(--btn-green);">Crear cuenta gratis</button>
       </div>
     </div>
   
@@ -229,15 +227,30 @@
             <form id="configPasswordForm" onsubmit="handlePasswordSubmit(event)" class="settings-form">
               <div class="settings-field">
                 <label for="configCurrentPassword">Contraseña actual</label>
-                <input type="password" id="configCurrentPassword" required placeholder="••••••••">
+                <div class="password-field">
+                  <input type="password" id="configCurrentPassword" required placeholder="••••••••">
+                  <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('configCurrentPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="settings-field">
                 <label for="configNewPassword">Nueva contraseña</label>
-                <input type="password" id="configNewPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
+                <div class="password-field">
+                  <input type="password" id="configNewPassword" required minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos">
+                  <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('configNewPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
               </div>
               <div class="settings-field">
                 <label for="configConfirmPassword">Confirmar nueva contraseña</label>
-                <input type="password" id="configConfirmPassword" required minlength="8" placeholder="Repite tu nueva contraseña">
+                <div class="password-field">
+                  <input type="password" id="configConfirmPassword" required minlength="8" placeholder="Repite tu nueva contraseña">
+                  <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('configConfirmPassword', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
               </div>
               <button type="submit" class="btn-cta-yellow settings-btn">Actualizar contraseña</button>
             </form>
@@ -561,9 +574,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

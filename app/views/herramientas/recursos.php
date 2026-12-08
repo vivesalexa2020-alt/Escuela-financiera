@@ -134,13 +134,9 @@
       <path d="M199,130 l1,14 M204,130 l0,14 M209,130 l-1,14" stroke="#fabb15" stroke-width="4" stroke-linecap="round"/>
     </g>
   </svg>
-        <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-tools"></i> Simuladores y Herramientas</span>
       </div>
-      <h1>Recursos y <span>Calculadoras Financieras</span></h1>
-      <p>Acceso 100% libre y sin restricciones a simuladores en vivo, calculadoras interactivas y plantillas descargables.</p>
-      <div style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; background: #e8f7ee; color: #047857; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 15.5px; border: 1px solid #a7f3d0; box-shadow: 0 2px 8px rgba(4,120,87,0.08);">
-        <span><i class="fi fi-sr-circle" style="color: #10b981; font-size: 11px;"></i> Disponible para todo público - No necesitas registrarte ni iniciar sesión.</span>
-      </div>
+      <h1>Recursos y <span>Calculadoras</span></h1>
+      <p>Calculadoras interactivas y plantillas descargables.</p>
     </div>
   </section>
 
@@ -148,29 +144,16 @@
   <!-- BANNER DE RESTRICCIÓN DE MEMBRESÍA -->
   <div id="membershipLockBanner" class="membership-paywall-card" style="<?= !empty($tieneMembresia) ? 'display:none;' : 'display:block;' ?>">
     <div class="container" style="padding: 24px 20px 60px;">
-      <div style="max-width: 760px; margin: 0 auto; text-align: center; background: #ffffff; border-radius: 20px; padding: 42px 28px; box-shadow: 0 10px 35px rgba(0,0,0,0.07); border: 2px solid #e2e8f0;">
-        <div style="width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+      <div style="max-width: 640px; margin: 0 auto; text-align: center; background: #ffffff; border-radius: 20px; padding: 36px 26px; box-shadow: 0 10px 35px rgba(0,0,0,0.07); border: 2px solid #e2e8f0;">
+        <div style="width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 28px;">
           <i class="fi fi-sr-lock"></i>
         </div>
-        <span style="display: inline-block; background: #e0f2fe; color: #0284c7; font-size: 13px; font-weight: 800; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">
-          Recursos Exclusivos con Membresía
-        </span>
-        <h2 style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 0 0 12px;">
-          Desbloquea los Recursos y Calculadoras Financieras
+        <h2 style="font-size: 24px; font-weight: 900; color: #0f172a; margin: 0 0 10px;">
+          Desbloquea los Recursos y Calculadoras
         </h2>
-        <p style="font-size: 16px; color: #64748b; line-height: 1.6; max-width: 620px; margin: 0 auto 24px;">
-          Los simuladores de <strong>Interés Compuesto</strong>, calculadoras interactivas y <strong>Guías Oficiales Descargables</strong> están disponibles de forma ilimitada para alumnos con membresía activa. Tu cuenta actual incluye el primer mes gratis de estudio (Nivel 1).
+        <p style="font-size: 15.5px; color: #64748b; line-height: 1.5; max-width: 500px; margin: 0 auto 24px;">
+          Activa tu membresía para usar los simuladores, calculadoras y guías descargables.
         </p>
-
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; max-width: 540px; margin: 0 auto 26px; text-align: left;">
-          <div style="font-weight: 700; color: #0f172a; margin-bottom: 8px; font-size: 15px;">¿Qué desbloqueas con la Membresía?</div>
-          <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #475569; line-height: 1.6;">
-            <li>Simulador de interés compuesto con aportaciones periódicas en vivo.</li>
-            <li>Calculadora de Fondo de Emergencia y Regla 50/30/20.</li>
-            <li>Descarga de libros digitales y síntesis teóricas de la carrera.</li>
-            <li>Desbloqueo total de los Niveles 2 y 3 en tu Retícula.</li>
-          </ul>
-        </div>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a href="index.php?page=suscripcion" class="btn-cta-upgrade" style="padding: 12px 28px; background: var(--amarillo-dorado, #fabb15); color: #06402d; font-weight: 800; font-size: 16px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(250,187,21,0.35); display: inline-flex; align-items: center; gap: 8px;">
@@ -191,12 +174,9 @@
   <section style="padding: 50px 0 20px;">
     <div class="container">
       <div class="calc-card">
-        <h2 style="font-size: 26.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px;">
-          <i class="fi fi-rr-chart-line-up"></i> Simulador Interactivo de Inter&eacute;s Compuesto
+        <h2 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 20px;">
+          <i class="fi fi-rr-chart-line-up"></i> Simulador de Inter&eacute;s Compuesto
         </h2>
-        <p style="color: var(--text-muted); font-size: 16px; margin-bottom: 26px;">
-          Calcula c&oacute;mo crece tu patrimonio a lo largo del tiempo sumando tus ahorros mensuales con rendimiento compuesto.
-        </p>
 
         <div class="calc-grid">
           <div class="calc-inputs">
@@ -665,9 +645,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

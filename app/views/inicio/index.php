@@ -566,28 +566,28 @@
           <div class="msc-actions-row">
             <div class="msc-reaction-box" onclick="event.stopPropagation();">
               <div class="msc-reactions-tray" role="toolbar" aria-label="Reacciones">
-                <button type="button" class="msc-reaction-opt" data-reaction="like" data-emoji="👍" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
-                  <span class="msc-opt-emoji">👍</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="like" data-icon="fa-solid fa-thumbs-up" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
+                  <span class="msc-opt-emoji" style="background:#1877f2;"><i class="fa-solid fa-thumbs-up"></i></span>
                   <span class="msc-opt-tooltip">Me gusta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="love" data-emoji="❤️" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
-                  <span class="msc-opt-emoji">❤️</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="love" data-icon="fa-solid fa-heart" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
+                  <span class="msc-opt-emoji" style="background:#f33e5b;"><i class="fa-solid fa-heart"></i></span>
                   <span class="msc-opt-tooltip">Me encanta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="care" data-emoji="🥰" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
-                  <span class="msc-opt-emoji">🥰</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="care" data-icon="fa-solid fa-face-laugh-hearts" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
+                  <span class="msc-opt-emoji" style="background:#f59e0b;"><i class="fa-solid fa-face-laugh-hearts"></i></span>
                   <span class="msc-opt-tooltip">Me importa</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-emoji="😮" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
-                  <span class="msc-opt-emoji">😮</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-icon="fa-solid fa-face-surprise" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
+                  <span class="msc-opt-emoji" style="background:#eab308;"><i class="fa-solid fa-face-surprise"></i></span>
                   <span class="msc-opt-tooltip">Me asombra</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-emoji="👏" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
-                  <span class="msc-opt-emoji">👏</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-icon="fa-solid fa-hands-clapping" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
+                  <span class="msc-opt-emoji" style="background:#10b981;"><i class="fa-solid fa-hands-clapping"></i></span>
                   <span class="msc-opt-tooltip">Me inspira</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-emoji="🔥" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
-                  <span class="msc-opt-emoji">🔥</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-icon="fa-solid fa-fire" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
+                  <span class="msc-opt-emoji" style="background:#f97316;"><i class="fa-solid fa-fire"></i></span>
                   <span class="msc-opt-tooltip">Imparable</span>
                 </button>
               </div>
@@ -626,28 +626,28 @@
           <div class="msc-actions-row">
             <div class="msc-reaction-box" onclick="event.stopPropagation();">
               <div class="msc-reactions-tray" role="toolbar" aria-label="Reacciones">
-                <button type="button" class="msc-reaction-opt" data-reaction="like" data-emoji="👍" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
-                  <span class="msc-opt-emoji">👍</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="like" data-icon="fa-solid fa-thumbs-up" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
+                  <span class="msc-opt-emoji" style="background:#1877f2;"><i class="fa-solid fa-thumbs-up"></i></span>
                   <span class="msc-opt-tooltip">Me gusta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="love" data-emoji="❤️" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
-                  <span class="msc-opt-emoji">❤️</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="love" data-icon="fa-solid fa-heart" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
+                  <span class="msc-opt-emoji" style="background:#f33e5b;"><i class="fa-solid fa-heart"></i></span>
                   <span class="msc-opt-tooltip">Me encanta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="care" data-emoji="🥰" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
-                  <span class="msc-opt-emoji">🥰</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="care" data-icon="fa-solid fa-face-laugh-hearts" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
+                  <span class="msc-opt-emoji" style="background:#f59e0b;"><i class="fa-solid fa-face-laugh-hearts"></i></span>
                   <span class="msc-opt-tooltip">Me importa</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-emoji="😮" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
-                  <span class="msc-opt-emoji">😮</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-icon="fa-solid fa-face-surprise" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
+                  <span class="msc-opt-emoji" style="background:#eab308;"><i class="fa-solid fa-face-surprise"></i></span>
                   <span class="msc-opt-tooltip">Me asombra</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-emoji="👏" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
-                  <span class="msc-opt-emoji">👏</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-icon="fa-solid fa-hands-clapping" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
+                  <span class="msc-opt-emoji" style="background:#10b981;"><i class="fa-solid fa-hands-clapping"></i></span>
                   <span class="msc-opt-tooltip">Me inspira</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-emoji="🔥" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
-                  <span class="msc-opt-emoji">🔥</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-icon="fa-solid fa-fire" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
+                  <span class="msc-opt-emoji" style="background:#f97316;"><i class="fa-solid fa-fire"></i></span>
                   <span class="msc-opt-tooltip">Imparable</span>
                 </button>
               </div>
@@ -686,28 +686,28 @@
           <div class="msc-actions-row">
             <div class="msc-reaction-box" onclick="event.stopPropagation();">
               <div class="msc-reactions-tray" role="toolbar" aria-label="Reacciones">
-                <button type="button" class="msc-reaction-opt" data-reaction="like" data-emoji="👍" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
-                  <span class="msc-opt-emoji">👍</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="like" data-icon="fa-solid fa-thumbs-up" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
+                  <span class="msc-opt-emoji" style="background:#1877f2;"><i class="fa-solid fa-thumbs-up"></i></span>
                   <span class="msc-opt-tooltip">Me gusta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="love" data-emoji="❤️" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
-                  <span class="msc-opt-emoji">❤️</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="love" data-icon="fa-solid fa-heart" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
+                  <span class="msc-opt-emoji" style="background:#f33e5b;"><i class="fa-solid fa-heart"></i></span>
                   <span class="msc-opt-tooltip">Me encanta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="care" data-emoji="🥰" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
-                  <span class="msc-opt-emoji">🥰</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="care" data-icon="fa-solid fa-face-laugh-hearts" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
+                  <span class="msc-opt-emoji" style="background:#f59e0b;"><i class="fa-solid fa-face-laugh-hearts"></i></span>
                   <span class="msc-opt-tooltip">Me importa</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-emoji="😮" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
-                  <span class="msc-opt-emoji">😮</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-icon="fa-solid fa-face-surprise" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
+                  <span class="msc-opt-emoji" style="background:#eab308;"><i class="fa-solid fa-face-surprise"></i></span>
                   <span class="msc-opt-tooltip">Me asombra</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-emoji="👏" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
-                  <span class="msc-opt-emoji">👏</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-icon="fa-solid fa-hands-clapping" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
+                  <span class="msc-opt-emoji" style="background:#10b981;"><i class="fa-solid fa-hands-clapping"></i></span>
                   <span class="msc-opt-tooltip">Me inspira</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-emoji="🔥" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
-                  <span class="msc-opt-emoji">🔥</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-icon="fa-solid fa-fire" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
+                  <span class="msc-opt-emoji" style="background:#f97316;"><i class="fa-solid fa-fire"></i></span>
                   <span class="msc-opt-tooltip">Imparable</span>
                 </button>
               </div>
@@ -746,28 +746,28 @@
           <div class="msc-actions-row">
             <div class="msc-reaction-box" onclick="event.stopPropagation();">
               <div class="msc-reactions-tray" role="toolbar" aria-label="Reacciones">
-                <button type="button" class="msc-reaction-opt" data-reaction="like" data-emoji="👍" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
-                  <span class="msc-opt-emoji">👍</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="like" data-icon="fa-solid fa-thumbs-up" data-label="Me gusta" data-color="#1877f2" onclick="selectCardReaction(this, event);" aria-label="Me gusta">
+                  <span class="msc-opt-emoji" style="background:#1877f2;"><i class="fa-solid fa-thumbs-up"></i></span>
                   <span class="msc-opt-tooltip">Me gusta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="love" data-emoji="❤️" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
-                  <span class="msc-opt-emoji">❤️</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="love" data-icon="fa-solid fa-heart" data-label="Me encanta" data-color="#f33e5b" onclick="selectCardReaction(this, event);" aria-label="Me encanta">
+                  <span class="msc-opt-emoji" style="background:#f33e5b;"><i class="fa-solid fa-heart"></i></span>
                   <span class="msc-opt-tooltip">Me encanta</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="care" data-emoji="🥰" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
-                  <span class="msc-opt-emoji">🥰</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="care" data-icon="fa-solid fa-face-laugh-hearts" data-label="Me importa" data-color="#f59e0b" onclick="selectCardReaction(this, event);" aria-label="Me importa">
+                  <span class="msc-opt-emoji" style="background:#f59e0b;"><i class="fa-solid fa-face-laugh-hearts"></i></span>
                   <span class="msc-opt-tooltip">Me importa</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-emoji="😮" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
-                  <span class="msc-opt-emoji">😮</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="wow" data-icon="fa-solid fa-face-surprise" data-label="Me asombra" data-color="#eab308" onclick="selectCardReaction(this, event);" aria-label="Me asombra">
+                  <span class="msc-opt-emoji" style="background:#eab308;"><i class="fa-solid fa-face-surprise"></i></span>
                   <span class="msc-opt-tooltip">Me asombra</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-emoji="👏" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
-                  <span class="msc-opt-emoji">👏</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="inspire" data-icon="fa-solid fa-hands-clapping" data-label="Me inspira" data-color="#10b981" onclick="selectCardReaction(this, event);" aria-label="Me inspira">
+                  <span class="msc-opt-emoji" style="background:#10b981;"><i class="fa-solid fa-hands-clapping"></i></span>
                   <span class="msc-opt-tooltip">Me inspira</span>
                 </button>
-                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-emoji="🔥" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
-                  <span class="msc-opt-emoji">🔥</span>
+                <button type="button" class="msc-reaction-opt" data-reaction="fire" data-icon="fa-solid fa-fire" data-label="Imparable" data-color="#f97316" onclick="selectCardReaction(this, event);" aria-label="Imparable">
+                  <span class="msc-opt-emoji" style="background:#f97316;"><i class="fa-solid fa-fire"></i></span>
                   <span class="msc-opt-tooltip">Imparable</span>
                 </button>
               </div>
@@ -1383,9 +1383,10 @@
       <button type="button" class="svm-close-btn" onclick="closeStudentTestimonial()" title="Cerrar">&times;</button>
     </div>
 
-    <!-- Reproductor de Video Simulado -->
+    <!-- Reproductor de Video Real -->
     <div class="svm-video-box">
       <img id="svmVideoPoster" src="" alt="Portada de Video" class="svm-video-bg">
+      <iframe id="svmVideoIframe" class="svm-video-iframe" src="" title="Testimonio en video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
       <div class="svm-video-overlay"></div>
       
       <div class="svm-live-pill">
@@ -1423,20 +1424,15 @@
         <span><i class="fi fi-rr-trophy"></i></span> Logro verificado
       </div>
 
-      <div class="svm-quote-box">
-        "<span id="svmQuote">Testimonio</span>"
-      </div>
-
       <div class="svm-comments-section">
         <div class="svm-comments-label">
-          <span>Comentarios de la comunidad:</span>
-          <span style="color:#00703c; font-size:13px;"><i class="fi fi-sr-circle" style="font-size:10px;"></i> En línea</span>
+          <span>Comentarios</span>
         </div>
         <div class="svm-comment-sample" id="svmCommentsList">
-          <strong>Comunidad Oficial:</strong> "¡Gran testimonio! Tu disciplina financiera inspira a toda la plataforma."
+          <strong>Comunidad:</strong> "¡Gran testimonio!"
         </div>
         <div class="svm-comment-input-row">
-          <input type="text" id="svmNewComment" class="svm-comment-input" placeholder="Escribe un mensaje de apoyo o felicitación..." maxlength="280">
+          <input type="text" id="svmNewComment" class="svm-comment-input" placeholder="Escribe un comentario..." maxlength="280">
           <button type="button" class="svm-send-btn" onclick="postTestimonialComment()">Comentar</button>
         </div>
         <div class="svm-share-box" id="svmShareBox" hidden>
@@ -1523,7 +1519,6 @@
         <span>Iniciar sesión</span>
       </button>
     </form>
-    <p class="modal-switch-text">¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button></p>
   </div>
 </div>
 
@@ -1655,7 +1650,7 @@
     var labelEl = box.querySelector('.msc-btn-label');
 
     var reaction = optBtn.getAttribute('data-reaction');
-    var emoji = optBtn.getAttribute('data-emoji');
+    var iconClass = optBtn.getAttribute('data-icon') || 'fa-solid fa-thumbs-up';
     var label = optBtn.getAttribute('data-label');
     var color = optBtn.getAttribute('data-color');
 
@@ -1676,7 +1671,7 @@
       mainBtn.setAttribute('data-active-reaction', reaction);
       mainBtn.classList.add('has-reaction', 'liked');
       mainBtn.style.color = color;
-      if (iconEl) iconEl.textContent = emoji;
+      if (iconEl) iconEl.innerHTML = '<i class="' + iconClass + '" style="font-size:15px;"></i>';
       if (labelEl) labelEl.textContent = label;
     }
     box.classList.remove('tray-open');
@@ -1704,7 +1699,7 @@
       mainBtn.setAttribute('data-active-reaction', 'like');
       mainBtn.classList.add('has-reaction', 'liked');
       mainBtn.style.color = '#1877f2';
-      if (iconEl) iconEl.textContent = '👍';
+      if (iconEl) iconEl.innerHTML = '<i class="fa-solid fa-thumbs-up" style="font-size:15px;"></i>';
       if (labelEl) labelEl.textContent = 'Me gusta';
       if (countEl) countEl.textContent = count + 1;
     }
@@ -1751,6 +1746,7 @@
       role: '29 años • Emprendedora Independiente',
       medal: '<i class="fi fi-rr-medal"></i>',
       photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80',
+      videoUrl: 'https://www.youtube.com/embed/WF6qLnuh4EA?autoplay=1&rel=0',
       duration: '2:45 min',
       totalSec: 165,
       title: 'Cómo logré ahorrar e invertir el 35% de mis ingresos',
@@ -1763,6 +1759,7 @@
       role: 'Vendedor Profesional • 28 años',
       medal: '<i class="fi fi-rr-medal"></i>',
       photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80',
+      videoUrl: 'https://www.youtube.com/embed/zA67rkRiGXI?autoplay=1&rel=0',
       duration: '3:12 min',
       totalSec: 192,
       title: 'De vivir al día con comisiones a tener 6 meses de fondo de emergencia',
@@ -1775,6 +1772,7 @@
       role: '25 años • Enfermera',
       medal: '<i class="fi fi-rr-medal"></i>',
       photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&auto=format&fit=crop&q=80',
+      videoUrl: 'https://www.youtube.com/embed/JGwWNGJdvx8?autoplay=1&rel=0',
       duration: '2:18 min',
       totalSec: 138,
       title: 'Liquidando $28,500 MXN en deudas con presupuesto base cero',
@@ -1787,6 +1785,7 @@
       role: '41 años • Pareja y padres de familia',
       medal: '<i class="fi fi-rr-shield-check"></i>',
       photo: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=500&auto=format&fit=crop&q=80',
+      videoUrl: 'https://www.youtube.com/embed/9xHOEs6WtaM?autoplay=1&rel=0',
       duration: '3:30 min',
       totalSec: 210,
       title: 'Paz financiera en familia: construyendo el fondo universitario',
@@ -1802,6 +1801,8 @@
   var videoTotalDuration = 150;
 
   // ── Abrir Ventana con Testimonio en Video (Pocos Minutos) ──
+  var currentTestimonialVideoUrl = '';
+
   function openStudentTestimonial(studentKey) {
     var data = studentDirectory[studentKey];
     if (!data) {
@@ -1819,10 +1820,17 @@
     document.getElementById('svmRole').textContent = data.role;
     document.getElementById('svmAvatar').src = data.photo;
     document.getElementById('svmVideoPoster').src = data.photo;
+    currentTestimonialVideoUrl = data.videoUrl || '';
+    var iframe = document.getElementById('svmVideoIframe');
+    if (iframe) {
+      iframe.src = currentTestimonialVideoUrl;
+      iframe.style.display = currentTestimonialVideoUrl ? 'block' : 'none';
+    }
     document.getElementById('svmDuration').textContent = data.duration;
     document.getElementById('svmTitle').innerHTML = '<span><i class="fi fi-rr-film"></i></span> ' + data.title;
     document.getElementById('svmBadge').innerHTML = '<span><i class="fi fi-rr-trophy"></i></span> ' + data.badge;
-    document.getElementById('svmQuote').textContent = data.quote;
+    var quoteEl = document.getElementById('svmQuote');
+    if (quoteEl) quoteEl.textContent = data.quote;
     document.getElementById('svmCommentsList').innerHTML = data.defaultComment;
     lastTestimonialComment = '';
     discardTestimonialCommentShare();
@@ -1850,6 +1858,8 @@
     if (modal) { modal.style.display = 'none'; modal.classList.remove('is-active'); }
     document.documentElement.classList.remove('demo-modal-open');
     document.body.classList.remove('demo-modal-open');
+    var iframe = document.getElementById('svmVideoIframe');
+    if (iframe) { iframe.src = ''; iframe.style.display = 'none'; }
     pauseTestimonialVideo();
     discardTestimonialCommentShare();
     var svmInput = document.getElementById('svmNewComment');
@@ -1871,6 +1881,14 @@
   }
 
   function playTestimonialVideo() {
+    if (currentTestimonialVideoUrl) {
+      var iframe = document.getElementById('svmVideoIframe');
+      if (iframe) {
+        iframe.src = currentTestimonialVideoUrl;
+        iframe.style.display = 'block';
+        return;
+      }
+    }
     videoIsPlaying = true;
     var playIcon = document.getElementById('svmPlayIcon');
     if (playIcon) {

@@ -8181,3 +8181,94 @@
     .m-feat-ico { font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
     .msc-medal { font-size: 0; display: inline-flex; align-items: center; }
     .msc-badge-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+
+
+/* Ajuste de encuadre en tarjetas de testimonios y reproductor real */
+.msc-body {
+  padding: 40px 12px 14px;
+}
+
+.msc-avatar-wrap img,
+.svm-avatar-thumb,
+.svm-video-bg {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.msc-video-preview {
+  aspect-ratio: 1 / 1;
+  min-height: 210px;
+}
+
+.msc-video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.msc-actions-row {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.msc-action-btn {
+  font-size: 11.5px;
+  padding: 4px 5px;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.msc-badge-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.svm-video-box {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.svm-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 10;
+  background: #000;
+}
+
+
+/* Bandeja de reacciones con iconos reales visibles al frente sin recorte */
+.mock-student-card {
+  overflow: visible;
+  position: relative;
+}
+
+.mock-student-card:hover {
+  z-index: 30;
+}
+
+.msc-header {
+  border-radius: 20px 20px 0 0;
+}
+
+.msc-reactions-tray {
+  z-index: 100;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.msc-opt-emoji {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}

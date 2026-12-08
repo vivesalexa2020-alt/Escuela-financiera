@@ -138,10 +138,9 @@
       <path d="M199,130 l1,14 M204,130 l0,14 M209,130 l-1,14" stroke="#fabb15" stroke-width="4" stroke-linecap="round"/>
     </g>
   </svg>
-        <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-target"></i> Metas y H&aacute;bitos Financieros</span>
       </div>
-      <h1>Mis <span>Metas Financieras</span></h1>
-      <p>Organiza tu crecimiento con herramientas para crear h&aacute;bitos, simulador de decisiones y plan de recuperaci&oacute;n.</p>
+      <h1>Mis <span>Metas</span></h1>
+      <p>Ahorros, retos semanales y plan anti-deuda.</p>
     </div>
   </section>
 
@@ -149,29 +148,16 @@
   <!-- BANNER DE RESTRICCIÓN DE MEMBRESÍA -->
   <div id="membershipLockBanner" class="membership-paywall-card" style="<?= !empty($tieneMembresia) ? 'display:none;' : 'display:block;' ?>">
     <div class="container" style="padding: 24px 20px 60px;">
-      <div style="max-width: 760px; margin: 0 auto; text-align: center; background: #ffffff; border-radius: 20px; padding: 42px 28px; box-shadow: 0 10px 35px rgba(0,0,0,0.07); border: 2px solid #e2e8f0;">
-        <div style="width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+      <div style="max-width: 640px; margin: 0 auto; text-align: center; background: #ffffff; border-radius: 20px; padding: 36px 26px; box-shadow: 0 10px 35px rgba(0,0,0,0.07); border: 2px solid #e2e8f0;">
+        <div style="width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 28px;">
           <i class="fi fi-sr-lock"></i>
         </div>
-        <span style="display: inline-block; background: #e0f2fe; color: #0284c7; font-size: 13px; font-weight: 800; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">
-          Herramienta Exclusiva para Alumnos con Membresía
-        </span>
-        <h2 style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 0 0 12px;">
-          Desbloquea tus Metas Financieras y Simuladores
+        <h2 style="font-size: 24px; font-weight: 900; color: #0f172a; margin: 0 0 10px;">
+          Desbloquea tus Metas Financieras
         </h2>
-        <p style="font-size: 16px; color: #64748b; line-height: 1.6; max-width: 620px; margin: 0 auto 24px;">
-          Tu cuenta actual incluye el <strong>primer mes de prueba 100% gratuito</strong> en la Retícula y Aula Virtual (Nivel 1). Para acceder al <strong>Simulador de Metas de Ahorro</strong>, los <strong>Retos Semanales</strong>, el <strong>Plan Anti-Deuda Bola de Nieve</strong> y los <strong>Niveles 2 y 3</strong>, activa tu membresía de $1,500 MXN/mes con cancelación libre.
+        <p style="font-size: 15.5px; color: #64748b; line-height: 1.5; max-width: 500px; margin: 0 auto 24px;">
+          Activa tu membresía para usar los simuladores, retos y el plan anti-deuda.
         </p>
-
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; max-width: 540px; margin: 0 auto 26px; text-align: left;">
-          <div style="font-weight: 700; color: #0f172a; margin-bottom: 8px; font-size: 15px;">¿Qué incluye la Membresía Completa?</div>
-          <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #475569; line-height: 1.6;">
-            <li>Acceso total a las herramientas interactivas de Metas y Hábitos.</li>
-            <li>Simuladores de ahorro, retos semanales y estrategia anti-deuda.</li>
-            <li>Niveles 2 (Intermedio) y 3 (Avanzado) con 16 materias completas.</li>
-            <li>Certificación oficial de acreditación al terminar cada nivel.</li>
-          </ul>
-        </div>
 
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a href="index.php?page=suscripcion" class="btn-cta-upgrade" style="padding: 12px 28px; background: var(--amarillo-dorado, #fabb15); color: #06402d; font-weight: 800; font-size: 16px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(250,187,21,0.35); display: inline-flex; align-items: center; gap: 8px;">
@@ -189,60 +175,33 @@
 
   <div id="protectedContent" style="<?= !empty($tieneMembresia) ? 'display:block;' : 'display:none;' ?>">
     <div class="container" style="padding: 48px 20px 20px;">
-      <!-- BANNER SUPERIOR PRINCIPIANTES -->
-      <div style="background: linear-gradient(135deg, #053724 0%, #0d5f3e 100%); color: #ffffff; border-radius: 18px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(5,55,36,0.15); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-        <div style="max-width: 680px;">
-          <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(203,246,62,0.2); color: #cbf63e; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
-            <span><i class="fi fi-sr-sparkles"></i></span> Dise&ntilde;ado para Principiantes &bull; 100% Pr&aacute;ctico
-          </div>
-          <h2 style="font-size: 26.5px; font-weight: 900; color: #ffffff; margin: 0 0 6px;">Tu Centro de Metas y Transformaci&oacute;n Financiera</h2>
-          <p style="font-size: 16.5px; color: #d7f4e6; margin: 0; line-height: 1.5;">
-            Sin f&oacute;rmulas complicadas. Elige una de las 3 herramientas interactivas de abajo para ahorrar, cumplir h&aacute;bitos y eliminar deudas paso a paso.
-          </p>
-        </div>
-        <div style="display: flex; gap: 8px; background: rgba(255,255,255,0.12); padding: 8px 14px; border-radius: 14px; backdrop-filter: blur(4px);">
-          <div style="text-align: center; padding: 0 8px;">
-            <div style="font-size: 22.5px; font-weight: 900; color: #cbf63e;">3</div>
-            <div style="font-size: 13px; color: #e2e8f0; font-weight: 600;">Herramientas</div>
-          </div>
-          <div style="width: 1px; background: rgba(255,255,255,0.2);"></div>
-          <div style="text-align: center; padding: 0 8px;">
-            <div style="font-size: 22.5px; font-weight: 900; color: #fabb15;">$0</div>
-            <div style="font-size: 13px; color: #e2e8f0; font-weight: 600;">Acceso Libre</div>
-          </div>
-        </div>
+      <!-- BANNER SUPERIOR -->
+      <div style="background: linear-gradient(135deg, #053724 0%, #0d5f3e 100%); color: #ffffff; border-radius: 18px; padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(5,55,36,0.15);">
+        <h2 style="font-size: 26px; font-weight: 900; color: #ffffff; margin: 0 0 4px;">Centro de Metas</h2>
+        <p style="font-size: 15.5px; color: #d7f4e6; margin: 0;">Organiza tus ahorros, retos y deudas.</p>
       </div>
 
       <section class="metas-interactive-suite">
 
-        <!-- TABS MODERNOS CON DEGRADADOS Y COLORES -->
-        <div class="metas-tabs-nav" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 26px;">
+        <!-- TABS -->
+        <div class="metas-tabs-nav" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 22px;">
           
           <button type="button" class="metas-tab-btn active" id="tabBtnMetas" onclick="switchMetasTab('metas')" 
-                  style="padding: 16px 20px; border-radius: 14px; font-weight: 800; font-size: 17px; border: 2px solid #00703C; cursor: pointer; display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #00703C 0%, #064e2e 100%); color: #ffffff; box-shadow: 0 6px 18px rgba(0,112,60,0.25); transition: all 0.25s ease; text-align: left;">
-            <span style="font-size: 30.5px; background: rgba(255,255,255,0.2); width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i class="fi fi-rr-target" style="font-size:24px;"></i></span>
-            <div>
-              <div style="font-size: 17px; font-weight: 800;">1. Metas de Ahorro</div>
-              <div style="font-size: 14px; opacity: 0.9; font-weight: 500;">Calcula y visualiza tu progreso</div>
-            </div>
+                  style="padding: 14px 18px; border-radius: 14px; font-weight: 800; font-size: 16.5px; border: 2px solid #00703C; cursor: pointer; display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #00703C 0%, #064e2e 100%); color: #ffffff; box-shadow: 0 6px 18px rgba(0,112,60,0.25); transition: all 0.25s ease; text-align: left;">
+            <span style="background: rgba(255,255,255,0.2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i class="fi fi-rr-target" style="font-size:22px;"></i></span>
+            <span>1. Metas de Ahorro</span>
           </button>
 
           <button type="button" class="metas-tab-btn" id="tabBtnRetos" onclick="switchMetasTab('retos')" 
-                  style="padding: 16px 20px; border-radius: 14px; font-weight: 800; font-size: 17px; border: 2px solid #e2e8f0; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #ffffff; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s ease; text-align: left;">
-            <span style="font-size: 30.5px; background: #fef3c7; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #d97706;"><i class="fi fi-rr-trophy" style="font-size:24px;"></i></span>
-            <div>
-              <div style="font-size: 17px; font-weight: 800;">2. Retos Semanales</div>
-              <div style="font-size: 14px; color: #64748b; font-weight: 500;">Desaf&iacute;os r&aacute;pidos con medallas</div>
-            </div>
+                  style="padding: 14px 18px; border-radius: 14px; font-weight: 800; font-size: 16.5px; border: 2px solid #e2e8f0; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #ffffff; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s ease; text-align: left;">
+            <span style="background: #fef3c7; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #d97706;"><i class="fi fi-rr-trophy" style="font-size:22px;"></i></span>
+            <span>2. Retos Semanales</span>
           </button>
 
           <button type="button" class="metas-tab-btn" id="tabBtnDeudas" onclick="switchMetasTab('deudas')" 
-                  style="padding: 16px 20px; border-radius: 14px; font-weight: 800; font-size: 17px; border: 2px solid #e2e8f0; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #ffffff; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s ease; text-align: left;">
-            <span style="font-size: 30.5px; background: #fee2e2; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #dc2626;"><i class="fi fi-rr-shield-check" style="font-size:24px;"></i></span>
-            <div>
-              <div style="font-size: 17px; font-weight: 800;">3. M&eacute;todo Anti-Deuda</div>
-              <div style="font-size: 14px; color: #64748b; font-weight: 500;">Estrategia Bola de Nieve</div>
-            </div>
+                  style="padding: 14px 18px; border-radius: 14px; font-weight: 800; font-size: 16.5px; border: 2px solid #e2e8f0; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #ffffff; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s ease; text-align: left;">
+            <span style="background: #fee2e2; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #dc2626;"><i class="fi fi-rr-shield-check" style="font-size:22px;"></i></span>
+            <span>3. Método Anti-Deuda</span>
           </button>
 
         </div>
@@ -252,45 +211,37 @@
              ======================================================== -->
         <div class="metas-tab-content" id="tabContentMetas" style="display: block;">
           
-          <!-- FORMULARIO CREAR META VIBRANTE -->
-          <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-radius: 18px; border: 1.5px solid #86efac; padding: 26px; box-shadow: 0 6px 20px rgba(0,112,60,0.06); margin-bottom: 30px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
-              <div>
-                <span style="background: #dcfce7; color: #15803d; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 6px;">
-                  <i class="fi fi-rr-sack-dollar"></i> Simulador de Ahorro Paso a Paso
-                </span>
-                <h3 style="font-size: 23.5px; font-weight: 900; color: #064e3b; margin: 0 0 4px;">&iquest;Qu&eacute; sue&ntilde;o o meta quieres alcanzar?</h3>
-                <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta e ingresa un aporte mensual c&oacute;modo (Â¡incluso desde $500 o $1,500 MXN!).</p>
-              </div>
-            </div>
+          <!-- FORMULARIO CREAR META -->
+          <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-radius: 18px; border: 1.5px solid #86efac; padding: 22px 24px; box-shadow: 0 6px 20px rgba(0,112,60,0.06); margin-bottom: 26px;">
+            <h3 style="font-size: 21px; font-weight: 900; color: #064e3b; margin: 0 0 16px;">Nueva meta</h3>
 
-            <form id="formNuevaMeta" onsubmit="agregarNuevaMeta(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; align-items: flex-end;">
+            <form id="formNuevaMeta" onsubmit="agregarNuevaMeta(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: flex-end;">
               <div>
-                <label style="display: block; font-size: 14.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px;">
-                  <i class="fi fi-rr-target"></i> Nombre de la Meta
+                <label style="display: block; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">
+                  <i class="fi fi-rr-target"></i> Meta
                 </label>
-                <input type="text" id="metaNombre" placeholder="Ej. Fondo de emergencia o Viaje" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; font-weight: 700; background: #ffffff;">
+                <input type="text" id="metaNombre" placeholder="Ej. Fondo de emergencia" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15.5px; font-weight: 600; background: #ffffff;">
               </div>
               <div>
-                <label style="display: block; font-size: 14.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px;">
-                  <i class="fi fi-rr-money-bill-wave"></i> Monto Objetivo ($ MXN)
+                <label style="display: block; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">
+                  <i class="fi fi-rr-money-bill-wave"></i> Objetivo ($)
                 </label>
-                <input type="number" id="metaObjetivo" placeholder="Ej. 15000" min="500" step="500" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; font-weight: 700; background: #ffffff;">
+                <input type="number" id="metaObjetivo" placeholder="15000" min="500" step="500" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15.5px; font-weight: 600; background: #ffffff;">
               </div>
               <div>
-                <label style="display: block; font-size: 14.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px;">
-                  <i class="fi fi-rr-receipt"></i> &iquest;Cu&aacute;nto tienes hoy? ($)
+                <label style="display: block; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">
+                  <i class="fi fi-rr-receipt"></i> Ahorro actual ($)
                 </label>
-                <input type="number" id="metaActual" placeholder="Ej. 2000" min="0" step="100" value="0" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; font-weight: 700; background: #ffffff;">
+                <input type="number" id="metaActual" placeholder="0" min="0" step="100" value="0" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15.5px; font-weight: 600; background: #ffffff;">
               </div>
               <div>
-                <label style="display: block; font-size: 14.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px;">
-                  <i class="fi fi-rr-calendar"></i> Aporte mensual ($ MXN)
+                <label style="display: block; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">
+                  <i class="fi fi-rr-calendar"></i> Aporte mensual ($)
                 </label>
-                <input type="number" id="metaAporte" placeholder="Ej. 1500" min="100" step="100" value="1500" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; font-weight: 700; background: #ffffff;">
+                <input type="number" id="metaAporte" placeholder="1500" min="100" step="100" value="1500" required style="width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15.5px; font-weight: 600; background: #ffffff;">
               </div>
               <div>
-                <button type="submit" style="width: 100%; padding: 12px 18px; background: linear-gradient(135deg, #00703C 0%, #15803d 100%); color: #ffffff; border: none; border-radius: 10px; font-weight: 800; font-size: 16.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,112,60,0.3); transition: transform 0.15s ease;">
+                <button type="submit" style="width: 100%; padding: 12px 18px; background: linear-gradient(135deg, #00703C 0%, #15803d 100%); color: #ffffff; border: none; border-radius: 10px; font-weight: 800; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(0,112,60,0.3); transition: transform 0.15s ease;">
                   <span><i class="fi fi-rr-plus"></i></span> Agregar Meta
                 </button>
               </div>
@@ -298,13 +249,10 @@
           </div>
 
           <!-- ENCABEZADO DE TARJETAS -->
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
-            <div>
-              <h3 style="font-size: 22.5px; font-weight: 900; color: #0f172a; margin: 0 0 4px;">Tus Metas Activas</h3>
-              <p style="font-size: 15.5px; color: #64748b; margin: 0;">Presiona los botones verdes <strong>+Abonar</strong> para simular tus aportes y ver crecer tu barra.</p>
-            </div>
-            <button type="button" onclick="restablecerMetasEjemplo()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer;">
-              <i class="fi fi-rr-refresh"></i> Cargar Metas Recomendadas
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <h3 style="font-size: 21px; font-weight: 900; color: #0f172a; margin: 0;">Tus metas</h3>
+            <button type="button" onclick="restablecerMetasEjemplo()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;">
+              <i class="fi fi-rr-refresh"></i> Metas recomendadas
             </button>
           </div>
 
@@ -320,21 +268,16 @@
              ======================================================== -->
         <div class="metas-tab-content" id="tabContentRetos" style="display: none;">
           
-          <!-- BANNER HERO RETOS CON TROFEO -->
-          <div style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #ffffff; border-radius: 18px; padding: 26px 28px; margin-bottom: 26px; box-shadow: 0 8px 26px rgba(49,46,129,0.25);">
+          <!-- BANNER HERO RETOS -->
+          <div style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: #ffffff; border-radius: 18px; padding: 22px 26px; margin-bottom: 22px; box-shadow: 0 8px 26px rgba(49,46,129,0.25);">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
               <div>
-                <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(250,187,21,0.25); color: #fabb15; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 8px;">
-                  <span><i class="fi fi-rr-trophy"></i></span> Nivel 1: Constructor de Disciplina
-                </div>
-                <h3 style="font-size: 25.5px; font-weight: 900; margin: 0 0 6px; color: #ffffff;">5 Retos F&aacute;ciles de Transformaci&oacute;n</h3>
-                <p style="font-size: 16px; color: #c7d2fe; margin: 0; max-width: 650px;">
-                  Gana peque&ntilde;as victorias cada semana. Al marcar cada reto ver&aacute;s c&oacute;mo aumenta tu barra de progreso y liberas dinero real.
-                </p>
+                <h3 style="font-size: 23px; font-weight: 900; margin: 0 0 4px; color: #ffffff;">Retos Semanales</h3>
+                <p style="font-size: 15px; color: #c7d2fe; margin: 0;">Marca tus avances semanales para liberar ahorro real.</p>
               </div>
-              <div style="background: rgba(255,255,255,0.12); padding: 14px 22px; border-radius: 14px; text-align: center; border: 1px solid rgba(255,255,255,0.2);">
-                <div style="font-size: 34.5px; font-weight: 900; color: #cbf63e; line-height: 1;" id="contadorRetosTxt">0 / 5</div>
-                <div style="font-size: 14px; color: #e0e7ff; font-weight: 700; margin-top: 4px;">Retos Completados</div>
+              <div style="background: rgba(255,255,255,0.12); padding: 12px 20px; border-radius: 14px; text-align: center; border: 1px solid rgba(255,255,255,0.2);">
+                <div style="font-size: 32px; font-weight: 900; color: #cbf63e; line-height: 1;" id="contadorRetosTxt">0 / 5</div>
+                <div style="font-size: 13.5px; color: #e0e7ff; font-weight: 700; margin-top: 4px;">Completados</div>
               </div>
             </div>
 
@@ -356,17 +299,12 @@
              ======================================================== -->
         <div class="metas-tab-content" id="tabContentDeudas" style="display: none;">
           
-          <!-- TARJETA EXPLICATIVA AMIGABLE -->
-          <div style="background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%); border-radius: 18px; border: 1.5px solid #fecdd3; padding: 26px; box-shadow: 0 6px 20px rgba(225,29,72,0.06); margin-bottom: 26px;">
+          <!-- TARJETA EXPLICATIVA -->
+          <div style="background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%); border-radius: 18px; border: 1.5px solid #fecdd3; padding: 24px; box-shadow: 0 6px 20px rgba(225,29,72,0.06); margin-bottom: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
               <div>
-                <span style="background: #ffe4e6; color: #e11d48; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 8px;">
-                  <i class="fi fi-rr-snowflakes"></i> M&eacute;todo Psicol&oacute;gico Comprobado
-                </span>
-                <h3 style="font-size: 24.5px; font-weight: 900; color: #881337; margin: 0 0 6px;">&iquest;C&oacute;mo funciona la Bola de Nieve?</h3>
-                <p style="font-size: 16px; color: #4c0519; margin: 0; max-width: 680px; line-height: 1.5;">
-                  Pagas el m&iacute;nimo en las grandes y concentras todo tu dinero extra en <strong>liquidar la m&aacute;s chiquita primero</strong>. Al vencer la primera, sientes alivio inmediato y sumas ese dinero a la siguiente.
-                </p>
+                <h3 style="font-size: 22px; font-weight: 900; color: #881337; margin: 0 0 4px;">Método Bola de Nieve</h3>
+                <p style="font-size: 15px; color: #4c0519; margin: 0;">Liquida primero la deuda más pequeña y suma ese pago a la siguiente.</p>
               </div>
 
               <!-- APORTE EXTRA MENSUAL VIBRANTE -->
@@ -671,44 +609,44 @@
         const LISTA_RETOS = [
           {
             id: 'r1',
-            titulo: 'Reto 1: Detecta y Elimina tus Fugas Hormiga',
-            desc: 'Apunta cada gasto peque&ntilde;o de tu d&iacute;a (caf&eacute; comercial, botanas, comisiones de apps). Elige 2 que puedas evitar y guarda $50 MXN diarios en un sobre.',
-            ahorro: '$350 MXN en 7 d&iacute;as',
+            titulo: 'Reto 1: Elimina Fugas Hormiga',
+            desc: 'Evita 2 gastos diarios y guarda $50 MXN al d&iacute;a.',
+            ahorro: '$350 MXN',
             duracion: '1 Semana',
             icono: '<i class="fi fi-rr-coffee"></i>',
             theme: { bg: '#fffbeb', border: '#fcd34d', badgeBg: '#fef3c7', badgeColor: '#92400e', iconBg: '#fde68a' }
           },
           {
             id: 'r2',
-            titulo: 'Reto 2: Construye tu Colch&oacute;n de Paz Mental',
-            desc: 'Aparta tus primeros $1,000 MXN en una alcanc&iacute;a o cuenta bancaria sin tarjeta f&iacute;sica. Solo se toca si ocurre una aut&eacute;ntica emergencia m&eacute;dica o dom&eacute;stica.',
-            ahorro: '$1,000 MXN ahorrados',
+            titulo: 'Reto 2: Colch&oacute;n de Emergencia',
+            desc: 'Aparta tus primeros $1,000 MXN solo para emergencias.',
+            ahorro: '$1,000 MXN',
             duracion: '15 d&iacute;as',
             icono: '<i class="fi fi-rr-leaf"></i>',
             theme: { bg: '#f0fdf4', border: '#86efac', badgeBg: '#dcfce7', badgeColor: '#166534', iconBg: '#bbf7d0' }
           },
           {
             id: 'r3',
-            titulo: 'Reto 3: Fin de Semana Cero Gastos Innecesarios',
-            desc: 'Pasa s&aacute;bado y domingo cocinando rico en casa y organizando paseos al aire libre o pel&iacute;culas con amigos. Demu&eacute;strale a tu cerebro que relajarse no cuesta dinero.',
-            ahorro: '$400 a $800 MXN libres',
+            titulo: 'Reto 3: Fin de Semana Sin Gastos',
+            desc: 'Disfruta planes gratuitos en casa o al aire libre.',
+            ahorro: '$400 – $800 MXN',
             duracion: 'Fin de semana',
             icono: '<i class="fi fi-rr-gamepad"></i>',
             theme: { bg: '#faf5ff', border: '#d8b4fe', badgeBg: '#f3e8ff', badgeColor: '#6b21a8', iconBg: '#e9d5ff' }
           },
           {
             id: 'r4',
-            titulo: 'Reto 4: Auditor&iacute;a de Suscripciones Fantasma',
-            desc: 'Abre tu banca m&oacute;vil, revisa tus cobros autom&aacute;ticos del &uacute;ltimo mes y cancela de inmediato al menos 1 membres&iacute;a o aplicaci&oacute;n que no uses todos los d&iacute;as.',
-            ahorro: '$150 a $350 MXN al mes',
-            duracion: '15 minutos',
+            titulo: 'Reto 4: Cancela Suscripciones',
+            desc: 'Revisa tus cobros y cancela 1 app que no uses.',
+            ahorro: '$150 – $350 / mes',
+            duracion: '15 min',
             icono: '<i class="fi fi-rr-smartphone"></i>',
             theme: { bg: '#f0f9ff', border: '#7dd3fc', badgeBg: '#e0f2fe', badgeColor: '#075985', iconBg: '#bae6fd' }
           },
           {
             id: 'r5',
-            titulo: 'Reto 5: Tu Primer Paso en CETES / Renta Fija',
-            desc: 'Abre tu cuenta en CETES Directo o usa el simulador para apartar tus primeros $100 MXN en deuda gubernamental respaldada. Vence el miedo a invertir.',
+            titulo: 'Reto 5: Primer Paso en CETES',
+            desc: 'Invierte tus primeros $100 MXN en renta fija.',
             ahorro: 'H&aacute;bito de inversi&oacute;n',
             duracion: '1 d&iacute;a',
             icono: '<i class="fi fi-rr-gem"></i>',
@@ -761,7 +699,7 @@
                     '<span style="font-size: 13px; font-weight: 800; background:' + (completado ? '#a7f3d0' : th.badgeBg) + '; color:' + (completado ? '#064e3b' : th.badgeColor) + '; padding: 3px 8px; border-radius: 6px;">' + r.duracion + '</span>' +
                   '</div>' +
                   '<p style="font-size: 15.5px; color:' + (completado ? '#047857' : '#475569') + '; margin: 0 0 6px; line-height: 1.45;">' + r.desc + '</p>' +
-                  '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> Recompensa estimada: ' + r.ahorro + '</div>' +
+                  '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> Ahorro: ' + r.ahorro + '</div>' +
                 '</div>' +
               '</div>' +
               '<div>' +
@@ -1245,9 +1183,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

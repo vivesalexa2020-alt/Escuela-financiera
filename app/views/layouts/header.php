@@ -51,6 +51,9 @@
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
   <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
 
+  <!-- Font Awesome 6 Free — Iconos vectoriales nítidos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
   <!-- Estilos Globales -->
   <link rel="stylesheet" href="public/css/estilos.css?v=<?= $assetVersion ?>">
 
