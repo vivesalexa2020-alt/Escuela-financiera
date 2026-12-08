@@ -89,6 +89,7 @@ class Router {
 
     public function dispatch(?string $uri = null, ?string $method = null): void {
         $uri    = $uri    ?? parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+        $uri    = rawurldecode((string)$uri);
         $method = strtoupper($method ?? ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
         $isApiEndpoint = isset($_GET['endpoint']);

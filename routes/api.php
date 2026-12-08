@@ -15,6 +15,7 @@ return static function (Router $router): void {
         $r->post('/login',              'AuthController@login');
         $r->post('/registro',           'AuthController@register');
         $r->post('/recuperar-password', 'AuthController@resetPassword');
+        $r->post('/restablecer-password', 'AuthController@confirmResetPassword');
         $r->post('/logout',             'AuthController@logout');
         $r->get('/session',             'AuthController@session');
         $r->post('/verificar-email',    'AuthController@verifyEmail');

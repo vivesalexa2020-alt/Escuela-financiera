@@ -405,6 +405,79 @@ const forgotEmailErr = document.getElementById('forgotEmailErr');
 const forgotPasswordErr = document.getElementById('forgotPasswordErr');
 const forgotConfirmErr = document.getElementById('forgotConfirmErr');
 
+let forgotStage = 'request';
+let forgotTokenWrapEl = null;
+let forgotTokenInput = null;
+let forgotTokenErr = null;
+
+function getForgotFieldWrapper(input) {
+  if (!input) return null;
+  const field = input.closest('.password-field');
+  return field ? field.parentElement : input.parentElement;
+}
+
+function getForgotSubmitBtn() {
+  return forgotForm ? forgotForm.querySelector('button[type="submit"]') : null;
+}
+
+function setForgotBtnText(btn, text) {
+  if (!btn) return;
+  const span = btn.querySelector('span');
+  if (span) span.textContent = text;
+  else btn.textContent = text;
+}
+
+function ensureForgotTokenField() {
+  if (forgotTokenWrapEl) return forgotTokenWrapEl;
+  const passwordWrap = getForgotFieldWrapper(forgotPassword);
+  if (!passwordWrap || !passwordWrap.parentElement) return null;
+
+  const wrap = document.createElement('div');
+  wrap.id = 'forgotTokenWrap';
+  wrap.style.display = 'none';
+  wrap.innerHTML =
+    '<label style="font-size:14px;font-weight:600;color:var(--text-dark);">Código de verificación</label>' +
+    '<input type="text" id="forgotToken" maxlength="8" autocomplete="one-time-code" placeholder="Código de 8 caracteres" ' +
+    'style="width:100%;padding:10px 14px;border:1px solid #d4e7de;border-radius:10px;font-family:inherit;font-size:15px;margin-top:4px;box-sizing:border-box;text-transform:uppercase;">' +
+    '<span id="forgotTokenErr" style="display:none;color:#e11d48;font-size:13px;margin-top:2px;">Ingresa el código de 8 caracteres que recibiste por correo.</span>';
+
+  passwordWrap.parentElement.insertBefore(wrap, passwordWrap);
+
+  forgotTokenWrapEl = wrap;
+  forgotTokenInput = document.getElementById('forgotToken');
+  forgotTokenErr = document.getElementById('forgotTokenErr');
+  return wrap;
+}
+
+function setForgotStage(stage) {
+  forgotStage = stage;
+  const isConfirm = stage === 'confirm';
+
+  const passwordWrap = getForgotFieldWrapper(forgotPassword);
+  const confirmWrap = getForgotFieldWrapper(forgotConfirm);
+  if (passwordWrap) passwordWrap.style.display = isConfirm ? '' : 'none';
+  if (confirmWrap) confirmWrap.style.display = isConfirm ? '' : 'none';
+
+  if (forgotPassword) {
+    forgotPassword.required = isConfirm;
+    if (!isConfirm) forgotPassword.value = '';
+  }
+  if (forgotConfirm) {
+    forgotConfirm.required = isConfirm;
+    if (!isConfirm) forgotConfirm.value = '';
+  }
+  if (forgotEmail) forgotEmail.readOnly = isConfirm;
+
+  ensureForgotTokenField();
+  if (forgotTokenWrapEl) forgotTokenWrapEl.style.display = isConfirm ? '' : 'none';
+  if (forgotTokenInput) {
+    forgotTokenInput.required = isConfirm;
+    if (!isConfirm) forgotTokenInput.value = '';
+  }
+
+  setForgotBtnText(getForgotSubmitBtn(), isConfirm ? 'Restablecer contraseña' : 'Enviar código');
+}
+
 function openForgotModal() {
   closeLoginModal();
   closeSignupModal();
@@ -414,6 +487,7 @@ function openForgotModal() {
     forgotMsg.textContent = '';
   }
   if (forgotForm) forgotForm.reset();
+  setForgotStage('request');
   if (loginEmail && loginEmail.value.trim() && forgotEmail) {
     forgotEmail.value = loginEmail.value.trim();
   }
@@ -432,10 +506,10 @@ if (forgotModal) {
 }
 
 function clearForgotErrors() {
-  [forgotEmail, forgotPassword, forgotConfirm].forEach(i => {
+  [forgotEmail, forgotPassword, forgotConfirm, forgotTokenInput].forEach(i => {
     if (i) i.classList.remove('input-invalid');
   });
-  [forgotEmailErr, forgotPasswordErr, forgotConfirmErr].forEach(e => {
+  [forgotEmailErr, forgotPasswordErr, forgotConfirmErr, forgotTokenErr].forEach(e => {
     if (e) e.style.display = 'none';
   });
 }
@@ -446,14 +520,62 @@ async function handleForgotSubmit(e) {
   if (forgotMsg) forgotMsg.className = 'form-message';
 
   const email = forgotEmail ? forgotEmail.value.trim() : '';
-  const pass = forgotPassword ? forgotPassword.value : '';
-  const confirm = forgotConfirm ? forgotConfirm.value : '';
-
-  let valid = true;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
     if (forgotEmail) forgotEmail.classList.add('input-invalid');
     if (forgotEmailErr) forgotEmailErr.style.display = 'block';
+    return;
+  }
+
+  if (!CSRF_TOKEN) await loadCsrfToken();
+
+  const submitBtn = getForgotSubmitBtn();
+
+  if (forgotStage === 'request') {
+    if (submitBtn) { submitBtn.disabled = true; setForgotBtnText(submitBtn, 'Enviando...'); }
+
+    try {
+      const res = await fetch(API_BASE + '/index.php?endpoint=recuperar-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getCsrfHeaders() },
+        credentials: 'include',
+        body: JSON.stringify({ email, csrf_token: CSRF_TOKEN })
+      });
+      const data = await res.json();
+      if (data.csrf_token) CSRF_TOKEN = data.csrf_token;
+
+      if (data.success) {
+        setForgotStage('confirm');
+        if (forgotMsg) {
+          forgotMsg.className = 'form-message success';
+          forgotMsg.textContent = data.message || 'Si el correo está registrado, recibirás un código de verificación.';
+        }
+        if (forgotTokenInput) setTimeout(() => forgotTokenInput.focus(), 100);
+      } else if (forgotMsg) {
+        forgotMsg.className = 'form-message error';
+        forgotMsg.textContent = data.message || 'No se pudo iniciar la recuperación.';
+      }
+    } catch (err) {
+      if (forgotMsg) {
+        forgotMsg.className = 'form-message error';
+        forgotMsg.textContent = 'Error de conexión. Verifica que el servidor esté activo.';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (forgotStage === 'request') setForgotBtnText(submitBtn, 'Enviar código');
+    }
+    return;
+  }
+
+  const token = forgotTokenInput ? forgotTokenInput.value.trim().toUpperCase() : '';
+  if (forgotTokenInput) forgotTokenInput.value = token;
+  const pass = forgotPassword ? forgotPassword.value : '';
+  const confirm = forgotConfirm ? forgotConfirm.value : '';
+
+  let valid = true;
+  if (!/^[A-F0-9]{8}$/.test(token)) {
+    if (forgotTokenInput) forgotTokenInput.classList.add('input-invalid');
+    if (forgotTokenErr) forgotTokenErr.style.display = 'block';
     valid = false;
   }
   const passError = validateSignupPassword(pass);
@@ -472,17 +594,14 @@ async function handleForgotSubmit(e) {
   }
   if (!valid) return;
 
-  if (!CSRF_TOKEN) await loadCsrfToken();
-
-  const submitBtn = forgotForm ? forgotForm.querySelector('button[type="submit"]') : null;
-  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Actualizando...'; }
+  if (submitBtn) { submitBtn.disabled = true; setForgotBtnText(submitBtn, 'Actualizando...'); }
 
   try {
-    const res = await fetch(API_BASE + '/index.php?endpoint=recuperar-password', {
+    const res = await fetch(API_BASE + '/index.php?endpoint=restablecer-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...getCsrfHeaders() },
       credentials: 'include',
-      body: JSON.stringify({ email, password: pass, csrf_token: CSRF_TOKEN })
+      body: JSON.stringify({ email, token, password: pass, csrf_token: CSRF_TOKEN })
     });
     const data = await res.json();
     if (data.csrf_token) CSRF_TOKEN = data.csrf_token;
@@ -493,11 +612,10 @@ async function handleForgotSubmit(e) {
         forgotMsg.innerHTML = (data.message || 'Tu contraseña ha sido actualizada.') + '<br><button type="button" onclick="openLoginModal()" class="btn-cta-yellow" style="margin-top:12px; width:100%; justify-content:center; padding:9px;">Iniciar sesión</button>';
       }
       if (forgotForm) forgotForm.reset();
-    } else {
-      if (forgotMsg) {
-        forgotMsg.className = 'form-message error';
-        forgotMsg.textContent = data.message || 'No se pudo restablecer la contraseña.';
-      }
+      setForgotStage('request');
+    } else if (forgotMsg) {
+      forgotMsg.className = 'form-message error';
+      forgotMsg.textContent = data.message || 'El código no es válido o ha expirado.';
     }
   } catch (err) {
     if (forgotMsg) {
@@ -505,7 +623,10 @@ async function handleForgotSubmit(e) {
       forgotMsg.textContent = 'Error de conexión. Verifica que el servidor esté activo.';
     }
   } finally {
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Restablecer mi contraseña'; }
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      setForgotBtnText(submitBtn, forgotStage === 'request' ? 'Enviar código' : 'Restablecer contraseña');
+    }
   }
 }
 
