@@ -1201,6 +1201,10 @@
       display: none !important;
     }
 
+    body.demo-preview .unit-accordion:not(#unitAccordion1) {
+      display: none !important;
+    }
+
     .demo-login-btn {
       display: inline-flex;
       align-items: center;

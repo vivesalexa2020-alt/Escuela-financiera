@@ -9,6 +9,15 @@ $cursoDemoId = isset($cursoDemoId) ? (int)$cursoDemoId : 1;
 $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
     ? array_values(array_map('intval', $leccionesDemoIds))
     : [];
+$unidadesPagadas = isset($unidadesPagadas) && is_array($unidadesPagadas)
+    ? array_values(array_unique(array_map('intval', $unidadesPagadas)))
+    : [];
+$unidadesVisibles = [1];
+foreach ($unidadesPagadas as $up) {
+    $up = (int)$up;
+    if ($up >= 1 && $up <= 12) $unidadesVisibles[] = $up;
+}
+$unidadesVisibles = array_values(array_unique($unidadesVisibles));
 
 $semestresAula = [
     1 => ['titulo' => 'Semestre 1 · Básico', 'subtitulo' => 'U1–U4'],
@@ -320,9 +329,10 @@ $unidadesAula = [
 
           <?php foreach ($semestresAula as $semId => $semInfo): ?>
             <?php
-              $unidadesSemestre = array_filter($unidadesAula, function($u) use ($semId, $esDemo) {
+              $unidadesSemestre = array_filter($unidadesAula, function($u) use ($semId, $esDemo, $unidadesVisibles) {
                 if ((int)$u['semestre'] !== (int)$semId) return false;
                 if ($esDemo && (int)$u['id'] !== 1) return false;
+                if (!$esDemo && !in_array((int)$u['id'], $unidadesVisibles, true)) return false;
                 return true;
               });
               if (empty($unidadesSemestre)) continue;
@@ -2493,13 +2503,14 @@ function membresiaLocalActiva() {
     const CURSO_DEMO_ID = <?= (int)$cursoDemoId ?>;
     const LECCIONES_DEMO_IDS = <?= json_encode($leccionesDemoIds) ?>;
     const USUARIO_AUTENTICADO = <?= !empty($user) ? 'true' : 'false' ?>;
+    const ES_DEMO = <?= $esDemo ? 'true' : 'false' ?>;
     const MEMBRESIA_ACTIVA_SERVER = <?= !empty($tieneMembresia) ? 'true' : 'false' ?>;
     const UNIDADES_PAGADAS_SERVER = <?= json_encode(array_values(array_map('intval', $unidadesPagadas ?? []))) ?>;
     const STORAGE_UNIDADES = 'ef_unidades_desbloqueadas';
     const STORAGE_PENDIENTE = 'ef_unidad_pendiente_desbloqueo';
 
     let unidadesDesbloqueadas = [1];
-    if (USUARIO_AUTENTICADO) {
+    if (!ES_DEMO && USUARIO_AUTENTICADO) {
       UNIDADES_PAGADAS_SERVER.forEach(function(u) {
         if (u >= 2 && u <= TOTAL_UNIDADES && unidadesDesbloqueadas.indexOf(u) === -1) {
           unidadesDesbloqueadas.push(u);
@@ -2509,22 +2520,26 @@ function membresiaLocalActiva() {
         unidadesDesbloqueadas.push(2);
       }
     }
-    try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
-    try {
-      const pendiente = Number(localStorage.getItem(STORAGE_PENDIENTE) || 0);
-      if (pendiente && unidadesDesbloqueadas.indexOf(pendiente) !== -1) {
-        localStorage.removeItem(STORAGE_PENDIENTE);
-      }
-    } catch (e) {}
+    if (!ES_DEMO) {
+      try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
+      try {
+        const pendiente = Number(localStorage.getItem(STORAGE_PENDIENTE) || 0);
+        if (pendiente && unidadesDesbloqueadas.indexOf(pendiente) !== -1) {
+          localStorage.removeItem(STORAGE_PENDIENTE);
+        }
+      } catch (e) {}
+    }
 
     let unidadesCompletadas = [];
-    try {
-      for (let u = 1; u <= TOTAL_UNIDADES; u++) {
-        if (localStorage.getItem('ef_progreso_unidad' + u) === 'completada') {
-          unidadesCompletadas.push(u);
+    if (!ES_DEMO) {
+      try {
+        for (let u = 1; u <= TOTAL_UNIDADES; u++) {
+          if (localStorage.getItem('ef_progreso_unidad' + u) === 'completada') {
+            unidadesCompletadas.push(u);
+          }
         }
-      }
-    } catch (e) {}
+      } catch (e) {}
+    }
 
     let MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas) * 8;
     let accesoUnidad2Activo = unidadesDesbloqueadas.indexOf(2) !== -1;
@@ -2805,7 +2820,7 @@ function membresiaLocalActiva() {
         const abierta = tieneAccesoAUnidad(u);
         const completada = unidadesCompletadas.indexOf(u) !== -1;
         const accordion = document.getElementById('unitAccordion' + u);
-        if (accordion) accordion.style.display = 'block';
+        if (accordion) accordion.style.display = (ES_DEMO || !abierta) ? 'none' : 'block';
 
         const badge = document.querySelector('#unitBar' + u + ' .unit-badge');
         if (badge) {
