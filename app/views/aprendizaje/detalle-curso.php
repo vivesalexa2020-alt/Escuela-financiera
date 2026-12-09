@@ -9,30 +9,6 @@ $cursoDemoId = isset($cursoDemoId) ? (int)$cursoDemoId : 1;
 $leccionesDemoIds = isset($leccionesDemoIds) && is_array($leccionesDemoIds)
     ? array_values(array_map('intval', $leccionesDemoIds))
     : [];
-$unidadesPagadas = isset($unidadesPagadas) && is_array($unidadesPagadas)
-    ? array_values(array_unique(array_map('intval', $unidadesPagadas)))
-    : [];
-$unidadesVisibles = [1];
-foreach ($unidadesPagadas as $up) {
-    $up = (int)$up;
-    if ($up >= 1 && $up <= 12) $unidadesVisibles[] = $up;
-}
-$unidadesVisibles = array_values(array_unique($unidadesVisibles));
-sort($unidadesVisibles);
-
-$reqUnidad = (int)($_GET['unidad'] ?? $_GET['curso_id'] ?? $_GET['curso'] ?? 1);
-if ($esDemo || $reqUnidad < 1 || $reqUnidad > 12 || !in_array($reqUnidad, $unidadesVisibles, true)) {
-    $unidadActiva = 1;
-} else {
-    $unidadActiva = $reqUnidad;
-}
-
-$reqLeccion = (int)($_GET['leccion'] ?? 0);
-$minLeccionUnidad = ($unidadActiva - 1) * 8 + 1;
-$maxLeccionUnidad = $unidadActiva * 8;
-$leccionInicial = ($reqLeccion >= $minLeccionUnidad && $reqLeccion <= $maxLeccionUnidad)
-    ? $reqLeccion
-    : $minLeccionUnidad;
 
 $semestresAula = [
     1 => ['titulo' => 'Semestre 1 · Básico', 'subtitulo' => 'U1–U4'],
@@ -315,42 +291,16 @@ $unidadesAula = [
   </header>
 
   <!-- BARRITA DE ESTADO DE AVANCE -->
-  <?php
-    $infoUnidadActiva = $unidadesAula[$unidadActiva] ?? $unidadesAula[1];
-    $posUnidad = array_search($unidadActiva, $unidadesVisibles, true);
-    $unidadPrev = ($posUnidad !== false && $posUnidad > 0) ? $unidadesVisibles[$posUnidad - 1] : null;
-    $unidadNext = ($posUnidad !== false && $posUnidad < count($unidadesVisibles) - 1) ? $unidadesVisibles[$posUnidad + 1] : null;
-  ?>
   <aside class="demo-progress-bar-strip">
     <div class="container progress-strip-inner">
       <div class="progress-strip-info">
-        <span><i class="fi fi-rr-book-open-cover" style="margin-right:5px;"></i> <strong id="stripUnitName"><?= htmlspecialchars($infoUnidadActiva['titulo']) ?></strong></span>
+        <span><i class="fi fi-rr-book-open-cover" style="margin-right:5px;"></i> <strong id="stripUnitName">Unidad 1 — Psicología y hábitos financieros</strong></span>
       </div>
-      <?php if (!$esDemo && count($unidadesVisibles) > 1): ?>
-      <div class="aula-unit-switcher">
-        <?php if ($unidadPrev !== null): ?>
-          <a href="index.php?page=aula&unidad=<?= (int)$unidadPrev ?>" class="aula-unit-nav-btn" title="Ir a Unidad <?= (int)$unidadPrev ?>">← U<?= (int)$unidadPrev ?></a>
-        <?php endif; ?>
-        <select class="aula-unit-select" aria-label="Seleccionar unidad" onchange="if(this.value) window.location.href='index.php?page=aula&unidad=' + this.value;">
-          <?php foreach ($semestresAula as $sId => $sInfo): ?>
-            <?php
-              $uSem = array_filter($unidadesAula, fn($u) => (int)$u['semestre'] === (int)$sId && in_array((int)$u['id'], $unidadesVisibles, true));
-              if (empty($uSem)) continue;
-            ?>
-            <optgroup label="<?= htmlspecialchars($sInfo['titulo']) ?>">
-              <?php foreach ($uSem as $uOpt): ?>
-                <option value="<?= (int)$uOpt['id'] ?>" <?= (int)$uOpt['id'] === $unidadActiva ? 'selected' : '' ?>>
-                  <?= htmlspecialchars($uOpt['titulo']) ?>
-                </option>
-              <?php endforeach; ?>
-            </optgroup>
-          <?php endforeach; ?>
-        </select>
-        <?php if ($unidadNext !== null): ?>
-          <a href="index.php?page=aula&unidad=<?= (int)$unidadNext ?>" class="aula-unit-nav-btn" title="Ir a Unidad <?= (int)$unidadNext ?>">U<?= (int)$unidadNext ?> →</a>
-        <?php endif; ?>
+      <div>
+        <a href="index.php?page=home&skip_splash=1#testimonios" style="color: var(--verde-principal); font-weight: 600; font-size: 14.5px;">
+          Testimonios →
+        </a>
       </div>
-      <?php endif; ?>
     </div>
   </aside>
 
@@ -359,35 +309,36 @@ $unidadesAula = [
     <div class="container">
       <div class="curriculum-layout">
 
-        <!-- COLUMNA IZQUIERDA: TEMARIO DE LA UNIDAD ACTUAL -->
+        <!-- COLUMNA IZQUIERDA: MENÚ COMPLETO -->
         <div class="course-menu-card">
           <div class="menu-card-header">
             <h3>
               <span>Temario</span>
-              <span class="status-tag" id="menuStatusTag">Unidad <?= (int)$unidadActiva ?></span>
+              <span class="status-tag" id="menuStatusTag">8 / 96</span>
             </h3>
           </div>
 
-          <?php
-            $semActId = (int)$infoUnidadActiva['semestre'];
-            $semActInfo = $semestresAula[$semActId] ?? ['titulo' => 'Semestre ' . $semActId, 'subtitulo' => ''];
-            $uId = (int)$infoUnidadActiva['id'];
-          ?>
-          <div class="semester-divider-bar">
-            <strong><?= htmlspecialchars($semActInfo['titulo']) ?></strong>
-            <span><?= htmlspecialchars($semActInfo['subtitulo']) ?></span>
-          </div>
-          <div class="unit-accordion" id="unitAccordion<?= $uId ?>">
-            <div class="unit-title-bar unit-active" id="unitBar<?= $uId ?>" onclick="toggleUnit('unit<?= $uId ?>')">
-              <span><i class="fi <?= htmlspecialchars($infoUnidadActiva['icono']) ?>" style="margin-right:6px;"></i> <?= htmlspecialchars($infoUnidadActiva['titulo']) ?></span>
-              <span class="unit-badge badge-open"><?= $uId === 1 ? 'Gratis' : 'Activa' ?></span>
+          <?php foreach ($semestresAula as $semId => $semInfo): ?>
+            <div class="semester-divider-bar">
+              <strong><?= htmlspecialchars($semInfo['titulo']) ?></strong>
+              <span><?= htmlspecialchars($semInfo['subtitulo']) ?></span>
             </div>
-            <ul class="lesson-list" id="unit<?= $uId ?>List">
-              <?php foreach ($infoUnidadActiva['lecciones'] as $lId => $lTitle): ?>
-                <li class="lesson-item<?= (int)$lId === $leccionInicial ? ' active' : '' ?>" id="itemLesson<?= (int)$lId ?>" onclick="selectLesson(<?= (int)$lId ?>)"><div class="lesson-info"><span class="lesson-icon"><i class="fi fi-rr-play-alt"></i></span><span><?= (int)$lId ?>. <?= htmlspecialchars($lTitle) ?></span></div><span class="lesson-status" style="color: var(--verde-claro);"></span></li>
-              <?php endforeach; ?>
-            </ul>
-          </div>
+            <?php foreach ($unidadesAula as $u): ?>
+              <?php if ((int)$u['semestre'] !== (int)$semId) continue; ?>
+              <?php $uId = (int)$u['id']; $esGratis = ($uId === 1); ?>
+              <div class="unit-accordion" id="unitAccordion<?= $uId ?>">
+                <div class="unit-title-bar<?= $esGratis ? ' unit-active' : '' ?>" id="unitBar<?= $uId ?>" onclick="toggleUnit('unit<?= $uId ?>')">
+                  <span><i class="fi <?= htmlspecialchars($u['icono']) ?>" style="margin-right:6px;"></i> <?= htmlspecialchars($u['titulo']) ?></span>
+                  <span class="unit-badge <?= $esGratis ? 'badge-open' : 'badge-locked' ?>"><?= $esGratis ? 'Gratis' : '<i class="fi fi-sr-lock"></i>' ?></span>
+                </div>
+                <ul class="lesson-list" id="unit<?= $uId ?>List"<?= $esGratis ? '' : ' style="display: none;"' ?>>
+                  <?php foreach ($u['lecciones'] as $lId => $lTitle): ?>
+                    <li class="lesson-item<?= $lId === 1 ? ' active' : '' ?><?= $esGratis ? '' : ' locked' ?>" id="itemLesson<?= (int)$lId ?>" onclick="selectLesson(<?= (int)$lId ?>)"><div class="lesson-info"><span class="lesson-icon"><i class="fi <?= $esGratis ? 'fi-rr-play-alt' : 'fi-sr-lock' ?>"></i></span><span><?= (int)$lId ?>. <?= htmlspecialchars($lTitle) ?></span></div><span class="lesson-status" style="color: <?= $esGratis ? 'var(--verde-claro)' : 'var(--gris-medio)' ?>;"></span></li>
+                  <?php endforeach; ?>
+                </ul>
+              </div>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
 
         </div>
 
@@ -642,6 +593,11 @@ $unidadesAula = [
 
       <div id="saveProgressCreateAccountBar" style="display:none;"></div>
 
+      <div class="save-progress-summary-card">
+        <div class="summary-pill"><i class="fi fi-rr-check-circle" style="color:#28C76F;"></i><span id="saveProgressLessons"><strong>8/8</strong></span></div>
+        <div class="summary-pill"><i class="fi fi-rr-flame" style="color:#f59e0b;"></i><span><strong>+400 XP</strong></span></div>
+      </div>
+
       <!-- ESTADO A: SI EL USUARIO YA TIENE SESIÓN INICIADA -->
       <div id="saveProgressLoggedInSection" style="display: none;">
         <div class="logged-save-box">
@@ -689,12 +645,7 @@ $unidadesAula = [
           </div>
           <div class="modal-form-group">
             <label for="saveRegPass">Contraseña</label>
-            <div class="password-field">
-              <input type="password" id="saveRegPass" minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos" required autocomplete="new-password">
-              <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('saveRegPass', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
+            <input type="password" id="saveRegPass" minlength="8" placeholder="Mín. 8: minúsculas, números y símbolos" required autocomplete="new-password">
             <span class="input-hint">Mín. 8 caracteres: solo minúsculas, números y símbolos (sin mayúsculas).</span>
           </div>
           <button type="submit" class="btn-submit-save" id="btnSubmitRegister">Crear cuenta</button>
@@ -708,12 +659,7 @@ $unidadesAula = [
           </div>
           <div class="modal-form-group">
             <label for="saveLogPass">Contraseña</label>
-            <div class="password-field">
-              <input type="password" id="saveLogPass" placeholder="Tu contraseña" required autocomplete="current-password">
-              <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('saveLogPass', this)" aria-label="Mostrar contraseña" title="Mostrar contraseña">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
-            </div>
+            <input type="password" id="saveLogPass" placeholder="Tu contraseña" required autocomplete="current-password">
           </div>
           <button type="submit" class="btn-submit-save" id="btnSubmitLogin">Iniciar sesión y continuar</button>
           <div style="text-align: center; margin-top: 10px;">
@@ -733,8 +679,7 @@ $unidadesAula = [
     </div>
   </footer>
 
-  <!-- YouTube IFrame Player API & jsPDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- YouTube IFrame Player API -->
   <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
@@ -1830,28 +1775,12 @@ $unidadesAula = [
         }
       ];
 
-      const checkpointTimes = [
-        { time: 25, timeLabel: '0:25', rewindTo: 10 },
-        { time: 65, timeLabel: '1:05', rewindTo: 45 },
-        { time: 110, timeLabel: '1:50', rewindTo: 90 }
-      ];
-      const dynamicCheckpoints = qs.slice(0, 3).map((qItem, idx) => ({
-        time: checkpointTimes[idx].time,
-        timeLabel: checkpointTimes[idx].timeLabel,
-        title: qItem.q,
-        desc: 'Pregunta de comprensión sobre ' + cfg.title + ':',
-        options: qItem.options,
-        correct: qItem.correct,
-        explanation: qItem.explanation,
-        rewindTo: checkpointTimes[idx].rewindTo
-      }));
-
       return {
         title: cfg.id + '. ' + cfg.title,
         tag: 'Lección ' + (((cfg.id - 1) % 8) + 1) + ' de 8 (' + cfg.unit + ')',
         duration: '16 min',
         videoUrl: cfg.videoUrl,
-        videoCheckpoints: dynamicCheckpoints,
+        videoCheckpoints: [],
         audio: { title: cfg.audio, desc: 'Episodio complementario de esta lección.', duration: '18 min' },
         book: { title: cfg.book, author: cfg.author, desc: 'Lectura recomendada para profundizar en el tema.' },
         exercise: {
@@ -1928,9 +1857,6 @@ $unidadesAula = [
       if (!cleanUrl.includes('enablejsapi=1')) {
         cleanUrl += (cleanUrl.includes('?') ? '&' : '?') + 'enablejsapi=1&rel=0&modestbranding=1';
       }
-      if (!cleanUrl.includes('origin=') && window.location && /^https?:/.test(window.location.origin)) {
-        cleanUrl += '&origin=' + encodeURIComponent(window.location.origin);
-      }
       return cleanUrl;
     }
 
@@ -1998,8 +1924,6 @@ $unidadesAula = [
       }
     }
 
-    let vquizTriggeredSession = {};
-
     function checkVideoPlaybackTime() {
       if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
       const currentSec = ytPlayer.getCurrentTime();
@@ -2012,16 +1936,13 @@ $unidadesAula = [
       if (!vquizAutoPause) return;
       if (vquizActiveCheckpoint !== null) return; // ya hay una pregunta abierta
 
-      for (let idx = 0; idx < lesson.videoCheckpoints.length; idx++) {
-        const cp = lesson.videoCheckpoints[idx];
-        const key = currentLesson + '_' + idx;
-        if (isVquizAnswered(currentLesson, idx) || vquizTriggeredSession[key]) continue;
-        if (currentSec >= cp.time) {
-          vquizTriggeredSession[key] = true;
+      lesson.videoCheckpoints.forEach((cp, idx) => {
+        if (isVquizAnswered(currentLesson, idx)) return;
+        // Si el reproductor pasa por el segundo objetivo dentro de una ventana de 2 segundos:
+        if (currentSec >= cp.time && currentSec <= cp.time + 2.2) {
           triggerVideoCheckpoint(idx);
-          break;
         }
-      }
+      });
     }
 
     function highlightActiveChip(currentSec) {
@@ -2546,120 +2467,7 @@ $unidadesAula = [
     }
     function renderBookReader() { const frame = document.getElementById('bookReaderFrame'); if (frame) frame.srcdoc = buildBookHtml(); }
     function openBookInNewTab() { const html = buildBookHtml(); const blob = new Blob([html], { type: 'text/html;charset=utf-8' }); const url = URL.createObjectURL(blob); window.open(url, '_blank', 'noopener'); setTimeout(() => URL.revokeObjectURL(url), 60000); }
-    function downloadBookDemo() {
-      const data = lessonsData[currentLesson] || {};
-      const rawTitle = (data.book && data.book.title) || 'Lectura';
-      const author = (data.book && data.book.author) || 'Educación Financiera';
-      const desc = (data.book && data.book.desc) || '';
-      const lessonLabel = data.tag || ('Lección ' + currentLesson);
-      const safeTitle = rawTitle
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9_-]+/g, '_')
-        .replace(/^_+|_+$/g, '') || 'Lectura';
-
-      if (window.jspdf && window.jspdf.jsPDF) {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ unit: 'pt', format: 'letter' });
-        const pageW = doc.internal.pageSize.getWidth();
-        const pageH = doc.internal.pageSize.getHeight();
-        const margin = 48;
-        const maxW = pageW - margin * 2;
-        let y = 52;
-
-        const checkPage = (needed) => {
-          if (y + needed > pageH - 54) {
-            doc.addPage();
-            y = 52;
-          }
-        };
-
-        // Encabezado institucional
-        doc.setFillColor(4, 64, 45);
-        doc.roundedRect(margin, y, maxW, 64, 8, 8, 'F');
-        doc.setTextColor(250, 187, 21);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10);
-        doc.text(lessonLabel.toUpperCase(), margin + 16, y + 22);
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(16);
-        const titleLines = doc.splitTextToSize(rawTitle, maxW - 32);
-        doc.text(titleLines[0] || rawTitle, margin + 16, y + 45);
-        y += 84;
-
-        // Autor y programa
-        doc.setTextColor(71, 85, 105);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(11);
-        doc.text('Autor: ' + author + '   |   Programa: Educación Financiera', margin, y);
-        y += 20;
-
-        // Descripción
-        if (desc) {
-          const descLines = doc.splitTextToSize('Descripción: ' + desc, maxW - 24);
-          const boxH = descLines.length * 15 + 18;
-          checkPage(boxH);
-          doc.setFillColor(248, 250, 252);
-          doc.setDrawColor(0, 112, 60);
-          doc.rect(margin, y, maxW, boxH, 'F');
-          doc.setLineWidth(3);
-          doc.line(margin, y, margin, y + boxH);
-          doc.setTextColor(51, 65, 85);
-          doc.setFontSize(10.5);
-          doc.text(descLines, margin + 12, y + 18);
-          y += boxH + 20;
-        }
-
-        // Contenido HTML convertido a bloques legibles
-        const tmp = document.createElement('div');
-        tmp.innerHTML = data.body || '<p>Contenido no disponible.</p>';
-        const blocks = tmp.querySelectorAll('h3, h4, p, li');
-        blocks.forEach((el) => {
-          const tag = el.tagName.toLowerCase();
-          const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
-          if (!txt) return;
-          if (tag === 'h3' || tag === 'h4') {
-            checkPage(28);
-            y += 6;
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(13);
-            doc.setTextColor(6, 64, 45);
-            const lines = doc.splitTextToSize(txt, maxW);
-            doc.text(lines, margin, y);
-            y += lines.length * 17 + 6;
-          } else if (tag === 'li') {
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(11);
-            doc.setTextColor(30, 41, 59);
-            const lines = doc.splitTextToSize('• ' + txt, maxW - 14);
-            checkPage(lines.length * 15 + 6);
-            doc.text(lines, margin + 10, y);
-            y += lines.length * 15 + 5;
-          } else {
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(11);
-            doc.setTextColor(30, 41, 59);
-            const lines = doc.splitTextToSize(txt, maxW);
-            checkPage(lines.length * 15 + 8);
-            doc.text(lines, margin, y);
-            y += lines.length * 15 + 8;
-          }
-        });
-
-        doc.save(safeTitle + '_Lectura.pdf');
-        return;
-      }
-
-      // Respaldo: abrir ventana de impresión para guardar como PDF
-      const win = window.open('', '_blank');
-      if (win) {
-        win.document.open();
-        win.document.write(buildBookHtml());
-        win.document.close();
-        win.focus();
-        setTimeout(() => win.print(), 300);
-      }
-    }
+    function downloadBookDemo() { const data = lessonsData[currentLesson] || {}; const title = ((data.book && data.book.title) || 'Lectura').replace(/[^a-zA-Z0-9_-]+/g, '_'); const blob = new Blob([buildBookHtml()], { type: 'text/html;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = title + '_Lectura.html'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 function membresiaLocalActiva() {
       try {
         const sesion = JSON.parse(localStorage.getItem('edu_fin_session') || 'null');
@@ -2678,14 +2486,13 @@ function membresiaLocalActiva() {
     const CURSO_DEMO_ID = <?= (int)$cursoDemoId ?>;
     const LECCIONES_DEMO_IDS = <?= json_encode($leccionesDemoIds) ?>;
     const USUARIO_AUTENTICADO = <?= !empty($user) ? 'true' : 'false' ?>;
-    const ES_DEMO = <?= $esDemo ? 'true' : 'false' ?>;
     const MEMBRESIA_ACTIVA_SERVER = <?= !empty($tieneMembresia) ? 'true' : 'false' ?>;
     const UNIDADES_PAGADAS_SERVER = <?= json_encode(array_values(array_map('intval', $unidadesPagadas ?? []))) ?>;
     const STORAGE_UNIDADES = 'ef_unidades_desbloqueadas';
     const STORAGE_PENDIENTE = 'ef_unidad_pendiente_desbloqueo';
 
     let unidadesDesbloqueadas = [1];
-    if (!ES_DEMO && USUARIO_AUTENTICADO) {
+    if (USUARIO_AUTENTICADO) {
       UNIDADES_PAGADAS_SERVER.forEach(function(u) {
         if (u >= 2 && u <= TOTAL_UNIDADES && unidadesDesbloqueadas.indexOf(u) === -1) {
           unidadesDesbloqueadas.push(u);
@@ -2695,26 +2502,22 @@ function membresiaLocalActiva() {
         unidadesDesbloqueadas.push(2);
       }
     }
-    if (!ES_DEMO) {
-      try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
-      try {
-        const pendiente = Number(localStorage.getItem(STORAGE_PENDIENTE) || 0);
-        if (pendiente && unidadesDesbloqueadas.indexOf(pendiente) !== -1) {
-          localStorage.removeItem(STORAGE_PENDIENTE);
-        }
-      } catch (e) {}
-    }
+    try { localStorage.setItem(STORAGE_UNIDADES, JSON.stringify(unidadesDesbloqueadas)); } catch (e) {}
+    try {
+      const pendiente = Number(localStorage.getItem(STORAGE_PENDIENTE) || 0);
+      if (pendiente && unidadesDesbloqueadas.indexOf(pendiente) !== -1) {
+        localStorage.removeItem(STORAGE_PENDIENTE);
+      }
+    } catch (e) {}
 
     let unidadesCompletadas = [];
-    if (!ES_DEMO) {
-      try {
-        for (let u = 1; u <= TOTAL_UNIDADES; u++) {
-          if (localStorage.getItem('ef_progreso_unidad' + u) === 'completada') {
-            unidadesCompletadas.push(u);
-          }
+    try {
+      for (let u = 1; u <= TOTAL_UNIDADES; u++) {
+        if (localStorage.getItem('ef_progreso_unidad' + u) === 'completada') {
+          unidadesCompletadas.push(u);
         }
-      } catch (e) {}
-    }
+      }
+    } catch (e) {}
 
     let MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas) * 8;
     let accesoUnidad2Activo = unidadesDesbloqueadas.indexOf(2) !== -1;
@@ -2906,19 +2709,12 @@ function membresiaLocalActiva() {
       actualizarMenuLateralPorAcceso();
     }
 
-    const UNIDAD_ACTIVA_VISTA = <?= (int)$unidadActiva ?>;
-    const LECCION_INICIAL_VISTA = <?= (int)$leccionInicial ?>;
-
     function stepLesson(direction) {
       const nextId = currentLesson + direction;
       if (nextId < 1 || nextId > TOTAL_LECCIONES) return;
       const nextUnit = Math.ceil(nextId / 8);
       if (direction === 1 && !tieneAccesoAUnidad(nextUnit)) {
         onCompletarUnidadGratis();
-        return;
-      }
-      if (nextUnit !== UNIDAD_ACTIVA_VISTA) {
-        window.location.href = 'index.php?page=aula&unidad=' + nextUnit + '&leccion=' + nextId;
         return;
       }
       selectLesson(nextId);
@@ -2945,7 +2741,7 @@ function membresiaLocalActiva() {
       const unidadActual = Math.ceil(currentLesson / 8);
       const infoActual = getUnidadInfo(unidadActual);
       const menuTag = document.getElementById('menuStatusTag');
-      if (menuTag) menuTag.textContent = ES_DEMO ? (totalLecciones + ' lecciones') : (totalLecciones + ' / ' + TOTAL_LECCIONES);
+      if (menuTag) menuTag.textContent = totalLecciones + ' / ' + TOTAL_LECCIONES;
       const stripStatus = document.getElementById('stripStatus');
       if (stripStatus) stripStatus.textContent = conAcceso
         ? unidadesDesbloqueadas.length + ' unidades activas'
@@ -3002,7 +2798,7 @@ function membresiaLocalActiva() {
         const abierta = tieneAccesoAUnidad(u);
         const completada = unidadesCompletadas.indexOf(u) !== -1;
         const accordion = document.getElementById('unitAccordion' + u);
-        if (accordion) accordion.style.display = (ES_DEMO || !abierta) ? 'none' : 'block';
+        if (accordion) accordion.style.display = 'block';
 
         const badge = document.querySelector('#unitBar' + u + ' .unit-badge');
         if (badge) {
@@ -3446,8 +3242,14 @@ function membresiaLocalActiva() {
     document.addEventListener("DOMContentLoaded", function() {
       actualizarUnidadesPorAcceso();
       sincronizarProgresoUnidades();
-      selectLesson(LECCION_INICIAL_VISTA);
+      selectLesson(1);
       setTimeout(actualizarUnidadesPorAcceso, 400);
+      const maxUnlocked = Math.max.apply(null, unidadesDesbloqueadas);
+      if (maxUnlocked > 1) {
+        setTimeout(function() {
+          toggleUnit('unit' + maxUnlocked);
+        }, 450);
+      }
       // Inicializar YouTube si la API ya estuviese disponible
       if (window.YT && window.YT.Player) {
         initYouTubePlayer();

@@ -105,39 +105,38 @@ $ejerciciosCurso = $ejerciciosCurso ?? [];
 
 /* Topbar */
 .adm-topbar{
-  position:fixed;top:0;left:0;right:0;z-index:1100;height:68px;
+  position:fixed;top:0;left:0;right:0;z-index:1100;height:62px;
   background:var(--adm-card-bg);border-bottom:2px solid var(--adm-primary);
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px;box-shadow:0 2px 10px rgba(0,0,0,0.04);
+  padding:0 20px;box-shadow:0 2px 10px rgba(0,0,0,0.04);
 }
-.adm-topbar-left{display:flex;align-items:center;gap:14px}
+.adm-topbar-left{display:flex;align-items:center;gap:12px}
 .adm-menu-toggle{
-  display:none;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;
-  width:42px;height:42px;align-items:center;justify-content:center;
-  font-size:20px;cursor:pointer;color:#0f172a;transition:all .15s;
+  display:none;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;
+  width:38px;height:38px;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;color:#0f172a;transition:all .15s;
 }
 .adm-menu-toggle:hover{background:#e2e8f0}
 .adm-topbar-badge{
-  background:var(--adm-primary-grad);color:#fff;padding:8px 16px;border-radius:10px;
-  font-size:14.5px;font-weight:800;letter-spacing:.05em;display:flex;align-items:center;gap:8px;
+  background:var(--adm-primary-grad);color:#fff;padding:6px 14px;border-radius:8px;
+  font-size:12.5px;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:7px;
   box-shadow:0 2px 6px rgba(0,112,60,0.2);
 }
-.adm-topbar-center{font-size:16px;font-weight:600;color:var(--adm-muted)}
-.adm-topbar-right{display:flex;align-items:center;gap:12px}
-.adm-theme-picker{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:4px 10px;border-radius:20px;border:1px solid #e2e8f0}
+.adm-topbar-center{font-size:13.5px;color:var(--adm-muted)}
+.adm-topbar-right{display:flex;align-items:center;gap:10px}
+.adm-theme-picker{display:flex;align-items:center;gap:5px;background:#f1f5f9;padding:3px 8px;border-radius:20px;border:1px solid #e2e8f0}
 [data-theme="dark"] .adm-theme-picker{background:#0f172a;border-color:#334155}
-.adm-theme-btn{width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;outline:none;transition:transform .15s}
+.adm-theme-btn{width:20px;height:20px;border-radius:50%;border:2px solid #fff;cursor:pointer;outline:none;transition:transform .15s}
 .adm-theme-btn:hover{transform:scale(1.2)}
 .adm-theme-emerald{background:#00703c}
 .adm-theme-fintech{background:#0284c7}
 .adm-theme-dark{background:#111827}
 
 .adm-btn-student,.adm-btn-logout{
-  padding:9px 16px;border-radius:10px;font-size:14.5px;font-weight:600;
+  padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:600;
   text-decoration:none;cursor:pointer;border:1px solid;display:inline-flex;
-  align-items:center;gap:8px;transition:all .15s;
+  align-items:center;gap:6px;transition:all .15s;
 }
-.adm-btn-student i,.adm-btn-logout i{font-size:17px}
 .adm-btn-student{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
 .adm-btn-student:hover{background:#d1fae5}
 .adm-btn-logout{background:#fef2f2;color:#991b1b;border-color:#fecaca}
@@ -152,16 +151,16 @@ $ejerciciosCurso = $ejerciciosCurso ?? [];
 .adm-sidebar-backdrop.active{display:block}
 
 .adm-sidebar{
-  position:fixed;top:68px;left:0;bottom:0;width:270px;
+  position:fixed;top:62px;left:0;bottom:0;width:250px;
   background:var(--adm-sidebar);border-right:1px solid var(--adm-sidebar-border);
   overflow-y:auto;display:flex;flex-direction:column;
   box-shadow:2px 0 8px rgba(0,0,0,0.04);z-index:1060;transition:transform .25s cubic-bezier(0.4,0,0.2,1);
 }
-.adm-sidebar-nav{flex:1;padding:18px 0}
-.adm-sidebar-title{padding:16px 22px 8px;font-size:12px;font-weight:800;color:var(--adm-sidebar-title);letter-spacing:.08em}
+.adm-sidebar-nav{flex:1;padding:16px 0}
+.adm-sidebar-title{padding:12px 20px 6px;font-size:10.5px;font-weight:800;color:var(--adm-sidebar-title);letter-spacing:.08em}
 .adm-sidebar-link{
-  display:flex;align-items:center;gap:14px;padding:13px 22px;
-  color:var(--adm-sidebar-link);font-size:15.5px;font-weight:500;text-decoration:none;
+  display:flex;align-items:center;gap:10px;padding:11px 20px;
+  color:var(--adm-sidebar-link);font-size:13.5px;text-decoration:none;
   border-left:4px solid transparent;cursor:pointer;transition:all .15s;
 }
 .adm-sidebar-link:hover{background:rgba(255,255,255,0.08);color:#fff}
@@ -169,122 +168,90 @@ $ejerciciosCurso = $ejerciciosCurso ?? [];
   background:rgba(255,255,255,0.13);color:var(--adm-sidebar-active);
   border-left-color:var(--adm-sidebar-active);font-weight:700;
 }
-.adm-icon{width:26px;text-align:center;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.adm-icon{width:22px;text-align:center;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
 .adm-sidebar-footer{
-  padding:16px 22px;border-top:1px solid var(--adm-sidebar-border);
-  display:flex;align-items:center;gap:12px;background:rgba(0,0,0,0.15);
+  padding:14px 20px;border-top:1px solid var(--adm-sidebar-border);
+  display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.15);
 }
 .adm-sidebar-avatar{
-  width:42px;height:42px;border-radius:50%;background:var(--adm-accent);
-  color:#06402d;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
+  width:36px;height:36px;border-radius:50%;background:var(--adm-accent);
+  color:#06402d;display:flex;align-items:center;justify-content:center;font-weight:800;
 }
-.adm-sidebar-user-name{color:#e2e8f0;font-size:15px;font-weight:600}
-.adm-sidebar-user-role{font-size:12px;color:#06402d;background:#fabb15;padding:3px 10px;border-radius:99px;font-weight:800;display:inline-block;margin-top:2px}
+.adm-sidebar-user-name{color:#e2e8f0;font-size:13px;font-weight:600}
+.adm-sidebar-user-role{font-size:10.5px;color:#06402d;background:#fabb15;padding:2px 8px;border-radius:99px;font-weight:800}
 
 /* Main Layout */
-.adm-main{margin-left:270px;margin-top:68px;padding:26px 30px 56px;min-height:calc(100vh - 68px);box-sizing:border-box}
-.adm-page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:14px;padding:20px 24px;border-radius:16px;background:linear-gradient(135deg,#ffffff,#f0fdf4);border:1px solid #dbeee3;box-shadow:0 4px 14px rgba(0,112,60,.05)}
+.adm-main{margin-left:250px;margin-top:62px;padding:24px 28px 56px;min-height:calc(100vh - 62px);box-sizing:border-box}
+.adm-page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:14px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#ffffff,#f0fdf4);border:1px solid #dbeee3;box-shadow:0 4px 14px rgba(0,112,60,.05)}
 [data-theme="fintech"] .adm-page-header{background:linear-gradient(135deg,#fff,#eff6ff);border-color:#dbeafe}
 [data-theme="dark"] .adm-page-header{background:linear-gradient(135deg,#1e293b,#162033);border-color:#334155}
-.adm-page-header h2{font-size:1.85rem;font-weight:800;color:var(--adm-text);margin:0;display:flex;align-items:center;gap:12px}
-.adm-page-header h2 i{font-size:1.75rem}
-.adm-page-header p{font-size:1rem;color:var(--adm-muted);margin:6px 0 0}
+.adm-page-header h2{font-size:1.45rem;font-weight:800;color:var(--adm-text);margin:0;display:flex;align-items:center;gap:8px}
+.adm-page-header p{font-size:.86rem;color:var(--adm-muted);margin:4px 0 0}
 
 /* Flash Messages */
 .adm-flash{
-  padding:16px 20px;border-radius:12px;margin-bottom:22px;font-size:1rem;
+  padding:14px 18px;border-radius:10px;margin-bottom:22px;font-size:.9rem;
   font-weight:600;display:flex;align-items:center;justify-content:space-between;
 }
 .adm-flash.ok{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
 .adm-flash.error{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
-.adm-flash-close{background:none;border:none;cursor:pointer;font-size:18px;color:inherit;opacity:0.7}
+.adm-flash-close{background:none;border:none;cursor:pointer;font-size:16px;color:inherit;opacity:0.7}
 .adm-flash-close:hover{opacity:1}
 
-/* KPI Cards — Estilo Moderno con Banner y Badge Circular */
-.adm-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:26px}
-.adm-kpi{
-  border-radius:18px;background:var(--adm-card-bg);border:1px solid var(--adm-border);
-  position:relative;box-shadow:0 4px 16px rgba(15,23,42,.05);
-  transition:transform .2s ease,box-shadow .2s ease;overflow:hidden;
-  display:flex;flex-direction:column;cursor:pointer;
-}
-.adm-kpi:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,23,42,.11)}
-.adm-kpi-banner{
-  position:relative;padding:18px 80px 18px 20px;min-height:76px;
-  background:var(--kpi-grad,linear-gradient(135deg,#059669,#14b8a6));
-  color:#ffffff;display:flex;align-items:center;
-}
-.adm-kpi-banner::before{
-  content:'';position:absolute;right:-20px;top:-24px;width:96px;height:96px;
-  border-radius:50%;background:rgba(255,255,255,0.14);pointer-events:none;
-}
-.adm-kpi-banner::after{
-  content:'';position:absolute;left:28%;bottom:-30px;width:72px;height:72px;
-  border-radius:50%;background:rgba(255,255,255,0.08);pointer-events:none;
-}
-.adm-kpi-label{
-  font-size:1.12rem;font-weight:700;color:#ffffff;letter-spacing:-0.01em;
-  position:relative;z-index:1;margin:0;
-}
-.adm-kpi-icon{
-  position:absolute;right:16px;bottom:-26px;width:60px;height:60px;border-radius:50%;
-  background:var(--kpi-badge,#0d9488);color:#ffffff;border:4px solid var(--adm-card-bg);
-  display:flex;align-items:center;justify-content:center;font-size:24px;
-  box-shadow:0 6px 14px rgba(15,23,42,0.16);z-index:2;
-}
-.adm-kpi-body{
-  padding:22px 20px 16px;flex:1;display:flex;flex-direction:column;justify-content:center;
-}
-.adm-kpi-number{font-size:2.55rem;font-weight:800;color:var(--adm-text);line-height:1.08;letter-spacing:-0.02em}
-.adm-kpi-sub{font-size:0.88rem;color:var(--adm-muted);margin-top:6px;font-weight:500}
-.adm-kpi-footer{
-  border-top:1px solid var(--adm-border);padding:10px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:0.84rem;font-weight:600;color:var(--adm-muted);
-}
-.adm-kpi:hover .adm-kpi-footer{color:var(--adm-primary)}
-@media(max-width:1100px){.adm-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.adm-kpi-grid{grid-template-columns:1fr}}
+/* KPI Cards */
+.adm-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.adm-kpi{border-radius:16px;padding:20px;border:1px solid rgba(0,0,0,.04);position:relative;box-shadow:0 6px 18px rgba(15,23,42,.05);transition:transform .15s,box-shadow .15s;overflow:hidden;min-height:132px}
+.adm-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.09)}
+.adm-kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.adm-kpi.green{background:linear-gradient(180deg,#ecfdf5,#ffffff)} .adm-kpi.green::before{background:linear-gradient(90deg,#059669,#34d399)}
+.adm-kpi.purple{background:linear-gradient(180deg,#f5f3ff,#ffffff)} .adm-kpi.purple::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.adm-kpi.blue{background:linear-gradient(180deg,#eff6ff,#ffffff)} .adm-kpi.blue::before{background:linear-gradient(90deg,#0284c7,#38bdf8)}
+.adm-kpi.gold{background:linear-gradient(180deg,#fffbeb,#ffffff)} .adm-kpi.gold::before{background:linear-gradient(90deg,#d97706,#fbbf24)}
+[data-theme="dark"] .adm-kpi.green{background:linear-gradient(180deg,#13291f,#1e293b)} [data-theme="dark"] .adm-kpi.purple{background:linear-gradient(180deg,#231b3a,#1e293b)}
+[data-theme="dark"] .adm-kpi.blue{background:linear-gradient(180deg,#172554,#1e293b)} [data-theme="dark"] .adm-kpi.gold{background:linear-gradient(180deg,#2d230f,#1e293b)}
+.adm-kpi-icon{width:42px;height:42px;border-radius:12px;font-size:20px;margin-bottom:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.75)}
+.adm-kpi.green .adm-kpi-icon{color:#059669}.adm-kpi.purple .adm-kpi-icon{color:#7c3aed}.adm-kpi.blue .adm-kpi-icon{color:#0284c7}.adm-kpi.gold .adm-kpi-icon{color:#d97706}
+.adm-kpi-number{font-size:1.9rem;font-weight:800;color:var(--adm-text);line-height:1.1}
+.adm-kpi-label{font-size:.82rem;color:var(--adm-muted);margin-top:6px;font-weight:500}
 
 /* Tables & Cards */
 .adm-table-card{
   background:var(--adm-card-bg);border:1px solid var(--adm-border);
-  border-radius:16px;overflow:hidden;margin-bottom:26px;box-shadow:0 3px 12px rgba(0,0,0,0.02);
+  border-radius:14px;overflow:hidden;margin-bottom:24px;box-shadow:0 3px 12px rgba(0,0,0,0.02);
 }
 .adm-table-header{
-  padding:18px 22px;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;
   gap:12px;border-bottom:1px solid var(--adm-border);flex-wrap:wrap;background:rgba(0,0,0,0.015);
 }
-.adm-table-header h3{font-size:1.25rem;font-weight:700;color:var(--adm-text);margin:0;display:flex;align-items:center;gap:10px}
-.adm-table-header h3 i{font-size:1.25rem}
+.adm-table-header h3{font-size:1.02rem;font-weight:700;color:var(--adm-text);margin:0;display:flex;align-items:center;gap:6px}
 .adm-table-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 
 /* Responsive Table Wrapper */
 .adm-table-responsive{
   width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
 }
-table.adm-table{width:100%;border-collapse:collapse;font-size:0.98rem}
-table.adm-table th,table.adm-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--adm-border);vertical-align:middle}
-table.adm-table th{background:rgba(0,0,0,0.025);color:var(--adm-muted);font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+table.adm-table{width:100%;border-collapse:collapse;font-size:.85rem}
+table.adm-table th,table.adm-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--adm-border);vertical-align:middle}
+table.adm-table th{background:rgba(0,0,0,0.025);color:var(--adm-muted);font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 
 /* Badges */
-.adm-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:0.85rem;font-weight:700}
+.adm-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
 .adm-badge.admin{background:#fef3c7;color:#92400e}.adm-badge.estudiante{background:#e0f2fe;color:#0369a1}
 .adm-badge.activo{background:#dcfce7;color:#16a34a}.adm-badge.inactivo{background:#fee2e2;color:#dc2626}
 .adm-badge.gratis{background:#ecfdf5;color:#047857;border:1px solid #d1fae5}.adm-badge.pro{background:#fffbeb;color:#b45309;border:1px solid #fde68a}.adm-badge.premium{background:#f5f3ff;color:#7c3aed;border:1px solid #ddd6fe}
-.adm-badge.pill{background:#e2e8f0;color:#334155;border-radius:6px;padding:4px 10px;font-size:0.85rem}
+.adm-badge.pill{background:#e2e8f0;color:#334155;border-radius:6px;padding:2px 8px;font-size:.74rem}
 [data-theme="dark"] .adm-badge.pill{background:#334155;color:#e2e8f0}
 
 /* User Avatars */
-.adm-user-cell{display:flex;align-items:center;gap:12px}
-.adm-user-avatar{width:38px;height:38px;border-radius:50%;background:#e0f2fe;color:#0369a1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.adm-user-cell{display:flex;align-items:center;gap:10px}
+.adm-user-avatar{width:32px;height:32px;border-radius:50%;background:#e0f2fe;color:#0369a1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 .adm-user-avatar.is-admin{background:#ede9fe;color:#7c3aed}
 
 /* Inputs, Selects & Buttons */
 .adm-role-select,.adm-input,.adm-search-input,.adm-filter-select,.adm-select{
-  padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;
-  font-size:0.95rem;font-family:inherit;color:var(--adm-text);transition:border-color .15s,box-shadow .15s;
+  padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;
+  font-size:.84rem;font-family:inherit;color:var(--adm-text);transition:border-color .15s,box-shadow .15s;
 }
 [data-theme="dark"] .adm-role-select,
 [data-theme="dark"] .adm-input,
@@ -299,11 +266,10 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 .adm-input{width:100%;box-sizing:border-box}
 
 .adm-action-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;
-  border:1px solid #cbd5e1;background:#fff;font-size:0.92rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;
+  border:1px solid #cbd5e1;background:#fff;font-size:.8rem;font-weight:600;
   color:#334155;cursor:pointer;text-decoration:none;transition:all .15s;
 }
-.adm-action-btn i{font-size:1rem}
 [data-theme="dark"] .adm-action-btn{background:#0f172a;border-color:#334155;color:#e2e8f0}
 .adm-action-btn:hover{background:#f8fafc;border-color:#94a3b8}
 [data-theme="dark"] .adm-action-btn:hover{background:#1e293b}
@@ -318,138 +284,77 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 .adm-action-btn.warning{color:#b45309;border-color:#fde68a;background:#fffbeb}
 .adm-action-btn.warning:hover{background:#fef3c7}
 
-.adm-inline-form{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0}
-.adm-empty{text-align:center;color:var(--adm-muted);padding:36px;font-style:italic;font-size:1rem}
-.adm-help{font-size:0.9rem;color:var(--adm-muted);margin:6px 0 0}
+.adm-inline-form{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0}
+.adm-empty{text-align:center;color:var(--adm-muted);padding:32px;font-style:italic}
+.adm-help{font-size:.78rem;color:var(--adm-muted);margin:6px 0 0}
 
 /* Tab Panels */
 .adm-tab-content{display:none}
 .adm-tab-content.active{display:block}
 
 /* Collapse / Form Box */
-.adm-semester-group{
-  background:var(--adm-card-bg);border:1px solid var(--adm-border);
-  border-radius:16px;padding:20px 22px;margin-bottom:22px;
-  box-shadow:0 3px 12px rgba(0,0,0,0.03);
-}
-.adm-semester-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid var(--adm-border);
-}
-.adm-semester-title{
-  display:flex;align-items:center;gap:12px;font-size:1.4rem;font-weight:800;letter-spacing:-0.015em;color:var(--adm-text);margin:0;
-}
-.adm-semester-title i{color:var(--adm-primary);font-size:1.35rem}
-.adm-semester-level{font-weight:600;font-size:0.98rem;color:var(--adm-muted);letter-spacing:0}
-.adm-semester-count{
-  background:rgba(0,112,60,0.1);color:var(--adm-primary);
-  padding:5px 14px;border-radius:999px;font-size:0.9rem;font-weight:700;letter-spacing:0.01em;
-}
-[data-theme="dark"] .adm-semester-count{background:rgba(34,197,94,0.15)}
-.adm-units-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:0}
-.adm-unit-card{
-  display:flex;flex-direction:column;border-radius:14px;text-decoration:none;
-  background:var(--adm-card-bg);border:1px solid var(--adm-border);overflow:hidden;
-  box-shadow:0 2px 8px rgba(15,23,42,.06);transition:transform .18s ease,box-shadow .18s ease;
-  color:var(--adm-text);
-}
-.adm-unit-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.12)}
-.adm-cr-header{
-  position:relative;padding:18px 68px 20px 18px;color:#fff;min-height:106px;
-  background:var(--cr-bg,linear-gradient(135deg,#0f766e,#14b8a6));
-  display:flex;flex-direction:column;justify-content:center;
-}
-.adm-cr-header::before{
-  content:'';position:absolute;right:-18px;top:-22px;width:110px;height:110px;
-  border-radius:50%;background:rgba(255,255,255,0.12);pointer-events:none;
-}
-.adm-cr-num{
-  font-size:0.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  opacity:.9;margin-bottom:4px;
-}
-.adm-cr-title{
-  font-size:1.12rem;font-weight:700;line-height:1.3;color:#fff;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.adm-cr-avatar{
-  position:absolute;right:14px;bottom:-24px;width:50px;height:50px;border-radius:50%;
-  background:var(--cr-badge,#0d9488);color:#fff;border:3px solid var(--adm-card-bg);
-  display:flex;align-items:center;justify-content:center;font-size:20px;
-  box-shadow:0 3px 10px rgba(0,0,0,0.16);z-index:2;
-}
-.adm-cr-body{
-  padding:28px 18px 14px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;
-}
-.adm-cr-sub{
-  font-size:0.86rem;color:var(--adm-muted);font-weight:500;line-height:1.4;
-}
-.adm-cr-footer{
-  border-top:1px solid var(--adm-border);padding:11px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  color:var(--adm-muted);font-size:0.86rem;font-weight:600;
-}
-.adm-cr-stats{display:flex;align-items:center;gap:12px}
-.adm-cr-stats span{display:inline-flex;align-items:center;gap:4px}
-.adm-cr-stats i{font-size:0.92rem}
+.adm-units-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.adm-unit-card{display:flex;flex-direction:column;justify-content:center;min-height:118px;padding:18px;border-radius:14px;text-decoration:none;border:1px solid rgba(0,0,0,.04);box-shadow:0 8px 24px rgba(15,23,42,.06);transition:transform .15s ease,box-shadow .15s ease;background:var(--u-bg,#f3f4f6);color:var(--u-fg,#1f2937)}
+.adm-unit-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
+.adm-unit-card .u-num{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.adm-unit-card .u-title{font-size:1rem;font-weight:800;line-height:1.35}
+.adm-unit-card .u-top{height:4px;border-radius:99px;background:var(--u-top,rgba(0,0,0,.12));margin-bottom:14px;width:42px}
 .adm-collapse-box{
   background:var(--adm-card-bg);border:2px dashed var(--adm-primary);
-  border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 4px 14px rgba(0,0,0,0.03);
+  border-radius:12px;padding:20px;margin-bottom:22px;box-shadow:0 4px 14px rgba(0,0,0,0.03);
 }
-.adm-form-group{margin-bottom:16px}
-.adm-form-group label{display:block;font-size:0.95rem;font-weight:700;color:var(--adm-text);margin-bottom:6px}
-.adm-form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.adm-form-group{margin-bottom:14px}
+.adm-form-group label{display:block;font-size:.82rem;font-weight:700;color:var(--adm-text);margin-bottom:5px}
+.adm-form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 
 /* Course Card Details */
 .adm-course-card{
   display:flex;align-items:center;gap:18px;background:var(--adm-card-bg);
-  border:1px solid var(--adm-border);border-radius:14px;padding:18px 22px;
+  border:1px solid var(--adm-border);border-radius:14px;padding:16px 20px;
   margin-bottom:20px;flex-wrap:wrap;box-shadow:0 3px 10px rgba(0,0,0,0.02);
 }
 .adm-course-thumb{
   width:95px;height:70px;border-radius:10px;object-fit:cover;
   background:#e2e8f0;display:flex;align-items:center;justify-content:center;
-  color:var(--adm-muted);font-size:28px;border:1px solid var(--adm-border);
+  color:var(--adm-muted);font-size:26px;border:1px solid var(--adm-border);
 }
 .adm-subtabs{display:flex;gap:8px;border-bottom:2px solid var(--adm-border);margin-bottom:20px;overflow-x:auto}
 .adm-subtab-btn{
-  padding:12px 18px;font-size:1rem;font-weight:600;color:var(--adm-muted);
+  padding:10px 16px;font-size:.86rem;font-weight:600;color:var(--adm-muted);
   background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;
-  white-space:nowrap;transition:color .15s;display:inline-flex;align-items:center;gap:8px;
+  white-space:nowrap;transition:color .15s;
 }
-.adm-subtab-btn i{font-size:1.1rem}
 .adm-subtab-btn:hover{color:var(--adm-primary)}
 .adm-subtab-btn.active{color:var(--adm-primary);border-bottom-color:var(--adm-primary);font-weight:700}
 .adm-subcontent{display:none}
 .adm-subcontent.active{display:block}
-.adm-edit-details summary{cursor:pointer;color:var(--adm-primary);font-weight:700;font-size:0.92rem;padding:4px 0}
+.adm-edit-details summary{cursor:pointer;color:var(--adm-primary);font-weight:700;font-size:.82rem;padding:4px 0}
 
 /* Memberships and Config */
-.adm-mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.adm-mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .adm-mem-card{
-  background:var(--adm-card-bg);border:1px solid var(--adm-border);border-radius:16px;
-  padding:26px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.02);
+  background:var(--adm-card-bg);border:1px solid var(--adm-border);border-radius:14px;
+  padding:22px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.02);
 }
-.adm-mem-card h4{font-size:1.25rem;margin:6px 0}
-.mem-icon{font-size:42px;margin-bottom:12px}
-.mem-desc{font-size:0.95rem;color:var(--adm-muted)}
-.adm-quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:0}
+.mem-icon{font-size:32px;margin-bottom:8px}
+.mem-desc{font-size:.82rem;color:var(--adm-muted)}
+.adm-quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:0}
 .adm-quick-btn{
-  display:flex;align-items:center;gap:12px;padding:18px 18px;border-radius:14px;
-  background:var(--adm-card-bg);border:1px solid var(--adm-border);font-size:1.02rem;font-weight:600;
+  display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;
+  background:var(--adm-card-bg);border:1px solid var(--adm-border);font-weight:600;
   color:var(--adm-text);cursor:pointer;text-decoration:none;transition:all .15s;
 }
-.adm-quick-btn i{font-size:26px;flex-shrink:0}
 .adm-quick-btn:hover{border-color:var(--adm-primary);background:#f0fdf4;box-shadow:0 3px 10px rgba(0,112,60,0.08)}
 [data-theme="dark"] .adm-quick-btn:hover{background:#1e293b}
 
 .adm-config-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:24px}
-.adm-config-card{background:var(--adm-card-bg);border:1px solid var(--adm-border);border-radius:16px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.02)}
-.adm-config-card h3{font-size:1.22rem;font-weight:700;color:var(--adm-text);margin:0 0 18px;border-bottom:1px solid var(--adm-border);padding-bottom:12px;display:flex;align-items:center;gap:8px}
+.adm-config-card{background:var(--adm-card-bg);border:1px solid var(--adm-border);border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,0.02)}
+.adm-config-card h3{font-size:1.05rem;font-weight:700;color:var(--adm-text);margin:0 0 16px;border-bottom:1px solid var(--adm-border);padding-bottom:10px}
 .adm-check-row{
-  display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
-  border:1px solid var(--adm-border);border-radius:10px;background:rgba(0,0,0,0.015);margin-bottom:12px;font-size:0.95rem;
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;
+  border:1px solid var(--adm-border);border-radius:10px;background:rgba(0,0,0,0.015);margin-bottom:12px;
 }
-.adm-check-row small{display:block;color:var(--adm-muted);font-weight:400;font-size:0.86rem}
+.adm-check-row small{display:block;color:var(--adm-muted);font-weight:400}
 
 /* Responsive Breakpoints */
 @media(max-width:900px){
@@ -465,34 +370,9 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 }
 @media(max-width:550px){
   .adm-topbar-badge span{display:none}
-  .adm-page-header h2{font-size:1.45rem}
+  .adm-page-header h2{font-size:1.3rem}
   .adm-btn-student span{display:none}
 }
-
-/* Modal personalizado de confirmación */
-.adm-modal-backdrop{
-  display:none;position:fixed;inset:0;z-index:2000;
-  background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);
-  align-items:center;justify-content:center;padding:20px;
-}
-.adm-modal-backdrop.open{display:flex}
-.adm-modal-card{
-  background:var(--adm-card-bg);color:var(--adm-text);
-  border:1px solid var(--adm-border);border-radius:20px;
-  max-width:400px;width:100%;padding:28px 26px;text-align:center;
-  box-shadow:0 20px 50px rgba(15,23,42,0.25);
-  animation:admModalIn .18s ease-out;
-}
-@keyframes admModalIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
-.adm-modal-icon{
-  width:60px;height:60px;border-radius:50%;margin:0 auto 14px;
-  background:#fee2e2;color:#dc2626;font-size:24px;
-  display:flex;align-items:center;justify-content:center;
-}
-.adm-modal-title{font-size:1.3rem;font-weight:800;margin:0 0 8px;color:var(--adm-text)}
-.adm-modal-desc{font-size:0.95rem;color:var(--adm-muted);margin:0 0 22px;line-height:1.45}
-.adm-modal-actions{display:flex;gap:10px;justify-content:center}
-.adm-modal-actions button{flex:1;justify-content:center;padding:11px 16px;font-size:0.95rem}
 </style>
 
 <!-- Backdrop overlay para sidebar en móviles -->
@@ -502,10 +382,10 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 <header class="adm-topbar" role="banner">
   <div class="adm-topbar-left">
     <button class="adm-menu-toggle" id="admMenuToggle" onclick="toggleAdminSidebar()" aria-label="Abrir menú de navegación" aria-expanded="false">
-      <i class="fa-solid fa-bars"></i>
+      <i class="fi fi-sr-menu-burger"></i>
     </button>
     <div class="adm-topbar-badge">
-      <svg viewBox="0 0 240 210" style="width:24px;height:22px" fill="none" aria-hidden="true"><rect x="26" y="162" width="188" height="30" rx="8" fill="#fabb15"/><path d="M120,14 L216,58 L120,102 L24,58 Z" fill="#ffffff"/></svg>
+      <svg viewBox="0 0 240 210" style="width:20px;height:18px" fill="none" aria-hidden="true"><rect x="26" y="162" width="188" height="30" rx="8" fill="#fabb15"/><path d="M120,14 L216,58 L120,102 L24,58 Z" fill="#ffffff"/></svg>
       <span>ADMIN</span>
     </div>
   </div>
@@ -516,8 +396,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <button class="adm-theme-btn adm-theme-fintech" onclick="setAdminTheme('fintech')" title="Azul Fintech" aria-label="Tema Azul Fintech"></button>
       <button class="adm-theme-btn adm-theme-dark" onclick="setAdminTheme('dark')" title="Modo Oscuro" aria-label="Tema Modo Oscuro"></button>
     </div>
-    <a href="index.php?page=aula" class="adm-btn-student" target="_blank" title="Abrir aula virtual"><i class="fa-solid fa-graduation-cap"></i> <span>Aula</span></a>
-    <button class="adm-btn-logout" onclick="adminLogout()" title="Cerrar sesión"><i class="fa-solid fa-right-from-bracket"></i> <span>Salir</span></button>
+    <a href="index.php?page=aula" class="adm-btn-student" target="_blank" title="Abrir aula virtual"><i class="fi fi-sr-graduation-cap"></i> <span>Aula</span></a>
+    <button class="adm-btn-logout" onclick="adminLogout()" title="Cerrar sesión"><i class="fi fi-sr-sign-out-alt"></i> <span>Salir</span></button>
   </div>
 </header>
 
@@ -526,37 +406,37 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <nav class="adm-sidebar-nav" role="tablist" aria-orientation="vertical">
     <div class="adm-sidebar-title">PRINCIPAL</div>
     <a class="adm-sidebar-link active" id="tab-btn-dashboard" role="tab" aria-selected="true" aria-controls="tab-dashboard" data-tab="dashboard" onclick="showAdminTab('dashboard')" tabindex="0">
-      <i class="fi fi-rr-chart-pie adm-icon"></i> Resumen
+      <i class="fi fi-sr-chart-pie adm-icon"></i> Resumen
     </a>
     
     <div class="adm-sidebar-title">CONTENIDO</div>
     <a class="adm-sidebar-link" id="tab-btn-contenido" role="tab" aria-selected="false" aria-controls="tab-contenido" data-tab="contenido" onclick="showAdminTab('contenido')" tabindex="0">
-      <i class="fi fi-rr-book-alt adm-icon"></i> Cursos
+      <i class="fi fi-sr-film adm-icon"></i> Cursos
     </a>
     <a class="adm-sidebar-link" id="tab-btn-inscripciones" role="tab" aria-selected="false" aria-controls="tab-inscripciones" data-tab="inscripciones" onclick="showAdminTab('inscripciones')" tabindex="0">
-      <i class="fi fi-rr-document-signed adm-icon"></i> Inscripciones
+      <i class="fi fi-sr-document-signed adm-icon"></i> Inscripciones
     </a>
     <a class="adm-sidebar-link" id="tab-btn-progreso" role="tab" aria-selected="false" aria-controls="tab-progreso" data-tab="progreso" onclick="showAdminTab('progreso')" tabindex="0">
-      <i class="fi fi-rr-chart-histogram adm-icon"></i> Progreso
+      <i class="fi fi-sr-chart-histogram adm-icon"></i> Progreso
     </a>
     <a class="adm-sidebar-link" id="tab-btn-logros" role="tab" aria-selected="false" aria-controls="tab-logros" data-tab="logros" onclick="showAdminTab('logros')" tabindex="0">
-      <i class="fi fi-rr-trophy adm-icon"></i> Logros
+      <i class="fi fi-sr-trophy adm-icon"></i> Logros
     </a>
     
     <div class="adm-sidebar-title">USUARIOS</div>
     <a class="adm-sidebar-link" id="tab-btn-usuarios" role="tab" aria-selected="false" aria-controls="tab-usuarios" data-tab="usuarios" onclick="showAdminTab('usuarios')" tabindex="0">
-      <i class="fi fi-rr-users-alt adm-icon"></i> Usuarios
+      <i class="fi fi-sr-users-alt adm-icon"></i> Usuarios
     </a>
     <a class="adm-sidebar-link" id="tab-btn-membresias" role="tab" aria-selected="false" aria-controls="tab-membresias" data-tab="membresias" onclick="showAdminTab('membresias')" tabindex="0">
-      <i class="fi fi-rr-credit-card adm-icon"></i> Membresías
+      <i class="fi fi-sr-credit-card adm-icon"></i> Membresías
     </a>
     
     <div class="adm-sidebar-title">SISTEMA</div>
     <a class="adm-sidebar-link" id="tab-btn-auditoria" role="tab" aria-selected="false" aria-controls="tab-auditoria" data-tab="auditoria" onclick="showAdminTab('auditoria')" tabindex="0">
-      <i class="fi fi-rr-shield-check adm-icon"></i> Auditoría
+      <i class="fi fi-sr-shield-check adm-icon"></i> Auditoría
     </a>
     <a class="adm-sidebar-link" id="tab-btn-config" role="tab" aria-selected="false" aria-controls="tab-config" data-tab="config" onclick="showAdminTab('config')" tabindex="0">
-      <i class="fi fi-rr-settings adm-icon"></i> Configuración
+      <i class="fi fi-sr-settings adm-icon"></i> Configuración
     </a>
   </nav>
   <div class="adm-sidebar-footer">
@@ -572,8 +452,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 <main class="adm-main" id="adminMain">
   <?php if (!empty($flash)): ?>
     <div class="adm-flash <?= htmlspecialchars($flash['tipo']) ?>" role="alert">
-      <div style="display:flex;align-items:center;gap:10px">
-        <i class="fa-solid <?= $flash['tipo'] === 'ok' ? 'fa-circle-check' : 'fa-triangle-exclamation' ?>" style="font-size:1.25rem"></i>
+      <div style="display:flex;align-items:center;gap:8px">
+        <i class="fi <?= $flash['tipo'] === 'ok' ? 'fi-sr-check-circle' : 'fi-sr-triangle-warning' ?>"></i>
         <span><?= htmlspecialchars($flash['texto']) ?></span>
       </div>
       <button class="adm-flash-close" onclick="this.parentElement.remove()" aria-label="Cerrar notificación">&times;</button>
@@ -584,50 +464,30 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-dashboard" class="adm-tab-content active" role="tabpanel" aria-labelledby="tab-btn-dashboard" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-chart-pie" style="color:var(--adm-primary)"></i> Resumen</h2>
+        <h2><i class="fi fi-sr-chart-pie" style="color:var(--adm-primary)"></i> Resumen</h2>
       </div>
     </div>
     
-    <?php
-      $kpiCards = [
-        ['label' => 'Estudiantes',   'val' => $totalEstudiantes,                         'sub' => 'Registrados',      'icon' => 'fa-users',         'grad' => 'linear-gradient(135deg,#059669,#14b8a6)', 'badge' => '#0d9488', 'tab' => 'usuarios'],
-        ['label' => 'Administrador', 'val' => $totalAdmins,                              'sub' => 'Control total',    'icon' => 'fa-user-shield',   'grad' => 'linear-gradient(135deg,#4f46e5,#8b5cf6)', 'badge' => '#6366f1', 'tab' => 'usuarios'],
-        ['label' => 'Cursos activos','val' => $totalCursosActivos . ' / ' . $totalCursos,'sub' => 'En 3 semestres',   'icon' => 'fa-book',          'grad' => 'linear-gradient(135deg,#0284c7,#06b6d4)', 'badge' => '#0891b2', 'tab' => 'contenido'],
-        ['label' => 'Lecciones',     'val' => $totalLecciones,                           'sub' => 'Videos',           'icon' => 'fa-video',         'grad' => 'linear-gradient(135deg,#e11d48,#fb7185)', 'badge' => '#f43f5e', 'tab' => 'contenido'],
-        ['label' => 'Libros',        'val' => $totalLibros,                              'sub' => 'Guías PDF',        'icon' => 'fa-book-open',     'grad' => 'linear-gradient(135deg,#0f766e,#10b981)', 'badge' => '#059669', 'tab' => 'contenido'],
-        ['label' => 'Audios',        'val' => $totalAudios,                              'sub' => 'Podcasts',         'icon' => 'fa-headphones',    'grad' => 'linear-gradient(135deg,#7e22ce,#c026d3)', 'badge' => '#9333ea', 'tab' => 'contenido'],
-        ['label' => 'Ejercicios',    'val' => $totalEjercicios,                          'sub' => 'Prácticas',        'icon' => 'fa-pen-to-square', 'grad' => 'linear-gradient(135deg,#1d4ed8,#3b82f6)', 'badge' => '#2563eb', 'tab' => 'contenido'],
-        ['label' => 'Membresías',    'val' => $totalMembresias,                          'sub' => 'Suscripciones',    'icon' => 'fa-credit-card',   'grad' => 'linear-gradient(135deg,#d97706,#f59e0b)', 'badge' => '#ea580c', 'tab' => 'membresias'],
-      ];
-    ?>
     <div class="adm-kpi-grid">
-      <?php foreach ($kpiCards as $kc): ?>
-        <div class="adm-kpi" onclick="showAdminTab('<?= $kc['tab'] ?>')" style="--kpi-grad:<?= $kc['grad'] ?>;--kpi-badge:<?= $kc['badge'] ?>">
-          <div class="adm-kpi-banner">
-            <div class="adm-kpi-label"><?= $kc['label'] ?></div>
-            <div class="adm-kpi-icon"><i class="fa-solid <?= $kc['icon'] ?>"></i></div>
-          </div>
-          <div class="adm-kpi-body">
-            <div class="adm-kpi-number"><?= $kc['val'] ?></div>
-            <div class="adm-kpi-sub"><?= $kc['sub'] ?></div>
-          </div>
-          <div class="adm-kpi-footer">
-            <span>Ver sección</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </div>
-        </div>
-      <?php endforeach; ?>
+      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-users-alt"></i></div><div class="adm-kpi-number"><?= $totalEstudiantes ?></div><div class="adm-kpi-label">Estudiantes</div></div>
+      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-shield-check"></i></div><div class="adm-kpi-number"><?= $totalAdmins ?></div><div class="adm-kpi-label">Admins</div></div>
+      <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-book-alt"></i></div><div class="adm-kpi-number"><?= $totalCursosActivos ?> / <?= $totalCursos ?></div><div class="adm-kpi-label">Cursos activos</div></div>
+      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-video-camera-alt"></i></div><div class="adm-kpi-number"><?= $totalLecciones ?></div><div class="adm-kpi-label">Lecciones</div></div>
+      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-book-open-cover"></i></div><div class="adm-kpi-number"><?= $totalLibros ?></div><div class="adm-kpi-label">Libros</div></div>
+      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-headphones"></i></div><div class="adm-kpi-number"><?= $totalAudios ?></div><div class="adm-kpi-label">Audios</div></div>
+      <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-edit"></i></div><div class="adm-kpi-number"><?= $totalEjercicios ?></div><div class="adm-kpi-label">Ejercicios</div></div>
+      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-credit-card"></i></div><div class="adm-kpi-number"><?= $totalMembresias ?></div><div class="adm-kpi-label">Membresías</div></div>
     </div>
 
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3>Accesos rápidos</h3></div>
-      <div style="padding:20px 22px">
+      <div class="adm-table-header"><h3><i class="fi fi-sr-bolt" style="color:#f5b800"></i> Accesos rápidos</h3></div>
+      <div style="padding:18px 20px">
         <div class="adm-quick-grid">
-          <a class="adm-quick-btn" onclick="showAdminTab('contenido')"><i class="fa-solid fa-film" style="color:var(--adm-primary)"></i> Cursos</a>
-          <a class="adm-quick-btn" onclick="showAdminTab('usuarios')"><i class="fa-solid fa-users" style="color:#0284c7"></i> Usuarios</a>
-          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank"><i class="fa-solid fa-file-pdf" style="color:#ef4444"></i> PDF Alumnos</a>
-          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank"><i class="fa-solid fa-file-pdf" style="color:#ef4444"></i> PDF Avances</a>
-          <a class="adm-quick-btn" onclick="showAdminTab('config')"><i class="fa-solid fa-bullhorn" style="color:#f59e0b"></i> Aviso global</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('contenido')"><i class="fi fi-sr-film" style="font-size:20px;color:var(--adm-primary)"></i> Cursos</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('usuarios')"><i class="fi fi-sr-users-alt" style="font-size:20px;color:#0284c7"></i> Usuarios</a>
+          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Alumnos</a>
+          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Avances</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('config')"><i class="fi fi-sr-bullhorn" style="font-size:20px;color:#f59e0b"></i> Aviso global</a>
         </div>
       </div>
     </div>
@@ -637,12 +497,12 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-contenido" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-contenido" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-film" style="color:var(--adm-primary)"></i> Cursos</h2>
+        <h2><i class="fi fi-sr-film" style="color:var(--adm-primary)"></i> Cursos</h2>
       </div>
       <?php if (!empty($showUnitsGrid)): ?>
-        <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fa-solid fa-plus"></i> Nuevo</button>
+        <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo</button>
       <?php else: ?>
-        <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fa-solid fa-grip"></i> Unidades</a>
+        <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Unidades</a>
       <?php endif; ?>
     </div>
 
@@ -652,11 +512,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
         <div class="adm-form-row" style="margin-bottom:12px">
           <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" required></div>
           <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" required></div>
-          <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre">
-            <option value="1">Semestre 1 · Nivel Básico</option>
-            <option value="2">Semestre 2 · Nivel Intermedio</option>
-            <option value="3">Semestre 3 · Nivel Avanzado</option>
-          </select></div>
+          <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=8;$ss++): ?><option value="<?= $ss ?>">Semestre <?= $ss ?></option><?php endfor; ?></select></div>
         </div>
         <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"></textarea></div>
         <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-nuevo-curso')">Cancelar</button></div>
@@ -664,81 +520,16 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     </div>
 
     <?php if (!empty($showUnitsGrid)): ?>
-      <?php
-        $crThemes = [
-          ['linear-gradient(135deg,#0f766e,#14b8a6)', '#0d9488', 'fa-brain'],
-          ['linear-gradient(135deg,#047857,#10b981)', '#059669', 'fa-wallet'],
-          ['linear-gradient(135deg,#1d4ed8,#3b82f6)', '#2563eb', 'fa-sack-dollar'],
-          ['linear-gradient(135deg,#6d28d9,#8b5cf6)', '#7c3aed', 'fa-credit-card'],
-          ['linear-gradient(135deg,#b91c1c,#ef4444)', '#dc2626', 'fa-chart-line'],
-          ['linear-gradient(135deg,#0369a1,#0ea5e9)', '#0284c7', 'fa-shield-halved'],
-          ['linear-gradient(135deg,#b45309,#f59e0b)', '#d97706', 'fa-lightbulb'],
-          ['linear-gradient(135deg,#334155,#64748b)', '#475569', 'fa-file-invoice-dollar'],
-          ['linear-gradient(135deg,#0f766e,#2dd4bf)', '#0d9488', 'fa-building'],
-          ['linear-gradient(135deg,#4338ca,#6366f1)', '#4f46e5', 'fa-crown'],
-          ['linear-gradient(135deg,#be185d,#ec4899)', '#db2777', 'fa-gem'],
-          ['linear-gradient(135deg,#15803d,#22c55e)', '#16a34a', 'fa-landmark'],
-        ];
-        $semestresMeta = [
-          1 => ['titulo' => 'Semestre 1', 'nivel' => 'Nivel Básico', 'icono' => 'fa-seedling'],
-          2 => ['titulo' => 'Semestre 2', 'nivel' => 'Nivel Intermedio', 'icono' => 'fa-chart-line'],
-          3 => ['titulo' => 'Semestre 3', 'nivel' => 'Nivel Avanzado', 'icono' => 'fa-crown'],
-        ];
-        $cursosPorSemestre = [1 => [], 2 => [], 3 => []];
-        foreach ($cursos as $cur) {
-          $sem = min(3, max(1, (int)($cur['semestre'] ?? 1)));
-          $cursosPorSemestre[$sem][] = $cur;
-        }
-      ?>
-      <?php foreach ($semestresMeta as $semNum => $sMeta):
-        $listaCursos = $cursosPorSemestre[$semNum];
-      ?>
-        <div class="adm-semester-group" data-semester="<?= $semNum ?>">
-          <div class="adm-semester-header">
-            <h3 class="adm-semester-title">
-              <i class="fa-solid <?= $sMeta['icono'] ?>"></i>
-              <span><?= $sMeta['titulo'] ?></span>
-              <span class="adm-semester-level">· <?= $sMeta['nivel'] ?></span>
-            </h3>
-            <span class="adm-semester-count">
-              <?= count($listaCursos) ?> <?= count($listaCursos) === 1 ? 'unidad' : 'unidades' ?>
-            </span>
-          </div>
-          <?php if (empty($listaCursos)): ?>
-            <div class="adm-empty" style="padding:20px">No hay unidades registradas en el <?= $sMeta['titulo'] ?>.</div>
-          <?php else: ?>
-            <div class="adm-units-grid">
-              <?php foreach ($listaCursos as $pos => $cur):
-                $uNum = (int)($cur['orden'] ?: (($semNum - 1) * 4 + $pos + 1));
-                $th = $crThemes[($uNum - 1) % count($crThemes)];
-                $tituloLimpio = preg_replace('/^Unidad\s+\d+\s*:\s*/iu', '', (string)$cur['titulo']);
-              ?>
-                <a class="adm-unit-card" href="index.php?page=admin&tab=contenido&curso_id=<?= (int)$cur['id'] ?>">
-                  <div class="adm-cr-header" style="--cr-bg:<?= $th[0] ?>">
-                    <div class="adm-cr-num">Unidad <?= $uNum ?></div>
-                    <div class="adm-cr-title"><?= htmlspecialchars($tituloLimpio) ?></div>
-                    <div class="adm-cr-avatar" style="--cr-badge:<?= $th[1] ?>">
-                      <i class="fa-solid <?= $th[2] ?>"></i>
-                    </div>
-                  </div>
-                  <div class="adm-cr-body">
-                    <div class="adm-cr-sub"><?= htmlspecialchars($sMeta['titulo']) ?> · <?= htmlspecialchars($sMeta['nivel']) ?></div>
-                  </div>
-                  <div class="adm-cr-footer">
-                    <div class="adm-cr-stats">
-                      <span title="Lecciones"><i class="fa-solid fa-video"></i> <?= (int)($cur['total_lecciones'] ?? 0) ?></span>
-                      <span title="Libros"><i class="fa-solid fa-book-open"></i> <?= (int)($cur['total_libros'] ?? 0) ?></span>
-                      <span title="Audios"><i class="fa-solid fa-headphones"></i> <?= (int)($cur['total_audios'] ?? 0) ?></span>
-                      <span title="Ejercicios"><i class="fa-solid fa-pen-to-square"></i> <?= (int)($cur['total_ejercicios'] ?? 0) ?></span>
-                    </div>
-                    <i class="fa-solid fa-arrow-right"></i>
-                  </div>
-                </a>
-              <?php endforeach; ?>
-            </div>
-          <?php endif; ?>
-        </div>
-      <?php endforeach; ?>
+      <?php $palette=[['#E8F1FF','#1E3A8A','#93C5FD'],['#EAF7F1','#14532D','#86EFAC'],['#FFF3E8','#9A3412','#FDBA74'],['#F3E8FF','#6B21A8','#D8B4FE'],['#FEECEC','#991B1B','#FCA5A5'],['#EAF7FB','#155E75','#67E8F9'],['#FFF9DB','#854D0E','#FDE68A'],['#F1F5F9','#334155','#CBD5E1']]; ?>
+      <div class="adm-units-grid">
+        <?php foreach ($cursos as $i => $cur): $pc=$palette[$i % count($palette)]; ?>
+          <a class="adm-unit-card" href="index.php?page=admin&tab=contenido&curso_id=<?= (int)$cur['id'] ?>" style="--u-bg:<?= $pc[0] ?>;--u-fg:<?= $pc[1] ?>;--u-top:<?= $pc[2] ?>">
+            <div class="u-top"></div>
+            <div class="u-num">Unidad <?= $i+1 ?></div>
+            <div class="u-title"><?= htmlspecialchars($cur['titulo']) ?></div>
+          </a>
+        <?php endforeach; ?>
+      </div>
     <?php elseif ($selectedCurso): ?>
       <div class="adm-course-card">
         <div style="flex:1">
@@ -746,8 +537,8 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
           <div style="font-size:.84rem;color:var(--adm-muted);margin-top:3px"><?= htmlspecialchars($selectedCurso['codigo']) ?> · Semestre <?= (int)$selectedCurso['semestre'] ?></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="adm-action-btn warning" onclick="toggleElem('box-editar-curso')"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
-          <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+          <button type="button" class="adm-action-btn warning" onclick="toggleElem('box-editar-curso')"><i class="fi fi-sr-edit"></i> Editar</button>
+          <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-arrow-left"></i> Volver</a>
         </div>
       </div>
       <div id="box-editar-curso" class="adm-collapse-box" style="display:none">
@@ -756,26 +547,22 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
           <div class="adm-form-row" style="margin-bottom:12px">
             <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" value="<?= htmlspecialchars($selectedCurso['codigo']) ?>" required></div>
             <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" value="<?= htmlspecialchars($selectedCurso['titulo']) ?>" required></div>
-            <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre">
-              <option value="1" <?= (int)$selectedCurso['semestre']===1?'selected':'' ?>>Semestre 1 · Nivel Básico</option>
-              <option value="2" <?= (int)$selectedCurso['semestre']===2?'selected':'' ?>>Semestre 2 · Nivel Intermedio</option>
-              <option value="3" <?= (int)$selectedCurso['semestre']===3?'selected':'' ?>>Semestre 3 · Nivel Avanzado</option>
-            </select></div>
+            <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=8;$ss++): ?><option value="<?= $ss ?>" <?= (int)$selectedCurso['semestre']===$ss?'selected':'' ?>>Semestre <?= $ss ?></option><?php endfor; ?></select></div>
           </div>
           <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"><?= htmlspecialchars((string)$selectedCurso['descripcion']) ?></textarea></div>
           <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-editar-curso')">Cancelar</button></div>
         </form>
       </div>
       <div class="adm-subtabs" role="tablist">
-        <button class="adm-subtab-btn active" data-sub="videos" onclick="showSubTab('videos')"><i class="fa-solid fa-video"></i> Videos (<?= count($leccionesCurso) ?>)</button>
-        <button class="adm-subtab-btn" data-sub="libros" onclick="showSubTab('libros')"><i class="fa-solid fa-book-open"></i> Libros (<?= count($librosCurso) ?>)</button>
-        <button class="adm-subtab-btn" data-sub="audios" onclick="showSubTab('audios')"><i class="fa-solid fa-headphones"></i> Audios (<?= count($audiosCurso) ?>)</button>
-        <button class="adm-subtab-btn" data-sub="ejercicios" onclick="showSubTab('ejercicios')"><i class="fa-solid fa-pen-to-square"></i> Ejercicios (<?= count($ejerciciosCurso) ?>)</button>
+        <button class="adm-subtab-btn active" data-sub="videos" onclick="showSubTab('videos')"><i class="fi fi-sr-video-camera-alt"></i> Videos (<?= count($leccionesCurso) ?>)</button>
+        <button class="adm-subtab-btn" data-sub="libros" onclick="showSubTab('libros')"><i class="fi fi-sr-book-open-cover"></i> Libros (<?= count($librosCurso) ?>)</button>
+        <button class="adm-subtab-btn" data-sub="audios" onclick="showSubTab('audios')"><i class="fi fi-sr-headphones"></i> Audios (<?= count($audiosCurso) ?>)</button>
+        <button class="adm-subtab-btn" data-sub="ejercicios" onclick="showSubTab('ejercicios')"><i class="fi fi-sr-edit"></i> Ejercicios (<?= count($ejerciciosCurso) ?>)</button>
       </div>
       <div id="sub-videos" class="adm-subcontent active">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Lecciones</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nueva-leccion')"><i class="fa-solid fa-plus"></i> Agregar</button>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nueva-leccion')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nueva-leccion" class="adm-collapse-box" style="display:none">
@@ -828,11 +615,11 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                         <?= htmlspecialchars($lec['contenido'] ?: 'Sin notas') ?>
                       </div>
                     </td>
-                    <td><span class="adm-badge pill"><i class="fa-solid fa-clock"></i> <?= htmlspecialchars($lec['duracion']) ?></span></td>
+                    <td><span class="adm-badge pill"><i class="fi fi-rr-clock"></i> <?= htmlspecialchars($lec['duracion']) ?></span></td>
                     <td>
                       <?php if (!empty($lec['video_url'])): ?>
                         <a href="<?= htmlspecialchars($lec['video_url']) ?>" target="_blank" style="color:#0ea5e9;font-weight:600;font-size:.82rem" title="<?= htmlspecialchars($lec['video_url']) ?>">
-                          <i class="fa-solid fa-play"></i> Ver enlace
+                          <i class="fi fi-sr-play"></i> Ver enlace
                         </a>
                       <?php else: ?>
                         <span style="color:#94a3b8;font-size:.8rem">Sin video</span>
@@ -862,7 +649,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="leccion_id" value="<?= (int)$lec['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
-                          <button class="adm-action-btn danger" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                          <button class="adm-action-btn danger" title="Eliminar"><i class="fi fi-sr-trash"></i></button>
                         </form>
                       </div>
                     </td>
@@ -878,7 +665,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <div id="sub-libros" class="adm-subcontent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Libros</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-libro')"><i class="fa-solid fa-plus"></i> Agregar</button>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-libro')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nuevo-libro" class="adm-collapse-box" style="display:none">
@@ -940,7 +727,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                   <tr>
                     <td style="font-weight:700;color:var(--adm-muted)">#<?= (int)$lib['orden'] ?></td>
                     <td>
-                      <div style="font-weight:700;color:var(--adm-text)"><i class="fa-solid fa-file-pdf" style="color:#ef4444;margin-right:4px;"></i> <?= htmlspecialchars($lib['titulo']) ?></div>
+                      <div style="font-weight:700;color:var(--adm-text)"><i class="fi fi-sr-file-pdf" style="color:#ef4444;margin-right:4px;"></i> <?= htmlspecialchars($lib['titulo']) ?></div>
                       <div style="font-size:.78rem;color:var(--adm-muted);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><?= htmlspecialchars($lib['descripcion'] ?: '-') ?></div>
                     </td>
                     <td><?= htmlspecialchars($lib['autor'] ?: 'Anónimo') ?></td>
@@ -948,7 +735,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <td>
                       <?php if (!empty($lib['archivo_url'])): ?>
                         <a href="<?= htmlspecialchars($lib['archivo_url']) ?>" target="_blank" style="color:#0ea5e9;font-weight:600;font-size:.82rem">
-                          <i class="fa-solid fa-download" style="margin-right:4px;"></i> Descargar PDF
+                          <i class="fi fi-sr-download" style="margin-right:4px;"></i> Descargar PDF
                         </a>
                       <?php else: ?>
                         <span style="color:#94a3b8;font-size:.8rem">Sin archivo</span>
@@ -981,7 +768,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="libro_id" value="<?= (int)$lib['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
-                          <button class="adm-action-btn danger" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                          <button class="adm-action-btn danger" title="Eliminar"><i class="fi fi-sr-trash"></i></button>
                         </form>
                       </div>
                     </td>
@@ -997,7 +784,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <div id="sub-audios" class="adm-subcontent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Audios</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-audio')"><i class="fa-solid fa-plus"></i> Agregar</button>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-audio')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nuevo-audio" class="adm-collapse-box" style="display:none">
@@ -1050,10 +837,10 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                   <tr>
                     <td style="font-weight:700;color:var(--adm-muted)">#<?= (int)$aud['orden'] ?></td>
                     <td>
-                      <div style="font-weight:700;color:var(--adm-text)"><i class="fa-solid fa-headphones"></i> <?= htmlspecialchars($aud['titulo']) ?></div>
+                      <div style="font-weight:700;color:var(--adm-text)"><i class="fi fi-sr-headphones"></i> <?= htmlspecialchars($aud['titulo']) ?></div>
                       <div style="font-size:.78rem;color:var(--adm-muted);max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><?= htmlspecialchars($aud['descripcion'] ?: '-') ?></div>
                     </td>
-                    <td><span class="adm-badge pill"><i class="fa-solid fa-clock"></i> <?= htmlspecialchars($aud['duracion']) ?></span></td>
+                    <td><span class="adm-badge pill"><i class="fi fi-rr-clock"></i> <?= htmlspecialchars($aud['duracion']) ?></span></td>
                     <td>
                       <?php if (!empty($aud['audio_url'])): ?>
                         <audio controls style="height:32px;max-width:220px">
@@ -1090,7 +877,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="audio_id" value="<?= (int)$aud['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
-                          <button class="adm-action-btn danger" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                          <button class="adm-action-btn danger" title="Eliminar"><i class="fi fi-sr-trash"></i></button>
                         </form>
                       </div>
                     </td>
@@ -1106,7 +893,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       <div id="sub-ejercicios" class="adm-subcontent">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
           <h3 style="margin:0;font-size:1.05rem;color:var(--adm-text)">Ejercicios</h3>
-          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-ejercicio')"><i class="fa-solid fa-plus"></i> Agregar</button>
+          <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-ejercicio')"><i class="fi fi-sr-plus"></i> Agregar</button>
         </div>
 
         <div id="box-nuevo-ejercicio" class="adm-collapse-box" style="display:none">
@@ -1155,7 +942,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                 <?php else: foreach ($ejerciciosCurso as $ej): ?>
                   <tr>
                     <td style="font-weight:700;color:var(--adm-muted)">#<?= (int)$ej['orden'] ?></td>
-                    <td><div style="font-weight:700;color:var(--adm-text)"><i class="fa-solid fa-pen-to-square" style="color:#6366f1;margin-right:4px;"></i> <?= htmlspecialchars($ej['titulo']) ?></div></td>
+                    <td><div style="font-weight:700;color:var(--adm-text)"><i class="fi fi-sr-edit" style="color:#6366f1;margin-right:4px;"></i> <?= htmlspecialchars($ej['titulo']) ?></div></td>
                     <td><span class="adm-badge pill"><?= ucfirst(htmlspecialchars($ej['tipo'])) ?></span></td>
                     <td style="font-size:.82rem;color:var(--adm-muted);max-width:350px">
                       <?= htmlspecialchars(mb_strimwidth($ej['descripcion'], 0, 110, '...')) ?>
@@ -1181,7 +968,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="ejercicio_id" value="<?= (int)$ej['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
-                          <button class="adm-action-btn danger" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                          <button class="adm-action-btn danger" title="Eliminar"><i class="fi fi-sr-trash"></i></button>
                         </form>
                       </div>
                     </td>
@@ -1194,10 +981,10 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       </div>
     <?php else: ?>
       <div class="adm-table-card" style="padding:40px;text-align:center">
-        <div style="font-size:42px;color:var(--adm-muted);margin-bottom:12px"><i class="fa-solid fa-book"></i></div>
+        <div style="font-size:42px;color:var(--adm-muted);margin-bottom:12px"><i class="fi fi-sr-book-alt"></i></div>
         <h3 style="color:var(--adm-text);margin-bottom:8px">No hay cursos registrados o ninguno ha sido seleccionado</h3>
         <p style="color:var(--adm-muted);margin-bottom:18px">Puedes crear tu primer curso o materia para estructurar los semestres de la escuela financiera.</p>
-        <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fa-solid fa-plus"></i> Crear Primer Curso</button>
+        <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Crear Primer Curso</button>
       </div>
     <?php endif; ?>
   </section>
@@ -1206,18 +993,18 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-usuarios" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-usuarios" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-users" style="color:var(--adm-primary)"></i> Usuarios</h2>
+        <h2><i class="fi fi-sr-users-alt" style="color:var(--adm-primary)"></i> Usuarios</h2>
         <p><?= $totalEstudiantes ?> estudiantes · <?= $totalAdmins ?> admins</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="adm-action-btn success" onclick="toggleElem('box-nuevo-usuario')">
-          <i class="fa-solid fa-user-plus"></i> Nuevo
+          <i class="fi fi-sr-user-add"></i> Nuevo
         </button>
         <a href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank" class="adm-action-btn primary">
-          <i class="fa-solid fa-file-pdf"></i> PDF
+          <i class="fi fi-sr-file-pdf"></i> PDF
         </a>
         <a href="index.php?page=admin/exportar&tipo=usuarios" class="adm-action-btn" title="Descargar Excel CSV">
-          <i class="fa-solid fa-file-csv"></i> CSV
+          <i class="fi fi-sr-file-spreadsheet"></i> CSV
         </a>
       </div>
     </div>
@@ -1225,7 +1012,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     <!-- Formulario colapsable para crear usuario -->
     <div id="box-nuevo-usuario" class="adm-collapse-box" style="display:none">
       <h3 style="margin:0 0 12px;color:var(--adm-text);font-size:1.1rem;display:flex;align-items:center;gap:8px">
-        <i class="fa-solid fa-user-plus" style="color:#16a34a"></i> Registrar Nuevo Alumno o Administrador
+        <i class="fi fi-sr-user-add" style="color:#16a34a"></i> Registrar Nuevo Alumno o Administrador
       </h3>
       <form method="post" action="index.php?page=admin/usuarios/crear">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
@@ -1261,7 +1048,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
           </div>
         </div>
         <div style="display:flex;gap:10px">
-          <button type="submit" class="adm-action-btn success"><i class="fa-solid fa-check"></i> Registrar Usuario</button>
+          <button type="submit" class="adm-action-btn success"><i class="fi fi-sr-check"></i> Registrar Usuario</button>
           <button type="button" class="adm-action-btn" onclick="toggleElem('box-nuevo-usuario')">Cancelar</button>
         </div>
       </form>
@@ -1326,7 +1113,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                 <td>
                   <div style="display:flex;gap:6px;align-items:center">
                     <button type="button" class="adm-action-btn" style="background:#0284c7;color:#fff;" onclick="toggleElem('edit-user-<?= (int)$u['id'] ?>')" title="Editar datos del usuario">
-                      <i class="fa-solid fa-pen-to-square"></i> Editar
+                      <i class="fi fi-sr-edit"></i> Editar
                     </button>
                     <form method="post" action="index.php?page=admin/usuarios/estado" class="adm-inline-form">
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
@@ -1339,7 +1126,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <form method="post" action="index.php?page=admin/usuarios/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Seguro que deseas eliminar definitivamente a <?= htmlspecialchars(addslashes($u['nombre'])) ?>?');">
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                       <input type="hidden" name="usuario_id" value="<?= (int)$u['id'] ?>">
-                      <button class="adm-action-btn danger" <?= $isSelf ? 'disabled' : '' ?> title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                      <button class="adm-action-btn danger" <?= $isSelf ? 'disabled' : '' ?> title="Eliminar"><i class="fi fi-sr-trash"></i></button>
                     </form>
                   </div>
                 </td>
@@ -1351,7 +1138,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                     <input type="hidden" name="usuario_id" value="<?= (int)$u['id'] ?>">
                     <h4 style="margin:0 0 12px;color:var(--adm-text);font-size:0.98rem;display:flex;align-items:center;gap:6px">
-                      <i class="fa-solid fa-pen-to-square" style="color:#0284c7"></i> Editar Usuario #<?= (int)$u['id'] ?>: <?= htmlspecialchars($u['nombre']) ?>
+                      <i class="fi fi-sr-edit" style="color:#0284c7"></i> Editar Usuario #<?= (int)$u['id'] ?>: <?= htmlspecialchars($u['nombre']) ?>
                     </h4>
                     <div class="adm-form-row" style="margin-bottom:10px">
                       <div class="adm-form-group">
@@ -1377,7 +1164,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                       </div>
                     </div>
                     <div style="display:flex;gap:10px">
-                      <button type="submit" class="adm-action-btn primary"><i class="fa-solid fa-floppy-disk"></i> Guardar Cambios</button>
+                      <button type="submit" class="adm-action-btn primary"><i class="fi fi-sr-disk"></i> Guardar Cambios</button>
                       <button type="button" class="adm-action-btn" onclick="toggleElem('edit-user-<?= (int)$u['id'] ?>')">Cancelar</button>
                     </div>
                   </form>
@@ -1394,14 +1181,14 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-inscripciones" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-inscripciones" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-file-signature" style="color:var(--adm-primary)"></i> Inscripciones</h2>
+        <h2><i class="fi fi-sr-document-signed" style="color:var(--adm-primary)"></i> Inscripciones</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="index.php?page=admin/exportar-pdf&tipo=inscripciones" target="_blank" class="adm-action-btn primary">
-          <i class="fa-solid fa-file-pdf"></i> PDF
+          <i class="fi fi-sr-file-pdf"></i> PDF
         </a>
         <a href="index.php?page=admin/exportar&tipo=inscripciones" class="adm-action-btn" title="Descargar Excel">
-          <i class="fa-solid fa-file-csv"></i> CSV
+          <i class="fi fi-sr-file-spreadsheet"></i> CSV
         </a>
       </div>
     </div>
@@ -1448,14 +1235,14 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-progreso" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-progreso" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-chart-column" style="color:var(--adm-primary)"></i> Progreso</h2>
+        <h2><i class="fi fi-sr-chart-histogram" style="color:var(--adm-primary)"></i> Progreso</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank" class="adm-action-btn primary">
-          <i class="fa-solid fa-file-pdf"></i> PDF
+          <i class="fi fi-sr-file-pdf"></i> PDF
         </a>
         <a href="index.php?page=admin/exportar&tipo=progreso" class="adm-action-btn" title="Descargar Excel">
-          <i class="fa-solid fa-file-csv"></i> CSV
+          <i class="fi fi-sr-file-spreadsheet"></i> CSV
         </a>
       </div>
     </div>
@@ -1514,16 +1301,16 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-logros" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-logros" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-trophy" style="color:#f59e0b"></i> Logros</h2>
+        <h2><i class="fi fi-sr-trophy" style="color:#f59e0b"></i> Logros</h2>
       </div>
       <div>
-        <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-logro')"><i class="fa-solid fa-plus"></i> Nuevo</button>
+        <button class="adm-action-btn primary" onclick="toggleElem('box-nuevo-logro')"><i class="fi fi-sr-plus"></i> Nuevo</button>
       </div>
     </div>
 
     <!-- Formulario para crear logro -->
     <div id="box-nuevo-logro" class="adm-collapse-box" style="display:none">
-      <h3 style="margin:0 0 12px;color:var(--adm-text)"><i class="fa-solid fa-trophy" style="color:#f5b800;margin-right:6px;"></i> Crear Nueva Insignia o Logro</h3>
+      <h3 style="margin:0 0 12px;color:var(--adm-text)"><i class="fi fi-sr-trophy" style="color:#f5b800;margin-right:6px;"></i> Crear Nueva Insignia o Logro</h3>
       <form method="post" action="index.php?page=admin/logros/crear">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
         <div class="adm-form-row" style="margin-bottom:10px">
@@ -1568,7 +1355,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <?php if (!empty($l['icono']) && strpos($l['icono'], 'fi-') !== false): ?>
                       <i class="fi <?= htmlspecialchars($l['icono']) ?>" style="color:#f59e0b;margin-right:4px"></i>
                     <?php else: ?>
-                      <i class="fa-solid fa-medal" style="color:#f59e0b;margin-right:4px"></i>
+                      <i class="fi fi-sr-medal" style="color:#f59e0b;margin-right:4px"></i>
                     <?php endif; ?> 
                     <?= htmlspecialchars($l['nombre']) ?>
                   </div>
@@ -1593,7 +1380,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <form method="post" action="index.php?page=admin/logros/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Eliminar este logro?');">
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                       <input type="hidden" name="logro_id" value="<?= (int)$l['id'] ?>">
-                      <button class="adm-action-btn danger" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                      <button class="adm-action-btn danger" title="Eliminar"><i class="fi fi-sr-trash"></i></button>
                     </form>
                   </div>
                 </td>
@@ -1609,7 +1396,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-membresias" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-membresias" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-credit-card" style="color:var(--adm-primary)"></i> Membresías</h2>
+        <h2><i class="fi fi-sr-credit-card" style="color:var(--adm-primary)"></i> Membresías</h2>
       </div>
     </div>
     
@@ -1664,9 +1451,9 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
     </div>
 
     <div class="adm-mem-grid" style="margin-top:20px">
-      <div class="adm-mem-card adm-mem-gratis"><div class="mem-icon"><i class="fa-solid fa-seedling"></i></div><h4>Gratis</h4><p class="mem-desc">Unidad 1 · 1 mes</p><span class="adm-badge gratis"><?= $memPorTipo['gratis'] ?> activas</span></div>
-      <div class="adm-mem-card adm-mem-pro"><div class="mem-icon"><i class="fa-solid fa-star"></i></div><h4>Pro</h4><p class="mem-desc">Unidades pagadas</p><span class="adm-badge pro"><?= $memPorTipo['pro'] ?> activas</span></div>
-      <div class="adm-mem-card adm-mem-premium"><div class="mem-icon"><i class="fa-solid fa-gem"></i></div><h4>Premium</h4><p class="mem-desc">Acceso anual</p><span class="adm-badge premium"><?= $memPorTipo['premium'] ?> activas</span></div>
+      <div class="adm-mem-card adm-mem-gratis"><div class="mem-icon"><i class="fi fi-sr-leaf"></i></div><h4>Gratis</h4><p class="mem-desc">Unidad 1 · 1 mes</p><span class="adm-badge gratis"><?= $memPorTipo['gratis'] ?> activas</span></div>
+      <div class="adm-mem-card adm-mem-pro"><div class="mem-icon"><i class="fi fi-sr-star"></i></div><h4>Pro</h4><p class="mem-desc">Unidades pagadas</p><span class="adm-badge pro"><?= $memPorTipo['pro'] ?> activas</span></div>
+      <div class="adm-mem-card adm-mem-premium"><div class="mem-icon"><i class="fi fi-sr-gem"></i></div><h4>Premium</h4><p class="mem-desc">Acceso anual</p><span class="adm-badge premium"><?= $memPorTipo['premium'] ?> activas</span></div>
     </div>
 
     <div class="adm-table-card" style="margin-top:20px">
@@ -1719,7 +1506,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-auditoria" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-auditoria" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-shield-halved" style="color:var(--adm-primary)"></i> Auditoría</h2>
+        <h2><i class="fi fi-sr-shield-check" style="color:var(--adm-primary)"></i> Auditoría</h2>
       </div>
     </div>
     
@@ -1788,7 +1575,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-config" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-config" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fa-solid fa-gear" style="color:var(--adm-primary)"></i> Configuración</h2>
+        <h2><i class="fi fi-sr-settings" style="color:var(--adm-primary)"></i> Configuración</h2>
       </div>
     </div>
 
@@ -1797,7 +1584,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       
       <!-- Anuncio Global para Estudiantes -->
       <div class="adm-config-card" style="margin-bottom:20px;border-left:4px solid #0ea5e9">
-        <h3><i class="fa-solid fa-bullhorn" style="color:#0ea5e9;margin-right:6px;"></i> Aviso global</h3>
+        <h3><i class="fi fi-sr-bullhorn" style="color:#0ea5e9;margin-right:6px;"></i> Aviso global</h3>
         <div class="adm-check-row">
           <input type="hidden" name="anuncio_activo" value="0">
           <input type="checkbox" id="anuncio_activo" name="anuncio_activo" value="1" <?= $config['anuncio_activo']==='1'?'checked':'' ?>>
@@ -1880,12 +1667,12 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
       </div>
 
       <div style="margin-bottom:28px">
-        <button type="submit" class="adm-action-btn primary" style="padding:10px 22px;font-size:.9rem"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+        <button type="submit" class="adm-action-btn primary" style="padding:10px 22px;font-size:.9rem"><i class="fi fi-sr-disk"></i> Guardar</button>
       </div>
     </form>
 
     <div class="adm-config-card" style="margin-bottom:24px">
-      <h3><i class="fa-solid fa-key" style="margin-right:6px;color:var(--adm-primary)"></i> Contraseña de administrador</h3>
+      <h3><i class="fi fi-sr-key" style="margin-right:6px;color:var(--adm-primary)"></i> Contraseña de administrador</h3>
       <form method="post" action="index.php?page=admin/password">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
         <div class="adm-form-row" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
@@ -2039,40 +1826,14 @@ function setAdminTheme(theme){
   }catch(e){}
 })();
 
-</script>
-
-<!-- Modal de confirmación de cierre de sesión -->
-<div id="admLogoutModal" class="adm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admLogoutTitle" onclick="if(event.target===this) closeLogoutModal()">
-  <div class="adm-modal-card">
-    <div class="adm-modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-    <h3 id="admLogoutTitle" class="adm-modal-title">Cerrar sesión</h3>
-    <p class="adm-modal-desc">¿Estás seguro de que deseas salir del panel administrativo?</p>
-    <div class="adm-modal-actions">
-      <button type="button" class="adm-action-btn" onclick="closeLogoutModal()">Cancelar</button>
-      <button type="button" class="adm-action-btn danger" onclick="confirmAdminLogout()" style="background:#dc2626;color:#fff;border-color:#dc2626">Cerrar sesión</button>
-    </div>
-  </div>
-</div>
-
-<script>
 /* Cerrar sesión */
 function adminLogout(){
-  var modal = document.getElementById('admLogoutModal');
-  if(modal) modal.classList.add('open');
-}
-function closeLogoutModal(){
-  var modal = document.getElementById('admLogoutModal');
-  if(modal) modal.classList.remove('open');
-}
-function confirmAdminLogout(){
+  if(!confirm('¿Estás seguro de que deseas cerrar tu sesión administrativa?')) return;
   try{ localStorage.removeItem('edu_fin_session'); }catch(e){}
   fetch('api/index.php?endpoint=logout', {method:'POST', credentials:'include'}).finally(function(){
     window.location.href = 'index.php';
   });
 }
-document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape') closeLogoutModal();
-});
 
 /* Inicialización al cargar la página */
 document.addEventListener('DOMContentLoaded', function(){
