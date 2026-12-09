@@ -897,7 +897,29 @@ async function syncInscripcionesDesdeAPI() {
     if (data.success && Array.isArray(data.inscritas)) {
       const user = getCurrentUser();
       const key = RETICULA_ARRAY_KEY + ((user && user.email) ? user.email.toLowerCase() : 'invitado');
-      localStorage.setItem(key, JSON.stringify({ inscritas: data.inscritas }));
+      const serverList = data.inscritas;
+
+      // Migración: si el servidor está vacío pero hay inscripciones locales, subirlas
+      if (serverList.length === 0) {
+        try {
+          const local = JSON.parse(localStorage.getItem(key) || 'null');
+          if (local && Array.isArray(local.inscritas) && local.inscritas.length > 0) {
+            for (const materiaId of local.inscritas) {
+              const m = getMateriaPorId(materiaId);
+              if (!m) continue;
+              await fetch(API_BASE + '/index.php?endpoint=inscripciones', {
+                method: 'POST',
+                headers: Object.assign({ 'Content-Type': 'application/json' }, getCsrfHeaders()),
+                credentials: 'include',
+                body: JSON.stringify({ materia_id: materiaId, semestre: m.semestre, csrf_token: CSRF_TOKEN })
+              }).catch(function() {});
+            }
+            return; // conservar estado local ya migrado
+          }
+        } catch (e) { /* ignorar y continuar con estado del servidor */ }
+      }
+
+      localStorage.setItem(key, JSON.stringify({ inscritas: serverList }));
     }
   } catch (e) { /* sin conexión, usar cache local */ }
 }
@@ -1845,9 +1867,9 @@ function saveReticulaState(state) {
     if (!m) return;
     fetch(API_BASE + '/index.php?endpoint=inscripciones', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: Object.assign({ 'Content-Type': 'application/json' }, getCsrfHeaders()),
       credentials: 'include',
-      body: JSON.stringify({ materia_id: materiaId, semestre: m.semestre })
+      body: JSON.stringify({ materia_id: materiaId, semestre: m.semestre, csrf_token: CSRF_TOKEN })
     }).catch(function() { /* ignorar errores de red; el cache local sigue disponible */ });
   });
 }
@@ -1898,9 +1920,9 @@ async function resetInscripciones() {
       try {
         await fetch(API_BASE + '/index.php?endpoint=inscripciones', {
           method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
+          headers: Object.assign({ 'Content-Type': 'application/json' }, getCsrfHeaders()),
           credentials: 'include',
-          body: JSON.stringify({ materia_id: materiaId })
+          body: JSON.stringify({ materia_id: materiaId, csrf_token: CSRF_TOKEN })
         });
       } catch (e) { /* continuar aunque falle la red */ }
     }
