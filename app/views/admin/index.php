@@ -201,19 +201,14 @@ $totalSemestres  = max(1, (int)($totalSemestres ?? ($config['total_semestres'] ?
 
 /* KPI Cards */
 .adm-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
-.adm-kpi{border-radius:16px;padding:20px;border:1px solid rgba(0,0,0,.04);position:relative;box-shadow:0 6px 18px rgba(15,23,42,.05);transition:transform .15s,box-shadow .15s;overflow:hidden;min-height:132px}
-.adm-kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.09)}
-.adm-kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
-.adm-kpi.green{background:linear-gradient(180deg,#ecfdf5,#ffffff)} .adm-kpi.green::before{background:linear-gradient(90deg,#059669,#34d399)}
-.adm-kpi.purple{background:linear-gradient(180deg,#f5f3ff,#ffffff)} .adm-kpi.purple::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
-.adm-kpi.blue{background:linear-gradient(180deg,#eff6ff,#ffffff)} .adm-kpi.blue::before{background:linear-gradient(90deg,#0284c7,#38bdf8)}
-.adm-kpi.gold{background:linear-gradient(180deg,#fffbeb,#ffffff)} .adm-kpi.gold::before{background:linear-gradient(90deg,#d97706,#fbbf24)}
-[data-theme="dark"] .adm-kpi.green{background:linear-gradient(180deg,#13291f,#1e293b)} [data-theme="dark"] .adm-kpi.purple{background:linear-gradient(180deg,#231b3a,#1e293b)}
-[data-theme="dark"] .adm-kpi.blue{background:linear-gradient(180deg,#172554,#1e293b)} [data-theme="dark"] .adm-kpi.gold{background:linear-gradient(180deg,#2d230f,#1e293b)}
-.adm-kpi-icon{width:42px;height:42px;border-radius:12px;font-size:20px;margin-bottom:10px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.75)}
-.adm-kpi.green .adm-kpi-icon{color:#059669}.adm-kpi.purple .adm-kpi-icon{color:#7c3aed}.adm-kpi.blue .adm-kpi-icon{color:#0284c7}.adm-kpi.gold .adm-kpi-icon{color:#d97706}
-.adm-kpi-number{font-size:1.9rem;font-weight:800;color:var(--adm-text);line-height:1.1}
-.adm-kpi-label{font-size:.82rem;color:var(--adm-muted);margin-top:6px;font-weight:500}
+.adm-kpi-card{display:flex;flex-direction:column;justify-content:space-between;border-radius:16px;padding:18px 20px;color:#fff;position:relative;overflow:hidden;min-height:132px;cursor:pointer;border:none;text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.12);transition:transform .16s ease,box-shadow .16s ease;background:var(--kpi-grad,linear-gradient(135deg,#0284c7,#06b6d4))}
+.adm-kpi-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,23,42,.18)}
+.adm-kpi-card::after{content:'';position:absolute;right:-18px;top:-18px;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.adm-kpi-top{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-bottom:10px;position:relative;z-index:1}
+.adm-kpi-ico{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff}
+.adm-kpi-val{font-size:1.85rem;font-weight:800;line-height:1.1;color:#fff;position:relative;z-index:1}
+.adm-kpi-lbl{font-size:.86rem;font-weight:700;color:rgba(255,255,255,.95);margin-top:4px;position:relative;z-index:1}
+.adm-kpi-sub{font-size:.75rem;color:rgba(255,255,255,.8);margin-top:2px;position:relative;z-index:1}
 
 /* Tables & Cards */
 .adm-table-card{
@@ -294,12 +289,24 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 .adm-tab-content.active{display:block}
 
 /* Collapse / Form Box */
-.adm-units-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.adm-unit-card{display:flex;flex-direction:column;justify-content:center;min-height:118px;padding:18px;border-radius:14px;text-decoration:none;border:1px solid rgba(0,0,0,.04);box-shadow:0 8px 24px rgba(15,23,42,.06);transition:transform .15s ease,box-shadow .15s ease;background:var(--u-bg,#f3f4f6);color:var(--u-fg,#1f2937)}
-.adm-unit-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
-.adm-unit-card .u-num{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
-.adm-unit-card .u-title{font-size:1rem;font-weight:800;line-height:1.35}
-.adm-unit-card .u-top{height:4px;border-radius:99px;background:var(--u-top,rgba(0,0,0,.12));margin-bottom:14px;width:42px}
+.adm-semester-group{background:var(--adm-card-bg);border:1px solid var(--adm-border);border-radius:16px;padding:18px 20px;margin-bottom:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.adm-semester-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.adm-semester-title{margin:0;font-size:1.08rem;font-weight:800;color:var(--adm-text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-semester-title i{color:var(--adm-primary)}
+.adm-semester-level{font-weight:500;color:var(--adm-muted);font-size:.95rem}
+.adm-semester-count{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:#e0f2fe;color:#0369a1}
+.adm-units-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.adm-unit-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;background:var(--adm-card-bg);border:1px solid var(--adm-border);box-shadow:0 6px 18px rgba(15,23,42,.06);transition:transform .16s ease,box-shadow .16s ease;color:var(--adm-text)}
+.adm-unit-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.12)}
+.adm-cr-header{position:relative;padding:16px 16px 26px;background:var(--cr-bg,linear-gradient(135deg,#0f766e,#14b8a6));color:#fff;min-height:106px}
+.adm-cr-num{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.88;margin-bottom:4px}
+.adm-cr-title{font-size:1rem;font-weight:800;line-height:1.3;padding-right:34px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.adm-cr-avatar{position:absolute;right:14px;bottom:-18px;width:38px;height:38px;border-radius:50%;background:var(--cr-badge,#0d9488);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem;border:3px solid var(--adm-card-bg,#fff);box-shadow:0 4px 10px rgba(15,23,42,.16)}
+.adm-cr-body{padding:22px 16px 10px;flex:1}
+.adm-cr-sub{font-size:.82rem;color:var(--adm-muted);font-weight:500}
+.adm-cr-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 12px;border-top:1px solid var(--adm-border);font-size:.78rem;color:var(--adm-muted)}
+.adm-cr-stats{display:flex;align-items:center;gap:10px}
+.adm-cr-stats span{display:inline-flex;align-items:center;gap:4px}
 .adm-collapse-box{
   background:var(--adm-card-bg);border:2px dashed var(--adm-primary);
   border-radius:12px;padding:20px;margin-bottom:22px;box-shadow:0 4px 14px rgba(0,0,0,0.03);
@@ -465,30 +472,47 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-dashboard" class="adm-tab-content active" role="tabpanel" aria-labelledby="tab-btn-dashboard" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-chart-pie" style="color:var(--adm-primary)"></i> Resumen</h2>
+        <h2><i class="fa-solid fa-chart-pie" style="color:var(--adm-primary)"></i> Resumen</h2>
       </div>
     </div>
-    
+
+    <?php
+      $kpisResumen = [
+        ['label' => 'Estudiantes',    'val' => $totalEstudiantes,                         'sub' => 'Alumnos registrados', 'icon' => 'fa-users',          'grad' => 'linear-gradient(135deg,#059669,#10b981)', 'tab' => 'usuarios'],
+        ['label' => 'Administrador', 'val' => $totalAdmins,                              'sub' => 'Acceso total',        'icon' => 'fa-shield-halved',  'grad' => 'linear-gradient(135deg,#6d28d9,#8b5cf6)', 'tab' => 'usuarios'],
+        ['label' => 'Cursos activos', 'val' => $totalCursosActivos . ' / ' . $totalCursos,'sub' => 'En ' . $totalSemestres . ($totalSemestres === 1 ? ' semestre' : ' semestres'), 'icon' => 'fa-book', 'grad' => 'linear-gradient(135deg,#0284c7,#06b6d4)', 'tab' => 'contenido'],
+        ['label' => 'Lecciones',      'val' => $totalLecciones,                           'sub' => 'Videos disponibles',  'icon' => 'fa-video',          'grad' => 'linear-gradient(135deg,#d97706,#f59e0b)', 'tab' => 'contenido'],
+        ['label' => 'Libros',         'val' => $totalLibros,                              'sub' => 'Material PDF',        'icon' => 'fa-book-open',      'grad' => 'linear-gradient(135deg,#0f766e,#14b8a6)', 'tab' => 'contenido'],
+        ['label' => 'Audios',         'val' => $totalAudios,                              'sub' => 'Podcasts y guías',    'icon' => 'fa-headphones',     'grad' => 'linear-gradient(135deg,#4338ca,#6366f1)', 'tab' => 'contenido'],
+        ['label' => 'Ejercicios',     'val' => $totalEjercicios,                          'sub' => 'Prácticas activas',   'icon' => 'fa-pen-to-square',  'grad' => 'linear-gradient(135deg,#0369a1,#3b82f6)', 'tab' => 'contenido'],
+        ['label' => 'Membresías',     'val' => $totalMembresias,                          'sub' => 'Suscripciones',       'icon' => 'fa-credit-card',    'grad' => 'linear-gradient(135deg,#b45309,#eab308)', 'tab' => 'membresias'],
+      ];
+    ?>
     <div class="adm-kpi-grid">
-      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-users-alt"></i></div><div class="adm-kpi-number"><?= $totalEstudiantes ?></div><div class="adm-kpi-label">Estudiantes</div></div>
-      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-shield-check"></i></div><div class="adm-kpi-number"><?= $totalAdmins ?></div><div class="adm-kpi-label">Admins</div></div>
-      <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-book-alt"></i></div><div class="adm-kpi-number"><?= $totalCursosActivos ?> / <?= $totalCursos ?></div><div class="adm-kpi-label">Cursos activos</div></div>
-      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-video-camera-alt"></i></div><div class="adm-kpi-number"><?= $totalLecciones ?></div><div class="adm-kpi-label">Lecciones</div></div>
-      <div class="adm-kpi green"><div class="adm-kpi-icon"><i class="fi fi-sr-book-open-cover"></i></div><div class="adm-kpi-number"><?= $totalLibros ?></div><div class="adm-kpi-label">Libros</div></div>
-      <div class="adm-kpi purple"><div class="adm-kpi-icon"><i class="fi fi-sr-headphones"></i></div><div class="adm-kpi-number"><?= $totalAudios ?></div><div class="adm-kpi-label">Audios</div></div>
-      <div class="adm-kpi blue"><div class="adm-kpi-icon"><i class="fi fi-sr-edit"></i></div><div class="adm-kpi-number"><?= $totalEjercicios ?></div><div class="adm-kpi-label">Ejercicios</div></div>
-      <div class="adm-kpi gold"><div class="adm-kpi-icon"><i class="fi fi-sr-credit-card"></i></div><div class="adm-kpi-number"><?= $totalMembresias ?></div><div class="adm-kpi-label">Membresías</div></div>
+      <?php foreach ($kpisResumen as $kpi): ?>
+        <button type="button" class="adm-kpi-card" style="--kpi-grad:<?= $kpi['grad'] ?>" onclick="showAdminTab('<?= $kpi['tab'] ?>')">
+          <div class="adm-kpi-top">
+            <div class="adm-kpi-ico"><i class="fa-solid <?= $kpi['icon'] ?>"></i></div>
+            <i class="fa-solid fa-arrow-right" style="position:absolute;right:0;top:50%;transform:translateY(-50%);opacity:.7;font-size:.85rem"></i>
+          </div>
+          <div>
+            <div class="adm-kpi-val"><?= htmlspecialchars((string)$kpi['val']) ?></div>
+            <div class="adm-kpi-lbl"><?= htmlspecialchars($kpi['label']) ?></div>
+            <div class="adm-kpi-sub"><?= htmlspecialchars($kpi['sub']) ?></div>
+          </div>
+        </button>
+      <?php endforeach; ?>
     </div>
 
     <div class="adm-table-card">
-      <div class="adm-table-header"><h3><i class="fi fi-sr-bolt" style="color:#f5b800"></i> Accesos rápidos</h3></div>
+      <div class="adm-table-header"><h3><i class="fa-solid fa-bolt" style="color:#f59e0b"></i> Accesos rápidos</h3></div>
       <div style="padding:18px 20px">
         <div class="adm-quick-grid">
-          <a class="adm-quick-btn" onclick="showAdminTab('contenido')"><i class="fi fi-sr-film" style="font-size:20px;color:var(--adm-primary)"></i> Cursos</a>
-          <a class="adm-quick-btn" onclick="showAdminTab('usuarios')"><i class="fi fi-sr-users-alt" style="font-size:20px;color:#0284c7"></i> Usuarios</a>
-          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Alumnos</a>
-          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank"><i class="fi fi-sr-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Avances</a>
-          <a class="adm-quick-btn" onclick="showAdminTab('config')"><i class="fi fi-sr-bullhorn" style="font-size:20px;color:#f59e0b"></i> Aviso global</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('contenido')"><i class="fa-solid fa-film" style="font-size:20px;color:var(--adm-primary)"></i> Cursos</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('usuarios')"><i class="fa-solid fa-users" style="font-size:20px;color:#0284c7"></i> Usuarios</a>
+          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=usuarios" target="_blank"><i class="fa-solid fa-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Alumnos</a>
+          <a class="adm-quick-btn" href="index.php?page=admin/exportar-pdf&tipo=progreso" target="_blank"><i class="fa-solid fa-file-pdf" style="font-size:20px;color:#ef4444"></i> PDF Avances</a>
+          <a class="adm-quick-btn" onclick="showAdminTab('config')"><i class="fa-solid fa-bullhorn" style="font-size:20px;color:#f59e0b"></i> Aviso global</a>
         </div>
       </div>
     </div>
@@ -498,50 +522,164 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   <section id="tab-contenido" class="adm-tab-content" role="tabpanel" aria-labelledby="tab-btn-contenido" tabindex="0">
     <div class="adm-page-header">
       <div>
-        <h2><i class="fi fi-sr-film" style="color:var(--adm-primary)"></i> Cursos</h2>
+        <h2><i class="fa-solid fa-film" style="color:var(--adm-primary)"></i> Cursos</h2>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span class="adm-action-btn" style="pointer-events:none;opacity:.9"><i class="fi fi-sr-calendar"></i> Semestres: <?= (int)$totalSemestres ?></span>
-        <form method="post" action="index.php?page=admin/semestres/agregar" style="display:inline">
-          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
-          <button type="submit" class="adm-action-btn success"><i class="fi fi-sr-plus"></i> Semestre</button>
-        </form>
-        <form method="post" action="index.php?page=admin/semestres/quitar" style="display:inline" onsubmit="return confirm('¿Quitar el último semestre? Solo se permite si no tiene cursos.');">
-          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
-          <button type="submit" class="adm-action-btn danger"><i class="fi fi-sr-minus-small"></i> Quitar semestre</button>
-        </form>
-        <?php if (!empty($showUnitsGrid)): ?>
-          <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo curso</button>
-        <?php else: ?>
-          <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Unidades</a>
-        <?php endif; ?>
-      </div>
+      <?php if (!empty($showUnitsGrid)): ?>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <form method="post" action="index.php?page=admin/semestres/agregar" style="display:inline">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
+            <button type="submit" class="adm-action-btn success" title="Agregar otro semestre">
+              <i class="fa-solid fa-plus"></i> Semestre
+            </button>
+          </form>
+          <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fa-solid fa-plus"></i> Nueva unidad</button>
+        </div>
+      <?php else: ?>
+        <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fa-solid fa-grip"></i> Unidades</a>
+      <?php endif; ?>
     </div>
 
     <div id="box-nuevo-curso" class="adm-collapse-box" style="display:none">
       <form method="post" action="index.php?page=admin/cursos/crear" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
         <div class="adm-form-row" style="margin-bottom:12px">
-          <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" required></div>
-          <div class="adm-form-group"><label>Título</label><input class="adm-input" name="titulo" required></div>
-          <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre"><?php for($ss=1;$ss<=$totalSemestres;$ss++): ?><option value="<?= $ss ?>">Semestre <?= $ss ?></option><?php endfor; ?></select></div>
+          <div class="adm-form-group"><label>Código</label><input class="adm-input" name="codigo" placeholder="Ej: FIN-401" required></div>
+          <div class="adm-form-group"><label>Título de la unidad</label><input class="adm-input" name="titulo" placeholder="Ej: Libertad Financiera" required></div>
+          <div class="adm-form-group"><label>Semestre</label><select class="adm-select" name="semestre">
+            <?php
+              $nivelesOpciones = [1 => 'Nivel Básico', 2 => 'Nivel Intermedio', 3 => 'Nivel Avanzado'];
+              for ($ss = 1; $ss <= $totalSemestres; $ss++):
+                $lblNivel = $nivelesOpciones[$ss] ?? ('Nivel ' . $ss);
+            ?>
+              <option value="<?= $ss ?>">Semestre <?= $ss ?> · <?= htmlspecialchars($lblNivel) ?></option>
+            <?php endfor; ?>
+          </select></div>
         </div>
-        <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2"></textarea></div>
-        <div style="display:flex;gap:10px"><button type="submit" class="adm-action-btn primary">Guardar</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-nuevo-curso')">Cancelar</button></div>
+        <div class="adm-form-row" style="margin-bottom:12px">
+          <div class="adm-form-group"><label>Categoría</label><input class="adm-input" name="categoria" value="General" placeholder="Ej: Finanzas Personales"></div>
+          <div class="adm-form-group"><label>Nivel</label><select class="adm-select" name="nivel">
+            <option value="principiante">Principiante</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select></div>
+          <div class="adm-form-group"><label>Duración (horas)</label><input class="adm-input" type="number" step="0.5" min="0.5" name="duracion_horas" value="2.0"></div>
+          <div class="adm-form-group"><label>N° Unidad / Orden</label><input class="adm-input" type="number" min="1" name="orden" value="<?= count($cursos) + 1 ?>"></div>
+        </div>
+        <div class="adm-form-group"><label>Descripción</label><textarea class="adm-input" name="descripcion" rows="2" placeholder="Describe qué aprenderá el alumno en esta unidad..."></textarea></div>
+        <div class="adm-form-row" style="margin-bottom:12px;align-items:center">
+          <div class="adm-form-group" style="margin-bottom:0"><label>Imagen de portada (opcional)</label><input class="adm-input" type="file" name="imagen" accept=".jpg,.jpeg,.png,.webp"></div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;cursor:pointer;margin-top:18px">
+            <input type="checkbox" name="activo" value="1" checked> Unidad activa y visible para alumnos
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" class="adm-action-btn primary"><i class="fa-solid fa-floppy-disk"></i> Guardar y agregar contenido</button><button type="button" class="adm-action-btn" onclick="toggleElem('box-nuevo-curso')">Cancelar</button></div>
       </form>
     </div>
 
     <?php if (!empty($showUnitsGrid)): ?>
-      <?php $palette=[['#E8F1FF','#1E3A8A','#93C5FD'],['#EAF7F1','#14532D','#86EFAC'],['#FFF3E8','#9A3412','#FDBA74'],['#F3E8FF','#6B21A8','#D8B4FE'],['#FEECEC','#991B1B','#FCA5A5'],['#EAF7FB','#155E75','#67E8F9'],['#FFF9DB','#854D0E','#FDE68A'],['#F1F5F9','#334155','#CBD5E1']]; ?>
-      <div class="adm-units-grid">
-        <?php foreach ($cursos as $i => $cur): $pc=$palette[$i % count($palette)]; ?>
-          <a class="adm-unit-card" href="index.php?page=admin&tab=contenido&curso_id=<?= (int)$cur['id'] ?>" style="--u-bg:<?= $pc[0] ?>;--u-fg:<?= $pc[1] ?>;--u-top:<?= $pc[2] ?>">
-            <div class="u-top"></div>
-            <div class="u-num">Unidad <?= $i+1 ?></div>
-            <div class="u-title"><?= htmlspecialchars($cur['titulo']) ?></div>
-          </a>
-        <?php endforeach; ?>
-      </div>
+      <?php
+        $crThemes = [
+          ['linear-gradient(135deg,#0f766e,#14b8a6)', '#0d9488', 'fa-brain'],
+          ['linear-gradient(135deg,#047857,#10b981)', '#059669', 'fa-wallet'],
+          ['linear-gradient(135deg,#1d4ed8,#3b82f6)', '#2563eb', 'fa-sack-dollar'],
+          ['linear-gradient(135deg,#6d28d9,#8b5cf6)', '#7c3aed', 'fa-credit-card'],
+          ['linear-gradient(135deg,#b91c1c,#ef4444)', '#dc2626', 'fa-chart-line'],
+          ['linear-gradient(135deg,#0369a1,#0ea5e9)', '#0284c7', 'fa-shield-halved'],
+          ['linear-gradient(135deg,#b45309,#f59e0b)', '#d97706', 'fa-lightbulb'],
+          ['linear-gradient(135deg,#334155,#64748b)', '#475569', 'fa-file-invoice-dollar'],
+          ['linear-gradient(135deg,#0f766e,#2dd4bf)', '#0d9488', 'fa-building'],
+          ['linear-gradient(135deg,#4338ca,#6366f1)', '#4f46e5', 'fa-crown'],
+          ['linear-gradient(135deg,#be185d,#ec4899)', '#db2777', 'fa-gem'],
+          ['linear-gradient(135deg,#15803d,#22c55e)', '#16a34a', 'fa-landmark'],
+        ];
+        $semestresBase = [
+          1 => ['nivel' => 'Nivel Básico', 'icono' => 'fa-seedling'],
+          2 => ['nivel' => 'Nivel Intermedio', 'icono' => 'fa-chart-line'],
+          3 => ['nivel' => 'Nivel Avanzado', 'icono' => 'fa-crown'],
+        ];
+        $maxSemestre = $totalSemestres;
+        $cursosPorSemestre = [];
+        foreach ($cursos as $cur) {
+          $sem = max(1, (int)($cur['semestre'] ?? 1));
+          if ($sem > $maxSemestre) { $maxSemestre = $sem; }
+          $cursosPorSemestre[$sem][] = $cur;
+        }
+        $semestresMeta = [];
+        for ($semIdx = 1; $semIdx <= $maxSemestre; $semIdx++) {
+          if (!isset($cursosPorSemestre[$semIdx])) { $cursosPorSemestre[$semIdx] = []; }
+          $base = $semestresBase[$semIdx] ?? ['nivel' => 'Nivel ' . $semIdx, 'icono' => 'fa-graduation-cap'];
+          $semestresMeta[$semIdx] = [
+            'titulo' => 'Semestre ' . $semIdx,
+            'nivel'  => $base['nivel'],
+            'icono'  => $base['icono'],
+          ];
+        }
+      ?>
+      <?php foreach ($semestresMeta as $semNum => $sMeta):
+        $listaCursos = $cursosPorSemestre[$semNum];
+        $puedeQuitarSem = ($maxSemestre > 1);
+      ?>
+        <div class="adm-semester-group" data-semester="<?= $semNum ?>">
+          <div class="adm-semester-header">
+            <h3 class="adm-semester-title">
+              <i class="fa-solid <?= $sMeta['icono'] ?>"></i>
+              <span><?= $sMeta['titulo'] ?></span>
+              <span class="adm-semester-level">· <?= $sMeta['nivel'] ?></span>
+            </h3>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span class="adm-semester-count">
+                <?= count($listaCursos) ?> <?= count($listaCursos) === 1 ? 'unidad' : 'unidades' ?>
+              </span>
+              <button type="button" class="adm-action-btn" style="padding:6px 10px" onclick="openNewCourseForSemester(<?= $semNum ?>, <?= count($listaCursos) ?>)" title="Agregar unidad al <?= htmlspecialchars($sMeta['titulo']) ?>" aria-label="Agregar unidad al <?= htmlspecialchars($sMeta['titulo']) ?>">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <?php if ($puedeQuitarSem): ?>
+                <button type="button" class="adm-action-btn danger" style="padding:6px 10px" onclick="abrirModalQuitarSemestre(<?= $semNum ?>, '<?= htmlspecialchars($sMeta['titulo'], ENT_QUOTES) ?>', <?= count($listaCursos) ?>)" title="Quitar <?= htmlspecialchars($sMeta['titulo']) ?>" aria-label="Quitar <?= htmlspecialchars($sMeta['titulo']) ?>">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              <?php endif; ?>
+            </div>
+          </div>
+          <?php if (empty($listaCursos)): ?>
+            <div class="adm-empty" style="padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left">
+              <span>No hay unidades registradas en el <?= htmlspecialchars($sMeta['titulo']) ?>. Crea una unidad para agregarle videos, libros, audios y ejercicios.</span>
+              <button type="button" class="adm-action-btn primary" onclick="openNewCourseForSemester(<?= $semNum ?>, 0)">
+                <i class="fa-solid fa-plus"></i> Agregar unidad al <?= htmlspecialchars($sMeta['titulo']) ?>
+              </button>
+            </div>
+          <?php else: ?>
+            <div class="adm-units-grid">
+              <?php foreach ($listaCursos as $pos => $cur):
+                $uNum = (int)($cur['orden'] ?: (($semNum - 1) * 4 + $pos + 1));
+                $th = $crThemes[($uNum - 1) % count($crThemes)];
+                $tituloLimpio = preg_replace('/^Unidad\s+\d+\s*:\s*/iu', '', (string)$cur['titulo']);
+              ?>
+                <a class="adm-unit-card" href="index.php?page=admin&tab=contenido&curso_id=<?= (int)$cur['id'] ?>">
+                  <div class="adm-cr-header" style="--cr-bg:<?= $th[0] ?>">
+                    <div class="adm-cr-num">Unidad <?= $uNum ?></div>
+                    <div class="adm-cr-title"><?= htmlspecialchars($tituloLimpio) ?></div>
+                    <div class="adm-cr-avatar" style="--cr-badge:<?= $th[1] ?>">
+                      <i class="fa-solid <?= $th[2] ?>"></i>
+                    </div>
+                  </div>
+                  <div class="adm-cr-body">
+                    <div class="adm-cr-sub"><?= htmlspecialchars($sMeta['titulo']) ?> · <?= htmlspecialchars($sMeta['nivel']) ?></div>
+                  </div>
+                  <div class="adm-cr-footer">
+                    <div class="adm-cr-stats">
+                      <span title="Lecciones"><i class="fa-solid fa-video"></i> <?= (int)($cur['total_lecciones'] ?? 0) ?></span>
+                      <span title="Libros"><i class="fa-solid fa-book-open"></i> <?= (int)($cur['total_libros'] ?? 0) ?></span>
+                      <span title="Audios"><i class="fa-solid fa-headphones"></i> <?= (int)($cur['total_audios'] ?? 0) ?></span>
+                      <span title="Ejercicios"><i class="fa-solid fa-pen-to-square"></i> <?= (int)($cur['total_ejercicios'] ?? 0) ?></span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </div>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+      <?php endforeach; ?>
     <?php elseif ($selectedCurso): ?>
       <div class="adm-course-card">
         <div style="flex:1">
@@ -1700,7 +1838,74 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
   </section>
 </main>
 
+<div id="modalQuitarSemestre" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px">
+  <div style="background:var(--adm-card-bg,#fff);color:var(--adm-text,#0f172a);border:1px solid var(--adm-border,#e2e8f0);border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(15,23,42,.25)">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:42px;height:42px;border-radius:12px;background:rgba(239,68,68,.12);color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h3 id="modalQuitarSemestreTitulo" style="margin:0;font-size:1.08rem;font-weight:800">Quitar semestre</h3>
+        <p style="margin:2px 0 0;font-size:.82rem;color:var(--adm-muted,#64748b)">Esta acción no se puede deshacer</p>
+      </div>
+    </div>
+    <p id="modalQuitarSemestreMensaje" style="margin:0 0 20px;font-size:.92rem;line-height:1.5;color:var(--adm-text,#334155)"></p>
+    <form method="post" action="index.php?page=admin/semestres/quitar" style="display:flex;justify-content:flex-end;gap:10px">
+      <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
+      <input type="hidden" name="semestre" id="modalQuitarSemestreInput" value="">
+      <button type="button" class="adm-action-btn" onclick="cerrarModalQuitarSemestre()">Cancelar</button>
+      <button type="submit" class="adm-action-btn danger"><i class="fa-solid fa-trash"></i> Sí, quitar semestre</button>
+    </form>
+  </div>
+</div>
+
 <script>
+function openNewCourseForSemester(semNum, cantActual){
+  var box = document.getElementById('box-nuevo-curso');
+  if(!box) return;
+  box.style.display = 'block';
+  var selSem = box.querySelector('select[name="semestre"]');
+  if(selSem){ selSem.value = String(semNum); }
+  var selNivel = box.querySelector('select[name="nivel"]');
+  if(selNivel){
+    selNivel.value = semNum === 1 ? 'principiante' : (semNum === 2 ? 'intermedio' : 'avanzado');
+  }
+  var ordenInput = box.querySelector('input[name="orden"]');
+  if(ordenInput){
+    ordenInput.value = String((semNum - 1) * 4 + (cantActual || 0) + 1);
+  }
+  var codigoInput = box.querySelector('input[name="codigo"]');
+  if(codigoInput && !codigoInput.value){
+    codigoInput.placeholder = 'Ej: FIN-' + semNum + '0' + ((cantActual || 0) + 1);
+  }
+  if(codigoInput){ try{ codigoInput.focus(); }catch(e){} }
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function abrirModalQuitarSemestre(semNum, titulo, cantCursos){
+  var modal = document.getElementById('modalQuitarSemestre');
+  var input = document.getElementById('modalQuitarSemestreInput');
+  var titleEl = document.getElementById('modalQuitarSemestreTitulo');
+  var msgEl = document.getElementById('modalQuitarSemestreMensaje');
+  if(!modal || !input || !titleEl || !msgEl) return;
+  input.value = String(semNum);
+  titleEl.textContent = 'Quitar ' + titulo;
+  if(cantCursos > 0){
+    msgEl.textContent = 'El ' + titulo + ' tiene ' + cantCursos + (cantCursos === 1 ? ' unidad' : ' unidades') + '. Si lo quitas, también se eliminarán sus unidades y contenidos.';
+  } else {
+    msgEl.textContent = '¿Seguro que deseas quitar el ' + titulo + '?';
+  }
+  modal.style.display = 'flex';
+}
+
+function cerrarModalQuitarSemestre(){
+  var modal = document.getElementById('modalQuitarSemestre');
+  if(modal){ modal.style.display = 'none'; }
+}
+
+document.getElementById('modalQuitarSemestre')?.addEventListener('click', function(e){
+  if(e.target === this){ cerrarModalQuitarSemestre(); }
+});
 /* Control de Pestañas Principales con actualización de URL */
 function showAdminTab(tabName){
   document.querySelectorAll('.adm-tab-content').forEach(function(el){

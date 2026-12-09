@@ -77,7 +77,7 @@ class AdminController extends Controller {
             'bodyClass' => 'admin-page',
             'user'      => Session::user(),
             'stats'     => [
-                'usuarios'       => count($usuarios),
+                'usuarios'       => $this->userModel->countAll(),
                 'admins'         => $this->userModel->countByRole('admin'),
                 'cursos'         => count($cursos),
                 'cursos_activos' => count(array_filter($cursos, fn($c) => (int)$c['activo'] === 1)),
@@ -103,7 +103,7 @@ class AdminController extends Controller {
             'logins'          => $this->userModel->getRecentLogins(15),
             'cambios'         => $this->userModel->getRecentProfileChanges(15),
             'config'          => ($config = $this->settingsModel->getAll()),
-            'totalSemestres'  => max(1, (int)($config['total_semestres'] ?? 3)),
+            'totalSemestres'  => max(1, (int)($config['total_semestres'] ?? 3), $this->courseModel->getMaxSemester()),
             'flash'           => $this->flashMessage(),
         ], 'main');
     }
@@ -362,9 +362,18 @@ class AdminController extends Controller {
         $total = max($total, $maxDb);
         if ($total <= 1) { $this->redirectTo('admin', ['error' => 'semestre_minimo', 'tab' => 'contenido']); }
 
-        $cursosEnUltimo = $this->courseModel->countCoursesBySemester($total);
-        if ($cursosEnUltimo > 0) {
+        $semestre = isset($data['semestre']) ? (int)$data['semestre'] : $total;
+        if ($semestre < 1 || $semestre > $total) {
+            $semestre = $total;
+        }
+
+        $cursosEnSemestre = $this->courseModel->countCoursesBySemester($semestre);
+        if ($cursosEnSemestre > 0) {
             $this->redirectTo('admin', ['error' => 'semestre_no_vacio', 'tab' => 'contenido']);
+        }
+
+        if ($semestre < $total) {
+            $this->courseModel->shiftSemestersAfter($semestre);
         }
 
         $ok = $this->settingsModel->setMany(['total_semestres' => (string)($total - 1)]);

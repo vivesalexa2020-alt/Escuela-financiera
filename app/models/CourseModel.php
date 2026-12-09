@@ -29,6 +29,16 @@ class CourseModel extends Model {
         return (int)$stmt->fetchColumn();
     }
 
+    public function shiftSemestersAfter(int $semestre): bool {
+        $stmt = $this->db->prepare("UPDATE cursos SET semestre = semestre - 1 WHERE semestre > ?");
+        return $stmt->execute([$semestre]);
+    }
+
+    public function deleteCoursesBySemester(int $semestre): bool {
+        $stmt = $this->db->prepare("DELETE FROM cursos WHERE semestre = ?");
+        return $stmt->execute([$semestre]);
+    }
+
     public function findByIdAdmin(int $id): ?array {
         $stmt = $this->db->prepare("SELECT * FROM cursos WHERE id = ?");
         $stmt->execute([$id]);

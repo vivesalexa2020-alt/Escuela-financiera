@@ -838,6 +838,7 @@ function getCurrentUser() {
 }
 
 async function logout() {
+  if (!confirm('¿Estás seguro de que deseas cerrar tu sesión?')) return;
   try {
     await fetch(API_BASE + '/index.php?endpoint=logout', {
       method: 'POST',
