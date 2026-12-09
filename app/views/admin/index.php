@@ -200,15 +200,18 @@ $totalSemestres  = max(1, (int)($totalSemestres ?? ($config['total_semestres'] ?
 .adm-flash-close:hover{opacity:1}
 
 /* KPI Cards */
-.adm-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
-.adm-kpi-card{display:flex;flex-direction:column;justify-content:space-between;border-radius:16px;padding:18px 20px;color:#fff;position:relative;overflow:hidden;min-height:132px;cursor:pointer;border:none;text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.12);transition:transform .16s ease,box-shadow .16s ease;background:var(--kpi-grad,linear-gradient(135deg,#0284c7,#06b6d4))}
-.adm-kpi-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(15,23,42,.18)}
-.adm-kpi-card::after{content:'';position:absolute;right:-18px;top:-18px;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
-.adm-kpi-top{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-bottom:10px;position:relative;z-index:1}
-.adm-kpi-ico{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff}
-.adm-kpi-val{font-size:1.85rem;font-weight:800;line-height:1.1;color:#fff;position:relative;z-index:1}
-.adm-kpi-lbl{font-size:.86rem;font-weight:700;color:rgba(255,255,255,.95);margin-top:4px;position:relative;z-index:1}
-.adm-kpi-sub{font-size:.75rem;color:rgba(255,255,255,.8);margin-top:2px;position:relative;z-index:1}
+.adm-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.adm-kpi-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:20px;padding:26px 18px 22px;color:var(--adm-text);position:relative;overflow:hidden;min-height:168px;cursor:pointer;border:1px solid var(--adm-border);text-align:center;background:var(--adm-card-bg);box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 26px rgba(15,23,42,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.adm-kpi-card::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--kpi-grad);opacity:.95}
+.adm-kpi-card::after{content:'';position:absolute;right:-26px;top:-26px;width:104px;height:104px;border-radius:50%;background:var(--kpi-grad);opacity:.08;pointer-events:none}
+.adm-kpi-card:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(15,23,42,.06),0 18px 36px rgba(15,23,42,.14);border-color:transparent}
+.adm-kpi-top{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px;position:relative;z-index:1}
+.adm-kpi-ico{width:74px;height:74px;border-radius:22px;background:var(--kpi-grad);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;box-shadow:0 10px 20px rgba(15,23,42,.18)}
+.adm-kpi-val{font-size:2.1rem;font-weight:800;line-height:1.05;color:var(--adm-text);position:relative;z-index:1;letter-spacing:-.02em}
+.adm-kpi-lbl{font-size:.95rem;font-weight:700;color:var(--adm-text);margin-top:2px;position:relative;z-index:1}
+.adm-kpi-sub{font-size:.78rem;color:var(--adm-muted);margin-top:2px;position:relative;z-index:1}
+@media(max-width:1100px){.adm-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.adm-kpi-grid{grid-template-columns:1fr}}
 
 /* Tables & Cards */
 .adm-table-card{
@@ -493,7 +496,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
         <button type="button" class="adm-kpi-card" style="--kpi-grad:<?= $kpi['grad'] ?>" onclick="showAdminTab('<?= $kpi['tab'] ?>')">
           <div class="adm-kpi-top">
             <div class="adm-kpi-ico"><i class="fa-solid <?= $kpi['icon'] ?>"></i></div>
-            <i class="fa-solid fa-arrow-right" style="position:absolute;right:0;top:50%;transform:translateY(-50%);opacity:.7;font-size:.85rem"></i>
+            <i class="fa-solid fa-arrow-right" style="position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--adm-muted);opacity:.6;font-size:.8rem"></i>
           </div>
           <div>
             <div class="adm-kpi-val"><?= htmlspecialchars((string)$kpi['val']) ?></div>
