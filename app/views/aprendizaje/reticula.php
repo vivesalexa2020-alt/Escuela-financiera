@@ -1,6 +1,6 @@
 <?php
 /**
- * Vista: Retícula Académica
+ * Vista: RetÃ­cula AcadÃ©mica
  * Contenido migrado desde reticula.html (legacy/html).
  * Variables: $pageTitle, $pageCss, $bodyClass, $user
  */
@@ -131,10 +131,9 @@
       <path d="M199,130 l1,14 M204,130 l0,14 M209,130 l-1,14" stroke="#fabb15" stroke-width="4" stroke-linecap="round"/>
     </g>
   </svg>
-        <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-map" style="margin-right:6px;"></i> Mapa de Aprendizaje</span>
       </div>
       <h1>Tu <span>Retícula Académica</span></h1>
-      <p>Programa formativo de <strong>18 meses</strong> dividido en 3 niveles de 6 meses: <strong>Básico, Intermedio y Avanzado</strong>. Tu <strong>Primer Mes del Nivel 1 es de prueba y 100% GRATIS</strong>. Haz clic en cada materia para ver su temario e inscribirte.</p>
+      <p>3 niveles: <strong>Básico, Intermedio y Avanzado</strong>. Primer mes gratis.</p>
     </div>
   </section>
 
@@ -173,7 +172,6 @@
       </p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
         <button class="btn-cta-yellow" onclick="openLoginModal()" style="padding: 10px 22px;">Iniciar sesión</button>
-        <button class="btn-cta-outline" onclick="openSignupModal()" style="padding: 10px 22px; color: var(--text-dark); border-color: var(--btn-green);">Crear cuenta gratis</button>
       </div>
     </div>
   
@@ -183,9 +181,8 @@
       <section class="reticula-section" id="reticula">
         <div class="reticula-head">
           <div>
-            <span class="reticula-badge"><i class="fi fi-rr-map" style="margin-right:6px;"></i> Mapa de Aprendizaje</span>
-            <h3>Tu Retícula Académica (18 Meses · 3 Niveles)</h3>
-            <p>Carrera completa de <strong>18 meses</strong> en 3 niveles de 6 meses (<strong>Básico, Intermedio y Avanzado</strong>). Cursa tu <strong>Primer Mes del Nivel 1 de prueba 100% GRATIS</strong> y avanza a tu ritmo hacia tu libertad financiera.</p>
+            <h3>Plan de Estudios (3 Niveles)</h3>
+            <p>Selecciona una materia para ver su temario.</p>
           </div>
           <div class="reticula-resumen" id="reticulaResumen">
             <!-- Se llena con JavaScript -->
@@ -533,9 +530,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

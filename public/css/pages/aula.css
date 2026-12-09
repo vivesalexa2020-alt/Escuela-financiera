@@ -1588,3 +1588,48 @@
       align-items: center;
       margin-top: 14px;
     }
+
+
+/* Selector de unidad individual en el Aula Virtual */
+.aula-unit-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aula-unit-select {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: var(--blanco);
+  color: var(--gris-oscuro);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 340px;
+}
+
+.aula-unit-select:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 3px rgba(0, 112, 60, 0.15);
+}
+
+.aula-unit-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: var(--verde-principal);
+  border: 1px solid #a7f3d0;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+
+.aula-unit-nav-btn:hover {
+  background: #d1fae5;
+}
