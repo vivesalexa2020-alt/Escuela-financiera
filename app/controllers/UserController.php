@@ -127,13 +127,13 @@ class UserController extends Controller {
             }
 
             $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
-            $this->userModel->softDelete($userId, $ip);
+            $this->userModel->hardDelete($userId, $ip);
 
             Session::destroy();
 
             $this->jsonResponse([
                 'success' => true,
-                'message' => 'Cuenta eliminada. Se mantendrán los datos por 30 días por seguridad.'
+                'message' => 'Cuenta eliminada permanentemente.'
             ]);
         } catch (\Exception $e) {
             Logger::error('Error al eliminar cuenta', ['error' => $e->getMessage()]);
