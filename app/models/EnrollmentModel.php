@@ -46,6 +46,7 @@ class EnrollmentModel extends Model {
             FROM inscripciones i
             INNER JOIN usuarios u ON u.id = i.usuario_id
             WHERE u.eliminado_en IS NULL
+              AND u.rol <> 'admin'
             ORDER BY i.fecha_inscripcion DESC, i.id DESC
         ");
         return $stmt->fetchAll();

@@ -1082,7 +1082,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
         <table class="adm-table">
           <thead>
             <tr>
-              <th style="width:60px">ID</th>
+              <th style="width:60px">#</th>
               <th>Usuario</th>
               <th>Email</th>
               <th>Rol</th>
@@ -1095,13 +1095,14 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
           <tbody id="usersTableBody">
             <?php if (empty($usuarios)): ?>
               <tr><td colspan="8" class="adm-empty">No hay usuarios registrados en el sistema.</td></tr>
-            <?php else: foreach ($usuarios as $u): 
+            <?php else: $numUsuario = 0; foreach ($usuarios as $u): 
+              $numUsuario++;
               $ini = strtoupper(mb_substr($u['nombre'],0,1)); 
               $isAdmin = $u['rol'] === 'admin'; 
               $isSelf = (int)$u['id'] === (int)($user['id'] ?? 0); 
             ?>
               <tr class="user-row" data-nombre="<?= htmlspecialchars(strtolower($u['nombre'])) ?>" data-email="<?= htmlspecialchars(strtolower($u['email'])) ?>" data-rol="<?= htmlspecialchars($u['rol']) ?>">
-                <td style="font-weight:700;color:var(--adm-muted)">#<?= (int)$u['id'] ?></td>
+                <td style="font-weight:700;color:var(--adm-muted)"><?= $numUsuario ?></td>
                 <td>
                   <div class="adm-user-cell">
                     <div class="adm-user-avatar <?= $isAdmin ? 'is-admin' : '' ?>"><?= $ini ?></div>

@@ -57,6 +57,7 @@ class ProgressModel extends Model {
             INNER JOIN usuarios u ON u.id = p.usuario_id
             INNER JOIN cursos c ON c.id = p.curso_id
             WHERE u.eliminado_en IS NULL
+              AND u.rol <> 'admin'
             ORDER BY p.fecha_actualizacion DESC, p.id DESC
         ");
         return $stmt->fetchAll();
