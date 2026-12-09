@@ -251,7 +251,7 @@ class AdminController extends Controller {
         if (!$target) { $this->redirectTo('admin', ['error' => 'datos', 'tab' => 'usuarios']); }
         if ($target['rol'] === 'admin' && $this->userModel->countByRole('admin') <= 1) { $this->redirectTo('admin', ['error' => 'ultimo_admin', 'tab' => 'usuarios']); }
         $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
-        if ($this->userModel->softDelete($id, $ip)) { $this->redirectTo('admin', ['ok' => 1, 'tab' => 'usuarios']); }
+        if ($this->userModel->hardDelete($id, $ip)) { $this->redirectTo('admin', ['ok' => 1, 'tab' => 'usuarios']); }
         $this->redirectTo('admin', ['error' => 'db', 'tab' => 'usuarios']);
     }
 

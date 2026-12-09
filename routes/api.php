@@ -41,5 +41,9 @@ return static function (Router $router): void {
         // ── Membresía ─────────────────────────────────────────
         $r->get('/membresia',  'MembershipController@index');
         $r->post('/membresia', 'MembershipController@registrarPago');
+
+        // ── Datos del estudiante (metas, retos, deudas) ───────
+        $r->get('/datos',  'DatosController@index');
+        $r->post('/datos', 'DatosController@store');
     });
 };

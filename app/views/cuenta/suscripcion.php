@@ -361,9 +361,9 @@ $requiereLogin = $esCheckout && empty($user);
     function copyClabe() {
       const clabe = document.getElementById('clabeVal').innerText.replace(/\s+/g, '');
       navigator.clipboard.writeText(clabe).then(() => {
-        alert("¡CLABE copiada al portapapeles! Ya puedes pegarla en la app de tu banco.");
+        mostrarMensaje("¡CLABE copiada al portapapeles! Ya puedes pegarla en la app de tu banco.");
       }).catch(() => {
-        alert("CLABE: " + clabe);
+        mostrarMensaje("CLABE: " + clabe);
       });
     }
 

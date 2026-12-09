@@ -167,7 +167,8 @@ class PageController extends Controller {
                     $membershipModel = new \App\Models\MembershipModel();
                     $mem = $membershipModel->getByUser($userId);
                     $tipoMem = strtolower(trim((string)($mem['tipo_membresia'] ?? '')));
-                    $tieneMembresia = !empty($mem['activa']) && in_array($tipoMem, ['pro', 'premium'], true);
+                    $vigenteMem = empty($mem['fecha_vencimiento']) || strtotime((string)$mem['fecha_vencimiento']) >= time();
+                    $tieneMembresia = !empty($mem['activa']) && $vigenteMem && in_array($tipoMem, ['pro', 'premium'], true);
                 } catch (\Throwable $e) {
                     Logger::warning('Error consultando membresía en renderPage', ['error' => $e->getMessage()]);
                 }

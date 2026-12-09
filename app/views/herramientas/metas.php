@@ -512,6 +512,7 @@
 
         function guardarMetas() {
           localStorage.setItem(METAS_STORAGE_KEY, JSON.stringify(misMetas));
+          sincronizarDatosEstudiante();
         }
 
         function renderMetasCards() {
@@ -813,6 +814,7 @@
         function toggleReto(id) {
           estadosRetos[id] = !estadosRetos[id];
           localStorage.setItem(RETOS_STORAGE_KEY, JSON.stringify(estadosRetos));
+          sincronizarDatosEstudiante();
           renderRetos();
         }
 
@@ -856,12 +858,14 @@
           if (!id) return;
           if (retosEliminados.indexOf(id) === -1) retosEliminados.push(id);
           localStorage.setItem(RETOS_ELIMINADOS_KEY, JSON.stringify(retosEliminados));
+          sincronizarDatosEstudiante();
           renderRetos();
         }
 
         function restaurarRetos() {
           retosEliminados = [];
           localStorage.removeItem(RETOS_ELIMINADOS_KEY);
+          sincronizarDatosEstudiante();
           renderRetos();
         }
 
@@ -880,6 +884,7 @@
 
         function guardarDeudasBola() {
           try { localStorage.setItem(DEUDAS_BOLA_STORAGE_KEY, JSON.stringify(misDeudas)); } catch(e) {}
+          sincronizarDatosEstudiante();
         }
 
         function cargarDeudasBola() {
@@ -999,12 +1004,73 @@
             '</div>';
         }
 
+        // --- SINCRONIZACIÓN CON EL SERVIDOR (metas, retos y deudas por usuario) ---
+        let datosSyncTimer = null;
+
+        function sincronizarDatosEstudiante() {
+          clearTimeout(datosSyncTimer);
+          datosSyncTimer = setTimeout(function() {
+            fetch('index.php?endpoint=datos', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                metas: misMetas,
+                retos: estadosRetos,
+                retos_eliminados: retosEliminados,
+                deudas: misDeudas
+              })
+            }).catch(function() {});
+          }, 600);
+        }
+
+        async function cargarDatosDesdeServidor() {
+          try {
+            const res = await fetch('index.php?endpoint=datos', { credentials: 'include' });
+            const data = await res.json();
+            if (!data || !data.success || !data.datos) {
+              sincronizarDatosEstudiante();
+              return;
+            }
+            const d = data.datos;
+            let aplico = false;
+            if (Array.isArray(d.metas)) {
+              misMetas = d.metas;
+              localStorage.setItem(METAS_STORAGE_KEY, JSON.stringify(misMetas));
+              aplico = true;
+            }
+            if (d.retos && typeof d.retos === 'object' && !Array.isArray(d.retos)) {
+              estadosRetos = d.retos;
+              localStorage.setItem(RETOS_STORAGE_KEY, JSON.stringify(estadosRetos));
+              aplico = true;
+            }
+            if (Array.isArray(d.retos_eliminados)) {
+              retosEliminados = d.retos_eliminados;
+              localStorage.setItem(RETOS_ELIMINADOS_KEY, JSON.stringify(retosEliminados));
+              aplico = true;
+            }
+            if (Array.isArray(d.deudas)) {
+              misDeudas = d.deudas;
+              try { localStorage.setItem(DEUDAS_BOLA_STORAGE_KEY, JSON.stringify(misDeudas)); } catch(e) {}
+              aplico = true;
+            }
+            if (aplico) {
+              renderMetasCards();
+              renderRetos();
+              renderTablaDeudas();
+            }
+          } catch(e) {
+            sincronizarDatosEstudiante();
+          }
+        }
+
         // --- INICIALIZAR TODO AL CARGAR EL DOM ---
         document.addEventListener('DOMContentLoaded', function() {
           cargarMetasIniciales();
           cargarRetos();
           cargarDeudasBola();
           renderTablaDeudas();
+          cargarDatosDesdeServidor();
         });
       </script>
     </div>

@@ -648,7 +648,7 @@ const signupConfirmErr = document.getElementById('signupConfirmErr');
 function openSignupModal() {
   const settings = (typeof PUBLIC_SETTINGS !== 'undefined' && PUBLIC_SETTINGS) ? PUBLIC_SETTINGS : {};
   if (settings.permitir_registro === false || settings.permitir_registro === '0') {
-    alert('El registro de nuevas cuentas está deshabilitado temporalmente.');
+    mostrarMensaje('El registro de nuevas cuentas está deshabilitado temporalmente.');
     return;
   }
   closeLoginModal();
@@ -915,11 +915,13 @@ async function syncMembresiaDesdeAPI() {
       const email = (user && user.email) ? String(user.email).toLowerCase() : 'invitado';
       const key = MEMBRESIA_KEY + email;
       const tipoLower = String(data.membresia.tipo_membresia || '').toLowerCase();
-      const activa = !!data.membresia.activa && (tipoLower === 'pro' || tipoLower === 'premium');
+      const vigenteSync = !data.membresia.fecha_vencimiento || (new Date(data.membresia.fecha_vencimiento) > new Date());
+      const activa = !!data.membresia.activa && vigenteSync && (tipoLower === 'pro' || tipoLower === 'premium');
       localStorage.setItem(key, JSON.stringify({
         activa: activa,
         tipo: tipoLower,
-        fecha: data.membresia.fecha_inicio
+        fecha: data.membresia.fecha_inicio,
+        vencimiento: data.membresia.fecha_vencimiento || null
       }));
       if (user && user.email && Array.isArray(data.unidades_pagadas)) {
         localStorage.setItem(RETICULA_PAGADAS_KEY + email, JSON.stringify(data.unidades_pagadas));
@@ -1316,9 +1318,9 @@ function initGastosHormiga() {
 
   const clearBtn = document.getElementById('hormigaClearBtn');
   if (clearBtn) {
-    clearBtn.addEventListener('click', function () {
+    clearBtn.addEventListener('click', async function () {
       if (getGastosHormiga().length === 0) return;
-      if (!confirm('¿Vaciar todo el registro de gastos hormiga?')) return;
+      if (!(await mostrarConfirmacion('¿Vaciar todo el registro de gastos hormiga?'))) return;
       saveGastosHormiga([]);
       renderGastosHormiga();
     });
@@ -1886,7 +1888,7 @@ function materiaEstaCompletada(m) {
 }
 
 async function resetInscripciones() {
-  if (!confirm('¿Quitar todas las materias inscritas de tu retícula? Esta acción no se puede deshacer.')) return;
+  if (!(await mostrarConfirmacion('¿Quitar todas las materias inscritas de tu retícula? Esta acción no se puede deshacer.'))) return;
 
   const state = getReticulaState();
   // Eliminar en servidor cada materia inscrita
@@ -1907,7 +1909,7 @@ async function resetInscripciones() {
   saveReticulaState({ inscritas: [] });
   closeReticulaModal();
   renderReticula();
-  alert('Tus inscripciones fueron eliminadas. Ya puedes inscribirte de nuevo desde el Nivel 1.');
+  await mostrarMensaje('Tus inscripciones fueron eliminadas. Ya puedes inscribirte de nuevo desde el Nivel 1.');
 }
 
 function getMateriaPorId(id) {
@@ -1946,7 +1948,8 @@ function getMembresia() {
     const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : null;
     const tipoGuardado = String((parsed && parsed.tipo) || '').toLowerCase();
-    if (parsed && parsed.activa === true && (tipoGuardado === 'pro' || tipoGuardado === 'premium')) return parsed;
+    const vigenteGuardada = !parsed.vencimiento || (new Date(parsed.vencimiento) > new Date());
+    if (parsed && parsed.activa === true && vigenteGuardada && (tipoGuardado === 'pro' || tipoGuardado === 'premium')) return parsed;
   } catch (e) {}
 
   return { activa: false };
@@ -1962,8 +1965,10 @@ function activarMembresia(metodo) {
   try {
     localStorage.setItem(getMembresiaStorageKey(), JSON.stringify({
       activa: true,
+      tipo: 'pro',
       metodo: metodo || 'spei',
-      fecha: Date.now()
+      fecha: Date.now(),
+      vencimiento: null
     }));
     return true;
   } catch (e) {
@@ -2174,7 +2179,7 @@ function abrirEjercicioMateria(titulo, descripcion) {
   const feedbackEl = document.getElementById('exerciseModalFeedback');
 
   if (!modal) {
-    alert(titulo + '\n\n' + descripcion);
+    mostrarMensaje(titulo + '\n\n' + descripcion);
     return;
   }
 
@@ -2481,7 +2486,7 @@ let synthUtterance = null;
 function reproducirAudioMateria(titulo, duracion, descripcion) {
   const modal = document.getElementById('audioPlayerModal');
   if (!modal) {
-    alert('Reproduciendo podcast: ' + titulo);
+    mostrarMensaje('Reproduciendo podcast: ' + titulo);
     return;
   }
 
@@ -2564,7 +2569,7 @@ function stopSyntheticVoice() {
 function abrirLibroMateria(titulo, autor, descripcion) {
   const modal = document.getElementById('bookReaderModal');
   if (!modal) {
-    alert('Libro: ' + titulo + ' por ' + autor);
+    mostrarMensaje('Libro: ' + titulo + ' por ' + autor);
     return;
   }
 
@@ -2617,7 +2622,7 @@ function descargarGuiaPdfActual() {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  alert('¡Descarga iniciada! Se ha generado tu guía oficial en formato digital para consulta sin conexión.');
+  mostrarMensaje('¡Descarga iniciada! Se ha generado tu guía oficial en formato digital para consulta sin conexión.');
 }
 
 function openReticulaModal(id) {
@@ -3061,10 +3066,10 @@ async function deleteAccount() {
     // Cerrar sesión local
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
     updateAuthUI();
-    alert('Tu cuenta ha sido eliminada permanentemente.');
+    await mostrarMensaje('Tu cuenta ha sido eliminada permanentemente.');
     window.location.href = 'index.php';
   } catch (e) {
-    alert('No se pudo eliminar la cuenta. Intenta de nuevo.');
+    await mostrarMensaje('No se pudo eliminar la cuenta. Intenta de nuevo.');
   }
 }
 
@@ -3075,8 +3080,8 @@ function initConfigButtons() {
   const btn = document.getElementById('btnDeleteAccount');
   if (btn && !btn.dataset.bound) {
     btn.dataset.bound = '1';
-    btn.addEventListener('click', function () {
-      if (confirm('¿Seguro que deseas eliminar tu cuenta? Esta acción no se puede deshacer.')) {
+    btn.addEventListener('click', async function () {
+      if (await mostrarConfirmacion('¿Seguro que deseas eliminar tu cuenta? Esta acción no se puede deshacer.')) {
         deleteAccount();
       }
     });
@@ -3361,6 +3366,66 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+// Diálogos personalizados (sustituyen a las ventanas nativas del navegador)
+function cerrarConfirmacionPersonalizada() {
+  var o = document.getElementById('confirmPersonalizado');
+  if (o) { if (o._onKey) document.removeEventListener('keydown', o._onKey); o.remove(); }
+}
+
+function construirOverlayConfirmacion(mensaje, conCancelar) {
+  cerrarConfirmacionPersonalizada();
+  var overlay = document.createElement('div');
+  overlay.id = 'confirmPersonalizado';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:999999;padding:16px;';
+  overlay.innerHTML =
+    '<div role="dialog" aria-modal="true" style="background:#ffffff;border-radius:18px;max-width:400px;width:100%;padding:26px 24px 22px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.25);">' +
+      '<div style="width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#fef3c7;color:#d97706;display:flex;align-items:center;justify-content:center;font-size:24px;"><i class="fi fi-rr-interrogation"></i></div>' +
+      '<p style="margin:0 0 20px;font-size:15.5px;color:#334155;line-height:1.55;white-space:pre-line;"></p>' +
+      '<div style="display:flex;gap:10px;">' +
+        (conCancelar ? '<button type="button" data-acc="cancelar" style="flex:1;padding:11px 16px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-weight:800;font-size:15px;cursor:pointer;">Cancelar</button>' : '') +
+        '<button type="button" data-acc="aceptar" style="flex:1;padding:11px 16px;border-radius:10px;border:none;background:#00703C;color:#ffffff;font-weight:800;font-size:15px;cursor:pointer;">Aceptar</button>' +
+      '</div></div>';
+  overlay.querySelector('p').textContent = mensaje;
+  document.body.appendChild(overlay);
+  var btnAceptar = overlay.querySelector('[data-acc="aceptar"]');
+  if (btnAceptar) btnAceptar.focus();
+  return overlay;
+}
+
+function mostrarConfirmacion(mensaje) {
+  return new Promise(function(resolve) {
+    var overlay = construirOverlayConfirmacion(mensaje, true);
+    function fin(v) { cerrarConfirmacionPersonalizada(); resolve(v); }
+    overlay.querySelector('[data-acc="aceptar"]').addEventListener('click', function() { fin(true); });
+    overlay.querySelector('[data-acc="cancelar"]').addEventListener('click', function() { fin(false); });
+    overlay.addEventListener('click', function(ev) { if (ev.target === overlay) fin(false); });
+    overlay._onKey = function(ev) { if (ev.key === 'Escape') fin(false); };
+    document.addEventListener('keydown', overlay._onKey);
+  });
+}
+
+function mostrarMensaje(mensaje) {
+  return new Promise(function(resolve) {
+    var overlay = construirOverlayConfirmacion(mensaje, false);
+    function fin() { cerrarConfirmacionPersonalizada(); resolve(true); }
+    overlay.querySelector('[data-acc="aceptar"]').addEventListener('click', fin);
+    overlay.addEventListener('click', function(ev) { if (ev.target === overlay) fin(); });
+    overlay._onKey = function(ev) { if (ev.key === 'Escape') fin(); };
+    document.addEventListener('keydown', overlay._onKey);
+  });
+}
+
+function confirmarAccionFormulario(ev, mensaje) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var form = null;
+  if (ev && ev.target) {
+    if (ev.target.form) form = ev.target.form;
+    else if (ev.target.closest) form = ev.target.closest('form');
+  }
+  mostrarConfirmacion(mensaje).then(function(ok) { if (ok && form) form.submit(); });
+  return false;
+}
+
 // Sincronización en segundo plano de la membresía con el backend
 async function syncMembershipFromBackend() {
   const user = getCurrentUser();
@@ -3371,11 +3436,13 @@ async function syncMembershipFromBackend() {
     if (data && data.success && data.membresia) {
       const m = data.membresia;
       const tipoSync = String(m.tipo_membresia || '').toLowerCase();
-      const isPaid = (user.rol === 'admin') || (m.activa == 1 && (tipoSync === 'pro' || tipoSync === 'premium'));
+      const vigenteSync2 = !m.fecha_vencimiento || (new Date(m.fecha_vencimiento) > new Date());
+      const isPaid = (user.rol === 'admin') || (m.activa == 1 && vigenteSync2 && (tipoSync === 'pro' || tipoSync === 'premium'));
       localStorage.setItem(getMembresiaStorageKey(), JSON.stringify({
         activa: isPaid,
         tipo: tipoSync,
-        fecha: m.fecha_inicio
+        fecha: m.fecha_inicio,
+        vencimiento: m.fecha_vencimiento || null
       }));
       if (user.email && Array.isArray(data.unidades_pagadas)) {
         localStorage.setItem(RETICULA_PAGADAS_KEY + String(user.email).toLowerCase(), JSON.stringify(data.unidades_pagadas));

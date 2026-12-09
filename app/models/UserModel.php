@@ -216,6 +216,51 @@ class UserModel extends Model {
         return $ok;
     }
 
+    public function hardDelete(int $id, string $ip): bool {
+        try {
+            $this->beginTransaction();
+
+            $emailStmt = $this->db->prepare("SELECT email FROM usuarios WHERE id = ?");
+            $emailStmt->execute([$id]);
+            $email = $emailStmt->fetchColumn();
+
+            $hijas = [
+                'datos_estudiante',
+                'pagos',
+                'membresias',
+                'progreso_lecciones',
+                'progreso_usuario',
+                'puntos_usuario',
+                'inscripciones',
+                'logros_usuario',
+                'cambios_perfil',
+                'login_logs',
+            ];
+            foreach ($hijas as $tabla) {
+                $stmt = $this->db->prepare("DELETE FROM {$tabla} WHERE usuario_id = ?");
+                $stmt->execute([$id]);
+            }
+
+            if ($email) {
+                $stmt = $this->db->prepare("DELETE FROM password_resets WHERE email = ?");
+                $stmt->execute([$email]);
+            }
+
+            $stmt = $this->db->prepare("DELETE FROM usuarios WHERE id = ? AND eliminado_en IS NULL OR id = ?");
+            $stmt->execute([$id, $id]);
+            $borrados = $stmt->rowCount();
+
+            $this->commit();
+            return $borrados > 0;
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->rollBack();
+            }
+            Logger::warning('Error al eliminar usuario definitivamente', ['error' => $e->getMessage(), 'usuario_id' => $id]);
+            return false;
+        }
+    }
+
     public function logLoginAttempt(?int $userId, string $email, bool $exitoso): void {
         try {
             $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';

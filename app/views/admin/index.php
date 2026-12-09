@@ -798,7 +798,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                             <button class="adm-action-btn success">Guardar Cambios</button>
                           </form>
                         </details>
-                        <form method="post" action="index.php?page=admin/lecciones/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Eliminar esta lección?');">
+                        <form method="post" action="index.php?page=admin/lecciones/eliminar" class="adm-inline-form" onsubmit="return confirmarAccionFormulario(event, '¿Eliminar esta lección?');">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="leccion_id" value="<?= (int)$lec['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
@@ -917,7 +917,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                             <button class="adm-action-btn success">Guardar Cambios</button>
                           </form>
                         </details>
-                        <form method="post" action="index.php?page=admin/libros/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Eliminar este libro?');">
+                        <form method="post" action="index.php?page=admin/libros/eliminar" class="adm-inline-form" onsubmit="return confirmarAccionFormulario(event, '¿Eliminar este libro?');">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="libro_id" value="<?= (int)$lib['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
@@ -1026,7 +1026,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                             <button class="adm-action-btn success">Guardar Cambios</button>
                           </form>
                         </details>
-                        <form method="post" action="index.php?page=admin/audios/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Eliminar este audio?');">
+                        <form method="post" action="index.php?page=admin/audios/eliminar" class="adm-inline-form" onsubmit="return confirmarAccionFormulario(event, '¿Eliminar este audio?');">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="audio_id" value="<?= (int)$aud['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
@@ -1117,7 +1117,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                             <button class="adm-action-btn success">Guardar Cambios</button>
                           </form>
                         </details>
-                        <form method="post" action="index.php?page=admin/ejercicios/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Eliminar este ejercicio?');">
+                        <form method="post" action="index.php?page=admin/ejercicios/eliminar" class="adm-inline-form" onsubmit="return confirmarAccionFormulario(event, '¿Eliminar este ejercicio?');">
                           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                           <input type="hidden" name="ejercicio_id" value="<?= (int)$ej['id'] ?>">
                           <input type="hidden" name="curso_id" value="<?= (int)$selectedCurso['id'] ?>">
@@ -1277,7 +1277,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                         <?= $u['activo'] ? 'Desactivar' : 'Activar' ?>
                       </button>
                     </form>
-                    <form method="post" action="index.php?page=admin/usuarios/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Seguro que deseas eliminar definitivamente a <?= htmlspecialchars(addslashes($u['nombre'])) ?>?');">
+                    <form method="post" action="index.php?page=admin/usuarios/eliminar" class="adm-inline-form" onsubmit="return confirmarAccionFormulario(event, '¿Seguro que deseas eliminar definitivamente a <?= htmlspecialchars(addslashes($u['nombre'])) ?>?');">
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                       <input type="hidden" name="usuario_id" value="<?= (int)$u['id'] ?>">
                       <button class="adm-action-btn danger" <?= $isSelf ? 'disabled' : '' ?> title="Eliminar"><i class="fi fi-sr-trash"></i></button>
@@ -1531,7 +1531,7 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                         <?= $l['activo'] ? 'Desactivar' : 'Activar' ?>
                       </button>
                     </form>
-                    <form method="post" action="index.php?page=admin/logros/eliminar" class="adm-inline-form" onsubmit="return confirm('¿Eliminar este logro?');">
+                    <form method="post" action="index.php?page=admin/logros/eliminar" class="adm-inline-form" onsubmit="return confirmarAccionFormulario(event, '¿Eliminar este logro?');">
                       <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                       <input type="hidden" name="logro_id" value="<?= (int)$l['id'] ?>">
                       <button class="adm-action-btn danger" title="Eliminar"><i class="fi fi-sr-trash"></i></button>
@@ -1588,13 +1588,13 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                     <input type="hidden" name="pago_id" value="<?= (int)$p['id'] ?>">
                     <input type="hidden" name="estado" value="aprobado">
-                    <button class="adm-action-btn success" onclick="return confirm('¿Confirmar el pago de <?= htmlspecialchars($p['usuario_nombre'], ENT_QUOTES) ?> y activar su membresía?');">Aprobar</button>
+                    <button class="adm-action-btn success" onclick="return confirmarAccionFormulario(event, '¿Confirmar el pago de <?= htmlspecialchars($p['usuario_nombre'], ENT_QUOTES) ?> y activar su membresía?');">Aprobar</button>
                   </form>
                   <form method="post" action="index.php?page=admin/pagos/actualizar" class="adm-inline-form" style="display:inline-flex;gap:6px;">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                     <input type="hidden" name="pago_id" value="<?= (int)$p['id'] ?>">
                     <input type="hidden" name="estado" value="rechazado">
-                    <button class="adm-action-btn danger" onclick="return confirm('¿Rechazar este pago?');">Rechazar</button>
+                    <button class="adm-action-btn danger" onclick="return confirmarAccionFormulario(event, '¿Rechazar este pago?');">Rechazar</button>
                   </form>
                 </td>
               </tr>
@@ -1863,6 +1863,48 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 </div>
 
 <script>
+// Confirmaciones personalizadas (sustituyen a la ventana nativa del navegador)
+function cerrarConfirmacionPersonalizada() {
+  var o = document.getElementById('confirmPersonalizado');
+  if (o) { if (o._onKey) document.removeEventListener('keydown', o._onKey); o.remove(); }
+}
+function mostrarConfirmacion(mensaje) {
+  return new Promise(function(resolve) {
+    cerrarConfirmacionPersonalizada();
+    var overlay = document.createElement('div');
+    overlay.id = 'confirmPersonalizado';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:999999;padding:16px;';
+    overlay.innerHTML =
+      '<div role="dialog" aria-modal="true" style="background:#ffffff;border-radius:18px;max-width:400px;width:100%;padding:26px 24px 22px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.25);">' +
+        '<div style="width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:#fef3c7;color:#d97706;display:flex;align-items:center;justify-content:center;font-size:24px;"><i class="fi fi-rr-interrogation"></i></div>' +
+        '<p style="margin:0 0 20px;font-size:15.5px;color:#334155;line-height:1.55;white-space:pre-line;"></p>' +
+        '<div style="display:flex;gap:10px;">' +
+          '<button type="button" data-acc="cancelar" style="flex:1;padding:11px 16px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-weight:800;font-size:15px;cursor:pointer;">Cancelar</button>' +
+          '<button type="button" data-acc="aceptar" style="flex:1;padding:11px 16px;border-radius:10px;border:none;background:#00703C;color:#ffffff;font-weight:800;font-size:15px;cursor:pointer;">Aceptar</button>' +
+        '</div></div>';
+    overlay.querySelector('p').textContent = mensaje;
+    document.body.appendChild(overlay);
+    function fin(v) { cerrarConfirmacionPersonalizada(); resolve(v); }
+    overlay.querySelector('[data-acc="aceptar"]').addEventListener('click', function() { fin(true); });
+    overlay.querySelector('[data-acc="cancelar"]').addEventListener('click', function() { fin(false); });
+    overlay.addEventListener('click', function(ev) { if (ev.target === overlay) fin(false); });
+    overlay._onKey = function(ev) { if (ev.key === 'Escape') fin(false); };
+    document.addEventListener('keydown', overlay._onKey);
+    var btnAceptar = overlay.querySelector('[data-acc="aceptar"]');
+    if (btnAceptar) btnAceptar.focus();
+  });
+}
+function confirmarAccionFormulario(ev, mensaje) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var form = null;
+  if (ev && ev.target) {
+    if (ev.target.form) form = ev.target.form;
+    else if (ev.target.closest) form = ev.target.closest('form');
+  }
+  mostrarConfirmacion(mensaje).then(function(ok) { if (ok && form) form.submit(); });
+  return false;
+}
+
 function openNewCourseForSemester(semNum, cantActual){
   var box = document.getElementById('box-nuevo-curso');
   if(!box) return;
