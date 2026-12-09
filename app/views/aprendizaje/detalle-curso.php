@@ -670,9 +670,9 @@ $unidadesAula = [
           <button type="button" class="save-tab-btn active" id="tabBtnRegister" onclick="switchSaveProgressTab('register')">
             <i class="fi fi-rr-user-add"></i> Crear cuenta
           </button>
-          <button type="button" class="save-tab-btn" id="tabBtnLogin" onclick="switchSaveProgressTab('login')">
-            <i class="fi fi-rr-sign-in-alt"></i> Ya tengo cuenta
-          </button>
+          <span class="save-tab-btn" style="cursor:default;" aria-label="Paso 2: Membresía">
+            <i class="fi fi-rr-credit-card"></i> Membresía
+          </span>
         </div>
 
         <div id="saveProgressAlert" class="save-progress-alert" style="display: none;"></div>
