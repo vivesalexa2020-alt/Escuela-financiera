@@ -267,10 +267,11 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 .adm-input{width:100%;box-sizing:border-box}
 
 .adm-action-btn{
-  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;
-  border:1px solid #cbd5e1;background:#fff;font-size:.8rem;font-weight:600;
-  color:#334155;cursor:pointer;text-decoration:none;transition:all .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;
+  border:1px solid #dbe3ee;background:#fff;font-size:.84rem;font-weight:700;
+  color:#334155;cursor:pointer;text-decoration:none;transition:all .15s;text-align:center;line-height:1.2;min-height:42px;min-width:96px;
 }
+.adm-action-btn .fi,.adm-action-btn i{font-size:1.25rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 [data-theme="dark"] .adm-action-btn{background:#0f172a;border-color:#334155;color:#e2e8f0}
 .adm-action-btn:hover{background:#f8fafc;border-color:#94a3b8}
 [data-theme="dark"] .adm-action-btn:hover{background:#1e293b}
@@ -295,11 +296,11 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
 
 /* Collapse / Form Box */
 .adm-units-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
-.adm-unit-card{display:flex;flex-direction:column;justify-content:center;min-height:118px;padding:18px;border-radius:14px;text-decoration:none;border:1px solid rgba(0,0,0,.04);box-shadow:0 8px 24px rgba(15,23,42,.06);transition:transform .15s ease,box-shadow .15s ease;background:var(--u-bg,#f3f4f6);color:var(--u-fg,#1f2937)}
+.adm-unit-card{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:132px;padding:22px 18px;border-radius:14px;text-decoration:none;border:1px solid rgba(0,0,0,.04);box-shadow:0 8px 24px rgba(15,23,42,.06);transition:transform .15s ease,box-shadow .15s ease;background:var(--u-bg,#f3f4f6);color:var(--u-fg,#1f2937)}
 .adm-unit-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
-.adm-unit-card .u-num{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
-.adm-unit-card .u-title{font-size:1rem;font-weight:800;line-height:1.35}
-.adm-unit-card .u-top{height:4px;border-radius:99px;background:var(--u-top,rgba(0,0,0,.12));margin-bottom:14px;width:42px}
+.adm-unit-card .u-num{font-size:.92rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:8px;line-height:1.2;text-align:center}
+.adm-unit-card .u-title{font-size:1.04rem;font-weight:800;line-height:1.35;text-align:center}
+.adm-unit-card .u-top{height:4px;border-radius:99px;background:var(--u-top,rgba(0,0,0,.12));margin:0 auto 16px;width:48px}
 .adm-collapse-box{
   background:var(--adm-card-bg);border:2px dashed var(--adm-primary);
   border-radius:12px;padding:20px;margin-bottom:22px;box-shadow:0 4px 14px rgba(0,0,0,0.03);
@@ -504,14 +505,14 @@ table.adm-table tr:hover td{background:rgba(0,0,0,0.015)}
         <span class="adm-action-btn" style="pointer-events:none;opacity:.9"><i class="fi fi-sr-calendar"></i> Semestres: <?= (int)$totalSemestres ?></span>
         <form method="post" action="index.php?page=admin/semestres/agregar" style="display:inline">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
-          <button type="submit" class="adm-action-btn success"><i class="fi fi-sr-plus"></i> Semestre</button>
+          <button type="submit" class="adm-action-btn success" title="Agregar semestre"><i class="fi fi-sr-plus-small"></i> Agregar</button>
         </form>
         <form method="post" action="index.php?page=admin/semestres/quitar" style="display:inline" onsubmit="return confirm('¿Quitar el último semestre? Solo se permite si no tiene cursos.');">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
-          <button type="submit" class="adm-action-btn danger"><i class="fi fi-sr-minus-small"></i> Quitar semestre</button>
+          <button type="submit" class="adm-action-btn danger" title="Quitar último semestre"><i class="fi fi-sr-minus-small"></i> Quitar</button>
         </form>
         <?php if (!empty($showUnitsGrid)): ?>
-          <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus"></i> Nuevo curso</button>
+          <button type="button" class="adm-action-btn primary" onclick="toggleElem('box-nuevo-curso')"><i class="fi fi-sr-plus-small"></i> Nuevo</button>
         <?php else: ?>
           <a href="index.php?page=admin&tab=contenido" class="adm-action-btn"><i class="fi fi-sr-apps"></i> Unidades</a>
         <?php endif; ?>
