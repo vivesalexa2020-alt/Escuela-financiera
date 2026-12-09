@@ -3231,7 +3231,7 @@ function membresiaLocalActiva() {
             <h4><i class="fi fi-rr-lock"></i> Desbloquea la Unidad ${unidadObjetivo}</h4>
             <p>Para continuar con <strong>${tituloObjetivo}</strong> necesitas pagar la membresía de esta unidad.</p>
             <a href="index.php?page=suscripcion&checkout=1&unidad=${unidadObjetivo}" class="btn-membership-action primary" onclick="event.preventDefault(); irASuscripcionDesdeModal(${unidadObjetivo});">
-              <i class="fi fi-rr-credit-card"></i> Pagar membresía ($1,500 MXN/mes) →
+              <i class="fi fi-rr-credit-card"></i> Pagar membresía ($300 MXN/mes) →
             </a>
             <button type="button" class="btn-membership-action secondary" onclick="closeSaveProgressModal(); selectLesson(${leccionRepaso});">
               Repasar Lección ${leccionRepaso}

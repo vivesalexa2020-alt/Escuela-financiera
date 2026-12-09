@@ -95,7 +95,7 @@
       <path d="M199,130 l1,14 M204,130 l0,14 M209,130 l-1,14" stroke="#fabb15" stroke-width="4" stroke-linecap="round"/>
     </g>
   </svg>
-        <div class="page-current-title">Retícula Académica</div>
+        <div class="page-current-title">Metas Financieras</div>
       </div>
     </div>
     <div class="logged-topbar-right">
@@ -160,7 +160,7 @@
           Desbloquea tus Metas Financieras y Simuladores
         </h2>
         <p style="font-size: 16px; color: #64748b; line-height: 1.6; max-width: 620px; margin: 0 auto 24px;">
-          Tu cuenta incluye el <strong>primer mes gratis</strong> en Retícula y Aula (Nivel 1). El <strong>Simulador de Metas</strong>, los <strong>Retos Semanales</strong>, el <strong>Plan Anti-Deuda</strong> y los <strong>Niveles 2 y 3</strong> requieren membresía de $1,500 MXN/mes (cancelación libre).
+          Tu primer mes es gratis (Nivel 1). El Simulador de Metas, los Retos y el Plan Anti-Deuda requieren membresía: $300 MXN/mes con cancelación libre.
         </p>
 
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; max-width: 540px; margin: 0 auto 26px; text-align: left;">
@@ -176,7 +176,7 @@
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a href="index.php?page=suscripcion" class="btn-cta-upgrade" style="padding: 12px 28px; background: var(--amarillo-dorado, #fabb15); color: #06402d; font-weight: 800; font-size: 16px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(250,187,21,0.35); display: inline-flex; align-items: center; gap: 8px;">
             <i class="fi fi-rr-credit-card"></i>
-            <span>Activar Membresía ($1,500 MXN / mes)</span>
+            <span>Activar Membresía ($300 MXN / mes)</span>
           </a>
           <a href="index.php?page=aula" style="padding: 12px 22px; background: #f1f5f9; color: #334155; font-weight: 700; font-size: 15.5px; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
             <i class="fi fi-rr-graduation-cap"></i>
@@ -192,13 +192,7 @@
       <!-- BANNER SUPERIOR PRINCIPIANTES -->
       <div style="background: linear-gradient(135deg, #053724 0%, #0d5f3e 100%); color: #ffffff; border-radius: 18px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(5,55,36,0.15); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div style="max-width: 680px;">
-          <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(203,246,62,0.2); color: #cbf63e; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
-            <span><i class="fi fi-sr-sparkles"></i></span> Para Principiantes &bull; 100% Pr&aacute;ctico
-          </div>
           <h2 style="font-size: 26.5px; font-weight: 900; color: #ffffff; margin: 0 0 6px;">Tu Centro de Metas Financieras</h2>
-          <p style="font-size: 16.5px; color: #d7f4e6; margin: 0; line-height: 1.5;">
-            Sin fórmulas complicadas. Elige una herramienta para ahorrar, crear hábitos o salir de deudas.
-          </p>
         </div>
         <div style="display: flex; gap: 8px; background: rgba(255,255,255,0.12); padding: 8px 14px; border-radius: 14px; backdrop-filter: blur(4px);">
           <div style="text-align: center; padding: 0 8px;">
@@ -256,11 +250,7 @@
           <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-radius: 18px; border: 1.5px solid #86efac; padding: 26px; box-shadow: 0 6px 20px rgba(0,112,60,0.06); margin-bottom: 30px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
               <div>
-                <span style="background: #dcfce7; color: #15803d; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 6px;">
-                  <i class="fi fi-rr-sack-dollar"></i> Simulador de Ahorro
-                </span>
                 <h3 style="font-size: 23.5px; font-weight: 900; color: #064e3b; margin: 0 0 4px;">&iquest;Qu&eacute; sue&ntilde;o o meta quieres alcanzar?</h3>
-                <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta y un aporte mensual cómodo (desde $500 MXN).</p>
               </div>
             </div>
 
@@ -301,7 +291,6 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 style="font-size: 22.5px; font-weight: 900; color: #0f172a; margin: 0 0 4px;">Tus Metas Activas</h3>
-              <p style="font-size: 15.5px; color: #64748b; margin: 0;">Pulsa <strong>+Abonar</strong> para simular tus aportes y ver tu progreso.</p>
             </div>
             <button type="button" onclick="restablecerMetasEjemplo()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer;">
               <i class="fi fi-rr-refresh"></i> Cargar Metas Recomendadas
@@ -895,15 +884,6 @@
                 '<div style="font-size:13.5px; color:#854d0e; font-weight:800; text-transform:uppercase;">Intereses que te Ahorras</div>' +
                 '<div style="font-size:26.5px; font-weight:900; color:#ca8a04; margin-top:4px;">+$' + interesesAhorradosEst.toLocaleString('es-MX') + ' MXN</div>' +
               '</div>' +
-            '</div>' +
-            '<div style="background: linear-gradient(135deg, #053724 0%, #032518 100%); color:#ffffff; padding: 18px 22px; border-radius: 14px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 16px rgba(5,55,36,0.15);">' +
-              '<div style="font-size: 32px; flex-shrink: 0; color:#cbf63e;"><i class="fi fi-rr-target"></i></div>' +
-              '<div>' +
-                '<div style="font-size: 17px; font-weight: 900; color: #cbf63e; margin-bottom: 2px;">Plan de Ataque Inmediato:</div>' +
-                '<p style="font-size: 15.5px; color: #d7f4e6; margin: 0; line-height: 1.45;">' +
-                  'Destina <strong>$' + (misDeudas[0].minimo + extra).toLocaleString('es-MX') + ' MXN</strong> al mes a <strong>' + misDeudas[0].nombre + '</strong> y el m&iacute;nimo a las dem&aacute;s. Al saldarla, pasa ese pago a la siguiente.' +
-                '</p>' +
-              '</div>' +
             '</div>';
         }
 
@@ -1245,9 +1225,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

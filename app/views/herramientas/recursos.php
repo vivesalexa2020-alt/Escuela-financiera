@@ -137,10 +137,6 @@
         <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-tools"></i> Simuladores y Herramientas</span>
       </div>
       <h1>Recursos y <span>Calculadoras Financieras</span></h1>
-      <p>Acceso 100% libre y sin restricciones a simuladores en vivo, calculadoras interactivas y plantillas descargables.</p>
-      <div style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; background: #e8f7ee; color: #047857; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 15.5px; border: 1px solid #a7f3d0; box-shadow: 0 2px 8px rgba(4,120,87,0.08);">
-        <span><i class="fi fi-sr-circle" style="color: #10b981; font-size: 11px;"></i> Disponible para todo público - No necesitas registrarte ni iniciar sesión.</span>
-      </div>
     </div>
   </section>
 
@@ -175,7 +171,7 @@
         <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
           <a href="index.php?page=suscripcion" class="btn-cta-upgrade" style="padding: 12px 28px; background: var(--amarillo-dorado, #fabb15); color: #06402d; font-weight: 800; font-size: 16px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 14px rgba(250,187,21,0.35); display: inline-flex; align-items: center; gap: 8px;">
             <i class="fi fi-rr-credit-card"></i>
-            <span>Activar Membresía ($1,500 MXN / mes)</span>
+            <span>Activar Membresía ($300 MXN / mes)</span>
           </a>
           <a href="index.php?page=reticula" style="padding: 12px 22px; background: #f1f5f9; color: #334155; font-weight: 700; font-size: 15.5px; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
             <i class="fi fi-rr-book-alt"></i>
@@ -252,10 +248,8 @@
             </span>
             <div>
               <h2>Registrador de Gastos Hormiga</h2>
-              <p>Registra esos peque&ntilde;os gastos que parecen invisibles. La herramienta calcula cu&aacute;nto suman al mes y al a&ntilde;o, y te ayuda a identificar cu&aacute;les son verdaderos gastos hormiga.</p>
             </div>
           </div>
-          <span class="hormiga-live-badge">Herramienta interactiva</span>
         </div>
 
         <div class="hormiga-grid">
@@ -319,13 +313,6 @@
           </div>
         </div>
 
-        <div class="hormiga-criterios">
-          <strong>As&iacute; identificamos un gasto hormiga:</strong>
-          <span>monto peque&ntilde;o (&le; $200)</span>
-          <span>alta frecuencia (diario a semanal)</span>
-          <span>impulsivo o autom&aacute;tico</span>
-          <span>no aporta valor real</span>
-        </div>
 
         <div class="hormiga-list-wrap">
           <div class="hormiga-list-head">
@@ -338,69 +325,7 @@
     </div>
   </section>
 
-    <section class="resources-section" id="recursos">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>Recursos y herramientas sin restricci&oacute;n</h2>
-          <p>Herramientas, simuladores, plantillas y materiales 100% abiertos y sin restricciones para acompa&ntilde;ar tu aprendizaje.</p>
-        </div>
-        <a href="#recursos" class="link-view-all">
-          Ver todos los recursos <span>&rarr;</span>
-        </a>
-      </div>
-
-      <div class="resources-grid">
-        <!-- Recurso 1 -->
-        <article class="resource-card">
-          <span class="resource-tag tag-free">Acceso Libre</span>
-          <h3>Gu&iacute;a de ahorro para principiantes</h3>
-          <p>PDF descargable con pasos simples para empezar a ahorrar desde el primer mes.</p>
-          <div class="resource-price">Gratis &bull; Sin Restricci&oacute;n</div>
-          <a href="javascript:void(0)" class="btn-resource"
-             onclick="openResourceModal('Gu&iacute;a de ahorro para principiantes', 'Descarga gratuita en PDF con ejercicios pr&aacute;cticos para empezar a ahorrar, crear un fondo de emergencia y fijar tus primeras metas.')">
-            Descargar gratis
-          </a>
-        </article>
-
-        <!-- Recurso 2 -->
-        <article class="resource-card">
-          <span class="resource-tag tag-free">Acceso Libre</span>
-          <h3>Plantilla de presupuesto mensual</h3>
-          <p>Formato editable para registrar tus ingresos y gastos y controlar tu dinero.</p>
-          <div class="resource-price">Gratis &bull; Sin Restricci&oacute;n</div>
-          <a href="javascript:void(0)" class="btn-resource"
-             onclick="openResourceModal('Plantilla de presupuesto mensual', 'Plantilla editable (Excel / Google Sheets) con la regla 50/30/20 lista para usar y adaptar a tu estilo de vida.')">
-            Descargar gratis
-          </a>
-        </article>
-
-        <!-- Recurso 3 -->
-        <article class="resource-card">
-          <span class="resource-tag tag-free" style="background:#e8f7ee; color:#0e6245;">Sin Restricci&oacute;n</span>
-          <h3>Calculadoras interactivas PRO</h3>
-          <p>Simula ahorro, inversi&oacute;n, inter&eacute;s compuesto y amortizaci&oacute;n de deudas sin l&iacute;mite.</p>
-          <div class="resource-price">100% Acceso Libre</div>
-          <a href="javascript:void(0)" class="btn-resource"
-             onclick="openResourceModal('Calculadoras interactivas PRO', 'Herramientas avanzadas para simular planes de ahorro e inversi&oacute;n, calcular inter&eacute;s compuesto y planificar el pago de deudas.')">
-            Abrir herramienta
-          </a>
-        </article>
-
-        <!-- Recurso 4 -->
-        <article class="resource-card">
-          <span class="resource-tag tag-free" style="background:#e8f7ee; color:#0e6245;">Sin Restricci&oacute;n</span>
-          <h3>Certificaci&oacute;n y mentor&iacute;as</h3>
-          <p>Evaluaciones interactivas de conocimientos y orientaci&oacute;n pr&aacute;ctica sin costo ni barreras.</p>
-          <div class="resource-price">100% Acceso Libre</div>
-          <a href="javascript:void(0)" class="btn-resource"
-             onclick="openResourceModal('Certificaci&oacute;n y mentor&iacute;as', 'Obt&eacute;n tu certificado al completar los cursos y agenda mentor&iacute;as personalizadas para resolver tus dudas financieras.')">
-            Ver detalle
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
+    
   </div>
 
   <section class="cta-band" style="display:none;">
@@ -665,9 +590,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

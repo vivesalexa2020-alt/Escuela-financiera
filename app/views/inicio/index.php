@@ -550,7 +550,7 @@
         <div class="msc-header">
           <span class="msc-medal" title="Medalla de Oro"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#fde68a"/><path d="M8 3h3v7l-1.5-1L8 10V3zm5 0h3v7l-1.5-1L13 10V3z" fill="#fbbf24" stroke="#b45309" stroke-width="0.8"/></svg></span>
           <div class="msc-avatar-wrap">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&auto=format&fit=crop&q=80" alt="Mariana González" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&h=160&auto=format&fit=crop&crop=faces&q=80" alt="Mariana González" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="msc-avatar-placeholder" style="display:none; background: linear-gradient(135deg, #00b4b4, #008080);">
               MG
             </div>
@@ -560,7 +560,7 @@
           <h4 class="msc-name">Mariana González</h4>
           <div class="msc-role">29 años • Independiente</div>
           <div class="msc-video-preview">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80" alt="Video testimonio de Mariana González" class="msc-video-thumb" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=625&auto=format&fit=crop&crop=faces&q=80" width="500" height="625" alt="Video testimonio de Mariana González" class="msc-video-thumb" loading="lazy">
             <span class="msc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
           </div>
           <div class="msc-actions-row">
@@ -610,7 +610,7 @@
         <div class="msc-header">
           <span class="msc-medal" title="Medalla de Plata"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="14" r="7" fill="#9ca3af" stroke="#6b7280" stroke-width="1.5"/><circle cx="12" cy="14" r="4" fill="#e5e7eb"/><path d="M8 3h3v7l-1.5-1L8 10V3zm5 0h3v7l-1.5-1L13 10V3z" fill="#cbd5e1" stroke="#6b7280" stroke-width="0.8"/></svg></span>
           <div class="msc-avatar-wrap">
-            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=160&auto=format&fit=crop&q=80" alt="Jorge Martínez" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=160&h=160&auto=format&fit=crop&crop=faces&q=80" alt="Jorge Martínez" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="msc-avatar-placeholder" style="display:none; background: linear-gradient(135deg, #9b59b6, #6c3483);">
               JM
             </div>
@@ -620,7 +620,7 @@
           <h4 class="msc-name">Jorge Martínez</h4>
           <div class="msc-role">Vendedor • 28 años</div>
           <div class="msc-video-preview">
-            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80" alt="Video testimonio de Jorge Martínez" class="msc-video-thumb" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&h=625&auto=format&fit=crop&crop=faces&q=80" width="500" height="625" alt="Video testimonio de Jorge Martínez" class="msc-video-thumb" loading="lazy">
             <span class="msc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
           </div>
           <div class="msc-actions-row">
@@ -670,7 +670,7 @@
         <div class="msc-header">
           <span class="msc-medal" title="Insignia de Excelencia"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.2"/><path d="M9 17l3 4 3-4" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/></svg></span>
           <div class="msc-avatar-wrap">
-            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=240&auto=format&fit=crop&q=80" alt="Ana López" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=1; this.src='https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=240&auto=format&fit=crop&q=80';} else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=240&h=240&auto=format&fit=crop&crop=faces&q=80" alt="Ana López" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=1; this.src='https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=240&h=240&auto=format&fit=crop&crop=faces&q=80';} else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
             <div class="msc-avatar-placeholder" style="display:none; background: linear-gradient(135deg, #e74c3c, #a93226);">
               AL
             </div>
@@ -680,7 +680,7 @@
           <h4 class="msc-name">Ana López</h4>
           <div class="msc-role">25 años • Enfermera</div>
           <div class="msc-video-preview">
-            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&auto=format&fit=crop&q=80" alt="Video testimonio de Ana López" class="msc-video-thumb" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&h=625&auto=format&fit=crop&crop=faces&q=80" width="500" height="625" alt="Video testimonio de Ana López" class="msc-video-thumb" loading="lazy">
             <span class="msc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
           </div>
           <div class="msc-actions-row">
@@ -730,7 +730,7 @@
         <div class="msc-header">
           <span class="msc-medal" title="Escudo de Protección"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" fill="#34d399" stroke="#059669" stroke-width="1.3"/><path d="M9.5 12.5l1.8 1.8 3.7-4" stroke="#064e3b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <div class="msc-avatar-wrap">
-            <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=160&auto=format&fit=crop&q=80" alt="Roberto y Silvia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=160&h=160&auto=format&fit=crop&crop=faces&q=80" alt="Roberto y Silvia" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="msc-avatar-placeholder" style="display:none; background: linear-gradient(135deg, #4a90d9, #1a5fa0);">
               RS
             </div>
@@ -740,7 +740,7 @@
           <h4 class="msc-name">Roberto y Silvia</h4>
           <div class="msc-role">41 años • Pareja y padres</div>
           <div class="msc-video-preview">
-            <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=500&auto=format&fit=crop&q=80" alt="Video testimonio de Roberto y Silvia" class="msc-video-thumb" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=500&h=625&auto=format&fit=crop&crop=faces&q=80" width="500" height="625" alt="Video testimonio de Roberto y Silvia" class="msc-video-thumb" loading="lazy">
             <span class="msc-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
           </div>
           <div class="msc-actions-row">
@@ -1107,14 +1107,14 @@
 .svm-panel {
   background: #ffffff !important;
   border-radius: 20px !important;
-  max-width: 500px !important;
+  max-width: 780px !important;
   width: 100% !important;
   padding: 0 !important;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45) !important;
   position: relative !important;
   overflow: hidden !important;
   overflow-y: auto !important;
-  max-height: 88vh !important;
+  max-height: 90vh !important;
   border: 1px solid rgba(0, 0, 0, 0.1) !important;
   margin: auto !important;
 }
@@ -1170,7 +1170,7 @@
 .svm-video-box {
   position: relative !important;
   width: 100% !important;
-  height: 230px !important;
+  height: 380px !important;
   background: #0f172a !important;
   display: flex !important;
   align-items: center !important;
@@ -1183,7 +1183,17 @@
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  filter: brightness(0.62) contrast(1.05) !important;
+  filter: brightness(0.45) blur(16px) saturate(1.1) !important;
+  transform: scale(1.15) !important;
+}
+.svm-video-poster-full {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
 }
 .svm-video-overlay {
   position: absolute !important;
@@ -1385,7 +1395,8 @@
 
     <!-- Reproductor de Video Simulado -->
     <div class="svm-video-box">
-      <img id="svmVideoPoster" src="" alt="Portada de Video" class="svm-video-bg">
+      <img id="svmVideoPoster" src="" alt="" aria-hidden="true" class="svm-video-bg">
+      <img id="svmVideoPosterFull" src="" alt="Portada de Video" class="svm-video-poster-full">
       <div class="svm-video-overlay"></div>
       
       <div class="svm-live-pill">
@@ -1415,30 +1426,12 @@
     </div>
 
     <div class="svm-body">
-      <div class="svm-video-title" id="svmTitle">
-        <span><i class="fi fi-rr-film"></i></span> Testimonio en video de estudiante
-      </div>
-
-      <div class="svm-achievement-badge" id="svmBadge">
-        <span><i class="fi fi-rr-trophy"></i></span> Logro verificado
-      </div>
-
-      <div class="svm-quote-box">
-        "<span id="svmQuote">Testimonio</span>"
-      </div>
-
       <div class="svm-comments-section">
-        <div class="svm-comments-label">
-          <span>Comentarios de la comunidad:</span>
-          <span style="color:#00703c; font-size:13px;"><i class="fi fi-sr-circle" style="font-size:10px;"></i> En línea</span>
-        </div>
-        <div class="svm-comment-sample" id="svmCommentsList">
-          <strong>Comunidad Oficial:</strong> "¡Gran testimonio! Tu disciplina financiera inspira a toda la plataforma."
-        </div>
         <div class="svm-comment-input-row">
           <input type="text" id="svmNewComment" class="svm-comment-input" placeholder="Escribe un mensaje de apoyo o felicitación..." maxlength="280">
           <button type="button" class="svm-send-btn" onclick="postTestimonialComment()">Comentar</button>
         </div>
+        <div class="svm-comments-list" id="svmCommentsList" hidden></div>
         <div class="svm-share-box" id="svmShareBox" hidden>
           <span class="svm-share-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18 16a3 3 0 0 0-2.24 1.04l-6.68-3.9a3.4 3.4 0 0 0 0-2.28l6.68-3.9A3 3 0 1 0 15 4a3.2 3.2 0 0 0 .04.44L8.36 8.34a3 3 0 1 0 0 7.32l6.68 3.9a3 3 0 1 0 2.96-3.56z"/></svg>
@@ -1523,7 +1516,6 @@
         <span>Iniciar sesión</span>
       </button>
     </form>
-    <p class="modal-switch-text">¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button></p>
   </div>
 </div>
 
@@ -1645,6 +1637,35 @@
   // ── Reacciones estilo Facebook (Emojis interactivos) ──────────
   var DEFAULT_REACTION_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
 
+  // ── Reacciones estilo Facebook (imágenes de emoji-datasource-facebook) ──
+  var FB_REACTION_CODES = {
+    like: '1f44d',
+    love: '2764-fe0f',
+    care: '1f970',
+    wow: '1f62e',
+    inspire: '1f44f',
+    fire: '1f525'
+  };
+  var FB_EMOJI_BASE = 'https://cdn.jsdelivr.net/npm/emoji-datasource-facebook/img/facebook/64/';
+
+  function fbReactionIcon(reaction) {
+    var code = FB_REACTION_CODES[reaction];
+    if (!code) return DEFAULT_REACTION_ICON;
+    return '<img class="msc-reaction-img" src="' + FB_EMOJI_BASE + code + '.png" alt="" width="18" height="18" draggable="false">';
+  }
+
+  function renderCardReactionEmojis() {
+    document.querySelectorAll('.msc-reaction-opt').forEach(function(opt) {
+      var reaction = opt.getAttribute('data-reaction');
+      var code = FB_REACTION_CODES[reaction];
+      var holder = opt.querySelector('.msc-opt-emoji');
+      if (code && holder && !holder.getAttribute('data-fb-ready')) {
+        holder.setAttribute('data-fb-ready', '1');
+        holder.innerHTML = '<img class="msc-opt-emoji-img" src="' + FB_EMOJI_BASE + code + '.png" alt="' + (opt.getAttribute('data-label') || '') + '" width="30" height="30" loading="lazy" draggable="false">';
+      }
+    });
+  }
+
   function selectCardReaction(optBtn, e) {
     if (e) e.stopPropagation();
     var box = optBtn.closest('.msc-reaction-box');
@@ -1676,7 +1697,7 @@
       mainBtn.setAttribute('data-active-reaction', reaction);
       mainBtn.classList.add('has-reaction', 'liked');
       mainBtn.style.color = color;
-      if (iconEl) iconEl.textContent = emoji;
+      if (iconEl) iconEl.innerHTML = fbReactionIcon(reaction);
       if (labelEl) labelEl.textContent = label;
     }
     box.classList.remove('tray-open');
@@ -1704,7 +1725,7 @@
       mainBtn.setAttribute('data-active-reaction', 'like');
       mainBtn.classList.add('has-reaction', 'liked');
       mainBtn.style.color = '#1877f2';
-      if (iconEl) iconEl.textContent = '👍';
+      if (iconEl) iconEl.innerHTML = fbReactionIcon('like');
       if (labelEl) labelEl.textContent = 'Me gusta';
       if (countEl) countEl.textContent = count + 1;
     }
@@ -1750,51 +1771,131 @@
       name: 'Mariana González',
       role: '29 años • Emprendedora Independiente',
       medal: '<i class="fi fi-rr-medal"></i>',
-      photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80',
+      photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=625&auto=format&fit=crop&crop=faces&q=80',
       duration: '2:45 min',
       totalSec: 165,
-      title: 'Cómo logré ahorrar e invertir el 35% de mis ingresos',
-      badge: '<i class="fi fi-rr-chart-line-up"></i> +35% de ahorro mensual e inversión activa',
-      quote: 'Siempre creí que la educación financiera era para ricos o cursos de vendehumos. Esta plataforma me dio plantillas simples que apliqué de inmediato. Pasé de no saber a dónde se iba mi dinero a invertir mensualmente.',
-      defaultComment: '<strong>Carlos R.:</strong> "Mariana, qué gran cambio. Yo también empecé con las plantillas y son oro puro."'
     },
     jorge: {
       name: 'Jorge Martínez',
       role: 'Vendedor Profesional • 28 años',
       medal: '<i class="fi fi-rr-medal"></i>',
-      photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=80',
+      photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&h=625&auto=format&fit=crop&crop=faces&q=80',
       duration: '3:12 min',
       totalSec: 192,
-      title: 'De vivir al día con comisiones a tener 6 meses de fondo de emergencia',
-      badge: '<i class="fi fi-rr-shield-check"></i> Fondo de emergencia completo garantizado',
-      quote: 'Pasaba de comisión en comisión sin guardar nada y ahora ya tengo mi fondo de emergencia. El curso me enseñó a planear, ser constante y entender lo que el cliente realmente necesita.',
-      defaultComment: '<strong>Laura T.:</strong> "¡Felicidades Jorge! Aplicar hábitos atómicos en el ahorro cambia por completo las finanzas."'
     },
     ana: {
       name: 'Ana López',
       role: '25 años • Enfermera',
       medal: '<i class="fi fi-rr-medal"></i>',
-      photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&auto=format&fit=crop&q=80',
+      photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&h=625&auto=format&fit=crop&crop=faces&q=80',
       duration: '2:18 min',
       totalSec: 138,
-      title: 'Liquidando $28,500 MXN en deudas con presupuesto base cero',
-      badge: '<i class="fi fi-rr-money-bill-wave"></i> $28,500 MXN en deudas totalmente liquidadas',
-      quote: 'Tenía varias deudas pequeñas que me ahogaban y no veía la salida. Aprendí a hacer un presupuesto base cero y a negociar. En 8 meses saldé todo y ahora ahorro el 20% de mi sueldo.',
-      defaultComment: '<strong>Dr. Mendoza:</strong> "Admirable Ana, en el sector salud los horarios son duros pero organizarte hace toda la diferencia."'
     },
     roberto: {
       name: 'Roberto y Silvia',
       role: '41 años • Pareja y padres de familia',
       medal: '<i class="fi fi-rr-shield-check"></i>',
-      photo: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=500&auto=format&fit=crop&q=80',
+      photo: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=500&h=625&auto=format&fit=crop&crop=faces&q=80',
       duration: '3:30 min',
       totalSec: 210,
-      title: 'Paz financiera en familia: construyendo el fondo universitario',
-      badge: '<i class="fi fi-rr-home"></i> Plan patrimonial y fondo educativo consolidado',
-      quote: 'El dinero era motivo de discusiones cada fin de mes. Al tomar el curso juntos fijamos metas claras para la educación de nuestros hijos. Hoy tenemos tranquilidad y control total de nuestra economía familiar.',
-      defaultComment: '<strong>Familia Ramos:</strong> "Qué inspiración ver a una pareja crecer financieramente de la mano."'
     }
   };
+
+  // ── Reproductor de video simulado dentro de las tarjetas ──
+  var cardVideoTimers = {};
+  var CARD_PLAY_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+  var CARD_PAUSE_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+
+  function initCardVideos() {
+    document.querySelectorAll('.mock-student-card').forEach(function(card) {
+      if (card.getAttribute('data-video-ready')) return;
+      card.setAttribute('data-video-ready', '1');
+      var preview = card.querySelector('.msc-video-preview');
+      if (!preview) return;
+      var key = card.getAttribute('data-student');
+      if (!key) {
+        var m = (card.getAttribute('onclick') || '').match(/openStudentTestimonial\('([^']+)'\)/);
+        key = m ? m[1] : 'mariana';
+        card.setAttribute('data-student', key);
+      }
+      var play = preview.querySelector('.msc-video-play');
+      if (play) {
+        play.removeAttribute('aria-hidden');
+        play.setAttribute('role', 'button');
+        play.setAttribute('tabindex', '0');
+        play.setAttribute('aria-label', 'Abrir y reproducir testimonio');
+        play.addEventListener('click', function(ev) { ev.stopPropagation(); openStudentTestimonial(key); });
+        play.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); openStudentTestimonial(key); }
+        });
+      }
+    });
+  }
+
+  function resetCardVideo(card) {
+    var play = card.querySelector('.msc-video-play');
+    var fill = card.querySelector('.msc-card-progress span');
+    var timeEl = card.querySelector('.msc-card-time');
+    card.classList.remove('video-playing');
+    if (play) play.innerHTML = CARD_PLAY_ICON;
+    if (fill) fill.style.width = '0%';
+    if (timeEl) timeEl.textContent = '0:00';
+  }
+
+  function toggleCardVideo(card) {
+    var key = card.getAttribute('data-student') || 'mariana';
+    var data = studentDirectory[key];
+    var total = (data && data.totalSec) ? data.totalSec : 150;
+    var play = card.querySelector('.msc-video-play');
+    var fill = card.querySelector('.msc-card-progress span');
+    var timeEl = card.querySelector('.msc-card-time');
+
+    if (cardVideoTimers[key]) {
+      clearInterval(cardVideoTimers[key]);
+      delete cardVideoTimers[key];
+      card.classList.remove('video-playing');
+      if (play) play.innerHTML = CARD_PLAY_ICON;
+      return;
+    }
+
+    Object.keys(cardVideoTimers).forEach(function(k) {
+      clearInterval(cardVideoTimers[k]);
+      delete cardVideoTimers[k];
+    });
+    document.querySelectorAll('.mock-student-card.video-playing').forEach(resetCardVideo);
+
+    card.classList.add('video-playing');
+    if (play) play.innerHTML = CARD_PAUSE_ICON;
+    var sec = 0;
+
+    function tick() {
+      sec++;
+      var pct = Math.min(100, (sec / total) * 100);
+      if (fill) fill.style.width = pct + '%';
+      if (timeEl) {
+        var mm = Math.floor(sec / 60), ss = sec % 60;
+        var tmm = Math.floor(total / 60), tss = total % 60;
+        timeEl.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss + ' / ' + tmm + ':' + (tss < 10 ? '0' : '') + tss;
+      }
+      if (sec >= total) {
+        clearInterval(cardVideoTimers[key]);
+        delete cardVideoTimers[key];
+        resetCardVideo(card);
+      }
+    }
+    cardVideoTimers[key] = setInterval(tick, 1000);
+  }
+
+  function initStudentMedia() {
+    initCardVideos();
+    renderCardReactionEmojis();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStudentMedia);
+  } else {
+    initStudentMedia();
+  }
 
   var videoTimer = null;
   var videoIsPlaying = false;
@@ -1819,25 +1920,26 @@
     document.getElementById('svmRole').textContent = data.role;
     document.getElementById('svmAvatar').src = data.photo;
     document.getElementById('svmVideoPoster').src = data.photo;
+    var svmPosterFull = document.getElementById('svmVideoPosterFull');
+    if (svmPosterFull) svmPosterFull.src = data.photo;
     document.getElementById('svmDuration').textContent = data.duration;
-    document.getElementById('svmTitle').innerHTML = '<span><i class="fi fi-rr-film"></i></span> ' + data.title;
-    document.getElementById('svmBadge').innerHTML = '<span><i class="fi fi-rr-trophy"></i></span> ' + data.badge;
-    document.getElementById('svmQuote').textContent = data.quote;
-    document.getElementById('svmCommentsList').innerHTML = data.defaultComment;
+    var svmListEl = document.getElementById('svmCommentsList');
+    if (svmListEl) { svmListEl.innerHTML = ''; svmListEl.hidden = true; }
     lastTestimonialComment = '';
     discardTestimonialCommentShare();
     var svmInput = document.getElementById('svmNewComment');
     if (svmInput) svmInput.value = '';
 
-    // Reiniciar video simulado
+    // Reiniciar video simulado desde el inicio y reproducir al abrir
     videoTotalDuration = data.totalSec || 150;
-    videoCurrentSec = Math.floor(videoTotalDuration * 0.28);
+    videoCurrentSec = 0;
     updateVideoTimeDisplay();
 
     var modal = document.getElementById('studentVideoModal');
     if (modal) { modal.style.display = 'flex'; modal.classList.add('is-active'); }
     document.documentElement.classList.add('demo-modal-open');
     document.body.classList.add('demo-modal-open');
+    playTestimonialVideo();
   }
 
   // Compatibilidad con llamada previa
@@ -1878,6 +1980,8 @@
     }
     var soundwave = document.getElementById('svmSoundwave');
     if (soundwave) soundwave.style.opacity = '1';
+    var videoBox = document.querySelector('.svm-video-box');
+    if (videoBox) videoBox.classList.add('is-playing');
 
     clearInterval(videoTimer);
     videoTimer = setInterval(function() {
@@ -1901,6 +2005,8 @@
     }
     var soundwave = document.getElementById('svmSoundwave');
     if (soundwave) soundwave.style.opacity = '0.5';
+    var videoBox = document.querySelector('.svm-video-box');
+    if (videoBox) videoBox.classList.remove('is-playing');
   }
 
   function updateVideoTimeDisplay() {
@@ -1956,7 +2062,7 @@
     newMsg.style.marginTop = '6px';
     newMsg.style.borderLeft = '3px solid #10b981';
     newMsg.innerHTML = '<strong>Tú:</strong> "' + escapeSvmText(text) + '"';
-    list.appendChild(newMsg);
+    if (list) { list.appendChild(newMsg); list.hidden = false; }
     input.value = '';
     lastTestimonialComment = text;
     askToShareTestimonialComment();

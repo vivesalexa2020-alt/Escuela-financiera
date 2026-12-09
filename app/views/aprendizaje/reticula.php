@@ -184,9 +184,6 @@
             <h3>Plan de Estudios (3 Niveles)</h3>
             <p>Selecciona una materia para ver su temario.</p>
           </div>
-          <div class="reticula-resumen" id="reticulaResumen">
-            <!-- Se llena con JavaScript -->
-          </div>
         </div>
 
         <div style="display: flex; justify-content: flex-end; margin: 0 0 16px;">

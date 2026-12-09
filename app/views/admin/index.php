@@ -2048,8 +2048,40 @@ function setAdminTheme(theme){
 })();
 
 /* Cerrar sesión */
-function adminLogout(){
-  if(!confirm('¿Estás seguro de que deseas cerrar tu sesión administrativa?')) return;
+function adminConfirmarCerrarSesion() {
+  return new Promise(function (resolve) {
+    var overlay = document.createElement('div');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(3,24,16,0.55);display:flex;align-items:center;justify-content:center;z-index:100000;padding:20px;';
+    overlay.innerHTML =
+      '<div style="background:#fff;border-radius:18px;max-width:400px;width:100%;padding:28px 26px;box-shadow:0 18px 50px rgba(0,0,0,0.25);text-align:center;font-family:inherit;">' +
+        '<div style="width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#fee2e2;color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:28px;"><i class="fi fi-rr-sign-out-alt"></i></div>' +
+        '<h3 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#06402d;">&iquest;Cerrar sesi&oacute;n?</h3>' +
+        '<p style="margin:0 0 24px;font-size:15.5px;color:#64748b;line-height:1.5;">&iquest;Seguro que deseas salir de tu cuenta?</p>' +
+        '<div style="display:flex;gap:12px;justify-content:center;">' +
+          '<button type="button" data-accion="cancelar" style="flex:1;padding:12px 18px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;font-size:15.5px;cursor:pointer;">Cancelar</button>' +
+          '<button type="button" data-accion="cerrar" style="flex:1;padding:12px 18px;border-radius:12px;border:none;background:#dc2626;color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;">Cerrar sesi&oacute;n</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    function cerrar(valor) {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      document.removeEventListener('keydown', onKey);
+      resolve(valor);
+    }
+    function onKey(ev) { if (ev.key === 'Escape') cerrar(false); }
+    overlay.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-accion]') : null;
+      if (btn) { cerrar(btn.getAttribute('data-accion') === 'cerrar'); return; }
+      if (ev.target === overlay) cerrar(false);
+    });
+    document.addEventListener('keydown', onKey);
+  });
+}
+
+async function adminLogout(){
+  if(!(await adminConfirmarCerrarSesion())) return;
   try{ localStorage.removeItem('edu_fin_session'); }catch(e){}
   fetch('api/index.php?endpoint=logout', {method:'POST', credentials:'include'}).finally(function(){
     window.location.href = 'index.php';

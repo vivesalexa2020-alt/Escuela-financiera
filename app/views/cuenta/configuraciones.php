@@ -267,13 +267,6 @@
                 </span>
                 <input type="checkbox" id="prefNovedades" onchange="togglePref('novedades', this.checked)">
               </label>
-              <div class="settings-field settings-field-theme">
-                <label for="prefTema">Tema de la interfaz</label>
-                <select id="prefTema" onchange="togglePref('tema', this.value)">
-                  <option value="claro">Claro</option>
-                  <option value="oscuro">Oscuro</option>
-                </select>
-              </div>
             </div>
           </article>
 
@@ -561,9 +554,6 @@
           Iniciar sesión
         </button>
       </form>
-      <p class="modal-switch-text">
-        ¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button>
-      </p>
     </div>
   </div>
 

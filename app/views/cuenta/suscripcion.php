@@ -92,7 +92,7 @@ $requiereLogin = $esCheckout && empty($user);
       </div>
       <h1>Inscripción a la Carrera de Educación Financiera</h1>
       <p>
-        18 meses en 3 niveles (Básico, Intermedio y Avanzado). Tu <strong>primer mes es 100% GRATIS</strong>; desde el <strong>segundo mes</strong> pagas <strong>$300 MXN/mes</strong> con cancelación libre.
+        18 meses en 3 niveles. Primer mes gratis; después $300 MXN/mes con cancelación libre.
       </p>
     </div>
   </section>
@@ -109,21 +109,21 @@ $requiereLogin = $esCheckout && empty($user);
           <span class="period">MXN / mes</span>
         </div>
         <p class="plan-desc">
-          Cancela cuando quieras, sin penalizaciones. Formación práctica con resultados reales.
+          Cancela cuando quieras, sin penalizaciones.
         </p>
 
         <ul class="benefit-list">
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Programa completo de 18 meses</strong>: 3 niveles (Básico, Intermedio y Avanzado).</span>
+            <span><strong>Programa de 18 meses</strong> en 3 niveles.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Método anti-deuda guiado</strong> con plantillas en Excel.</span>
+            <span><strong>Método anti-deuda</strong> con plantillas en Excel.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Fondo de emergencia e inversión inicial</strong>, sin rodeos.</span>
+            <span><strong>Fondo de emergencia</strong> e inversión inicial.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
@@ -306,7 +306,6 @@ $requiereLogin = $esCheckout && empty($user);
         </div>
         <button type="submit" class="btn-cta-yellow" style="width:100%;justify-content:center;margin-top:8px;">Iniciar sesión</button>
       </form>
-      <p class="modal-switch-text">¿No tienes cuenta? <button type="button" onclick="openSignupModal()">Crear cuenta</button></p>
     </div>
   </div>
 
