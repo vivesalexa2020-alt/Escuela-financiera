@@ -141,7 +141,7 @@
         <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-target"></i> Metas y H&aacute;bitos Financieros</span>
       </div>
       <h1>Mis <span>Metas Financieras</span></h1>
-      <p>Crea hábitos, simula decisiones y recupera el control de tus finanzas.</p>
+      <p>Crea hábitos y controla tus finanzas.</p>
     </div>
   </section>
 
@@ -194,17 +194,6 @@
         <div style="max-width: 680px;">
           <h2 style="font-size: 26.5px; font-weight: 900; color: #ffffff; margin: 0 0 6px;">Tu Centro de Metas Financieras</h2>
         </div>
-        <div style="display: flex; gap: 8px; background: rgba(255,255,255,0.12); padding: 8px 14px; border-radius: 14px; backdrop-filter: blur(4px);">
-          <div style="text-align: center; padding: 0 8px;">
-            <div style="font-size: 22.5px; font-weight: 900; color: #cbf63e;">3</div>
-            <div style="font-size: 13px; color: #e2e8f0; font-weight: 600;">Herramientas</div>
-          </div>
-          <div style="width: 1px; background: rgba(255,255,255,0.2);"></div>
-          <div style="text-align: center; padding: 0 8px;">
-            <div style="font-size: 22.5px; font-weight: 900; color: #fabb15;">$0</div>
-            <div style="font-size: 13px; color: #e2e8f0; font-weight: 600;">Acceso Libre</div>
-          </div>
-        </div>
       </div>
 
       <section class="metas-interactive-suite">
@@ -216,8 +205,7 @@
                   style="padding: 16px 20px; border-radius: 14px; font-weight: 800; font-size: 17px; border: 2px solid #00703C; cursor: pointer; display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #00703C 0%, #064e2e 100%); color: #ffffff; box-shadow: 0 6px 18px rgba(0,112,60,0.25); transition: all 0.25s ease; text-align: left;">
             <span style="font-size: 30.5px; background: rgba(255,255,255,0.2); width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;"><i class="fi fi-rr-target" style="font-size:24px;"></i></span>
             <div>
-              <div style="font-size: 17px; font-weight: 800;">1. Metas de Ahorro</div>
-              <div style="font-size: 14px; opacity: 0.9; font-weight: 500;">Calcula y visualiza tu progreso</div>
+              <div style="font-size: 17px; font-weight: 800;">Metas de Ahorro</div>
             </div>
           </button>
 
@@ -225,8 +213,7 @@
                   style="padding: 16px 20px; border-radius: 14px; font-weight: 800; font-size: 17px; border: 2px solid #e2e8f0; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #ffffff; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s ease; text-align: left;">
             <span style="font-size: 30.5px; background: #fef3c7; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #d97706;"><i class="fi fi-rr-trophy" style="font-size:24px;"></i></span>
             <div>
-              <div style="font-size: 17px; font-weight: 800;">2. Retos Semanales</div>
-              <div style="font-size: 14px; color: #64748b; font-weight: 500;">Desaf&iacute;os r&aacute;pidos con medallas</div>
+              <div style="font-size: 17px; font-weight: 800;">Retos Semanales</div>
             </div>
           </button>
 
@@ -234,8 +221,7 @@
                   style="padding: 16px 20px; border-radius: 14px; font-weight: 800; font-size: 17px; border: 2px solid #e2e8f0; cursor: pointer; display: flex; align-items: center; gap: 12px; background: #ffffff; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.25s ease; text-align: left;">
             <span style="font-size: 30.5px; background: #fee2e2; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #dc2626;"><i class="fi fi-rr-shield-check" style="font-size:24px;"></i></span>
             <div>
-              <div style="font-size: 17px; font-weight: 800;">3. M&eacute;todo Anti-Deuda</div>
-              <div style="font-size: 14px; color: #64748b; font-weight: 500;">Estrategia Bola de Nieve</div>
+              <div style="font-size: 17px; font-weight: 800;">M&eacute;todo Anti-Deuda</div>
             </div>
           </button>
 
@@ -293,7 +279,7 @@
               <h3 style="font-size: 22.5px; font-weight: 900; color: #0f172a; margin: 0 0 4px;">Tus Metas Activas</h3>
             </div>
             <button type="button" onclick="restablecerMetasEjemplo()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer;">
-              <i class="fi fi-rr-refresh"></i> Cargar Metas Recomendadas
+              <i class="fi fi-rr-refresh"></i> Metas recomendadas
             </button>
           </div>
 
@@ -349,18 +335,15 @@
           <div style="background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%); border-radius: 18px; border: 1.5px solid #fecdd3; padding: 26px; box-shadow: 0 6px 20px rgba(225,29,72,0.06); margin-bottom: 26px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
               <div>
-                <span style="background: #ffe4e6; color: #e11d48; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 8px;">
-                  <i class="fi fi-rr-snowflakes"></i> M&eacute;todo Comprobado
-                </span>
                 <h3 style="font-size: 24.5px; font-weight: 900; color: #881337; margin: 0 0 6px;">&iquest;C&oacute;mo funciona la Bola de Nieve?</h3>
                 <p style="font-size: 16px; color: #4c0519; margin: 0; max-width: 680px; line-height: 1.5;">
-                  Paga el mínimo en todas y concentra tu dinero extra en <strong>liquidar la deuda más pequeña</strong>. Al saldarla, suma ese pago a la siguiente.
+                  Paga el mínimo en todas y concentra el extra en la <strong>deuda más pequeña</strong>; al saldarla, suma ese pago a la siguiente.
                 </p>
               </div>
 
               <!-- APORTE EXTRA MENSUAL VIBRANTE -->
               <div style="background: #ffffff; padding: 12px 18px; border-radius: 12px; border: 2px solid #fb7185; box-shadow: 0 4px 12px rgba(225,29,72,0.1);">
-                <label style="font-size: 14px; font-weight: 800; color: #9f1239; display: block; margin-bottom: 4px;"><i class="fi fi-rr-bolt"></i> Aporte extra mensual:</label>
+                <label style="font-size: 14px; font-weight: 800; color: #9f1239; display: block; margin-bottom: 4px;"><i class="fi fi-rr-bolt"></i> Aporte extra:</label>
                 <div style="display: flex; align-items: center; gap: 6px;">
                   <span style="font-size: 18px; font-weight: 900; color: #e11d48;">$</span>
                   <input type="number" id="inputAporteExtraBola" value="1000" min="0" step="200" oninput="calcularBolaDeNieve()" 
@@ -375,12 +358,12 @@
               <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 15.5px;">
                 <thead>
                   <tr style="background: linear-gradient(90deg, #ffedd5 0%, #fed7aa 100%); color: #7c2d12; font-weight: 800;">
-                    <th style="padding: 12px 16px;">Prioridad de Pago</th>
-                    <th style="padding: 12px 16px;">Compromiso</th>
-                    <th style="padding: 12px 16px;">Saldo Restante</th>
-                    <th style="padding: 12px 16px;">Pago M&iacute;nimo</th>
-                    <th style="padding: 12px 16px;">Tasa Anual</th>
-                    <th style="padding: 12px 16px; text-align: center;">Eliminar</th>
+                    <th style="padding: 12px 16px;">Prioridad</th>
+                    <th style="padding: 12px 16px;">Deuda</th>
+                    <th style="padding: 12px 16px;">Saldo</th>
+                    <th style="padding: 12px 16px;">M&iacute;nimo</th>
+                    <th style="padding: 12px 16px;">Tasa</th>
+                    <th style="padding: 12px 16px; text-align: center;"></th>
                   </tr>
                 </thead>
                 <tbody id="tablaDeudasBody">
@@ -577,11 +560,10 @@
                 '<div style="background:#ffffff; border-radius: 12px; padding: 14px; margin-bottom: 14px; border: 1px solid rgba(0,0,0,0.05);">' +
                   '<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">' +
                     '<div>' +
-                      '<span style="font-size: 13px; color:#64748b; font-weight: 700; text-transform: uppercase;">Llevas ahorrado</span>' +
                       '<div style="font-size: 22.5px; font-weight: 900; color:#0f172a;">$' + m.actual.toLocaleString('es-MX') + ' <span style="font-size: 14px; color:#64748b;">MXN</span></div>' +
                     '</div>' +
                     '<div style="text-align: right;">' +
-                      '<span style="font-size: 13px; color:#64748b; font-weight: 700; text-transform: uppercase;">Meta final</span>' +
+                      '<span style="font-size: 13px; color:#64748b; font-weight: 700; text-transform: uppercase;">Meta</span>' +
                       '<div style="font-size: 17px; font-weight: 800; color:#475569;">$' + m.objetivo.toLocaleString('es-MX') + '</div>' +
                     '</div>' +
                   '</div>' +
@@ -591,15 +573,15 @@
                   '</div>' +
 
                   '<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700;">' +
-                    '<span style="color:' + th.badgeColor + ';">' + pct + '% Completado</span>' +
-                    '<span style="color:#64748b;">Faltan: $' + restante.toLocaleString('es-MX') + '</span>' +
+                    '<span style="color:' + th.badgeColor + ';">' + pct + '%</span>' +
+                    '<span style="color:#64748b;">Falta $' + restante.toLocaleString('es-MX') + '</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
 
               '<div style="border-top: 1px solid rgba(0,0,0,0.06); padding-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">' +
                 '<span style="font-size: 14.5px; color:#334155; font-weight: 700;">' +
-                  (restante === 0 ? '<i class="fi fi-sr-sparkles" style="color:#f59e0b;"></i> &iexcl;META LOGRADA!' : '<i class="fi fi-rr-clock"></i> Llegar&aacute;s en <strong>' + meses + ' mes(es)</strong>') +
+                  (restante === 0 ? '<i class="fi fi-sr-sparkles" style="color:#f59e0b;"></i> &iexcl;META LOGRADA!' : '<i class="fi fi-rr-clock"></i> <strong>' + meses + (meses === 1 ? ' mes' : ' meses') + '</strong>') +
                 '</span>' +
                 '<div style="display: flex; gap: 6px;">' +
                   '<button type="button" onclick="abonarMeta(' + m.id + ', 500)" style="padding: 7px 12px; font-size: 14px; font-weight: 800; background:#ffffff; color:' + th.badgeColor + '; border:1.5px solid ' + th.border + '; border-radius:8px; cursor:pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">+$500</button>' +
@@ -647,20 +629,64 @@
           }
         }
 
+        let metaPorEliminarId = null;
+
         function eliminarMeta(id) {
-          if (confirm('&iquest;Deseas eliminar esta meta?')) {
-            misMetas = misMetas.filter(m => m.id !== id);
-            guardarMetas();
-            renderMetasCards();
-          }
+          metaPorEliminarId = id;
+          abrirModalEliminarMeta();
         }
+
+        function abrirModalEliminarMeta() {
+          cerrarModalEliminarMeta();
+          const overlay = document.createElement('div');
+          overlay.id = 'modalEliminarMeta';
+          overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px;';
+          overlay.innerHTML =
+            '<div role="dialog" aria-modal="true" aria-labelledby="tituloEliminarMeta" style="background:#ffffff;border-radius:18px;max-width:380px;width:100%;padding:28px 24px 22px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.25);">' +
+              '<div style="width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#fef2f2;color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:24px;"><i class="fi fi-rr-trash"></i></div>' +
+              '<h3 id="tituloEliminarMeta" style="margin:0 0 8px;font-size:19px;font-weight:900;color:#0f172a;">&iquest;Deseas eliminar esta meta?</h3>' +
+              '<p style="margin:0 0 20px;font-size:14.5px;color:#64748b;line-height:1.5;">Esta acci&oacute;n no se puede deshacer.</p>' +
+              '<div style="display:flex;gap:10px;">' +
+                '<button type="button" onclick="cancelarEliminarMeta()" style="flex:1;padding:11px 16px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-weight:800;font-size:15px;cursor:pointer;">Cancelar</button>' +
+                '<button type="button" onclick="confirmarEliminarMeta()" style="flex:1;padding:11px 16px;border-radius:10px;border:none;background:#e11d48;color:#ffffff;font-weight:800;font-size:15px;cursor:pointer;">Eliminar</button>' +
+              '</div>' +
+            '</div>';
+          overlay.addEventListener('click', function(ev) { if (ev.target === overlay) cancelarEliminarMeta(); });
+          document.body.appendChild(overlay);
+          const botones = overlay.querySelectorAll('button');
+          if (botones[1]) botones[1].focus();
+        }
+
+        function cerrarModalEliminarMeta() {
+          const overlay = document.getElementById('modalEliminarMeta');
+          if (overlay) overlay.remove();
+        }
+
+        function cancelarEliminarMeta() {
+          metaPorEliminarId = null;
+          cerrarModalEliminarMeta();
+        }
+
+        function confirmarEliminarMeta() {
+          const id = metaPorEliminarId;
+          cerrarModalEliminarMeta();
+          metaPorEliminarId = null;
+          if (id === null) return;
+          misMetas = misMetas.filter(m => m.id !== id);
+          guardarMetas();
+          renderMetasCards();
+        }
+
+        document.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Escape' && document.getElementById('modalEliminarMeta')) cancelarEliminarMeta();
+        });
 
         // --- 3. LOGICA RETOS SEMANALES COLORIDOS ---
         const RETOS_STORAGE_KEY = 'edu_fin_retos_status_v2';
         const LISTA_RETOS = [
           {
             id: 'r1',
-            titulo: 'Reto 1: Detecta y Elimina tus Fugas Hormiga',
+            titulo: 'Detecta y Elimina tus Fugas Hormiga',
             desc: 'Anota tus gastos hormiga y elimina 2. Ahorra $50 MXN al d&iacute;a.',
             ahorro: '$350 MXN en 7 d&iacute;as',
             duracion: '1 Semana',
@@ -669,7 +695,7 @@
           },
           {
             id: 'r2',
-            titulo: 'Reto 2: Construye tu Colch&oacute;n de Paz Mental',
+            titulo: 'Construye tu Colch&oacute;n de Paz Mental',
             desc: 'Aparta $1,000 MXN para emergencias reales.',
             ahorro: '$1,000 MXN ahorrados',
             duracion: '15 d&iacute;as',
@@ -678,7 +704,7 @@
           },
           {
             id: 'r3',
-            titulo: 'Reto 3: Fin de Semana Cero Gastos Innecesarios',
+            titulo: 'Fin de Semana Cero Gastos Innecesarios',
             desc: 'Fin de semana sin gastos: casa, paseos y amigos.',
             ahorro: '$400 a $800 MXN libres',
             duracion: 'Fin de semana',
@@ -687,7 +713,7 @@
           },
           {
             id: 'r4',
-            titulo: 'Reto 4: Auditor&iacute;a de Suscripciones Fantasma',
+            titulo: 'Auditor&iacute;a de Suscripciones Fantasma',
             desc: 'Revisa tus cobros autom&aacute;ticos y cancela 1 suscripci&oacute;n que no uses.',
             ahorro: '$150 a $350 MXN al mes',
             duracion: '15 minutos',
@@ -696,7 +722,7 @@
           },
           {
             id: 'r5',
-            titulo: 'Reto 5: Tu Primer Paso en CETES / Renta Fija',
+            titulo: 'Tu Primer Paso en CETES / Renta Fija',
             desc: 'Aparta tus primeros $100 MXN en CETES Directo.',
             ahorro: 'H&aacute;bito de inversi&oacute;n',
             duracion: '1 d&iacute;a',
@@ -750,7 +776,7 @@
                     '<span style="font-size: 13px; font-weight: 800; background:' + (completado ? '#a7f3d0' : th.badgeBg) + '; color:' + (completado ? '#064e3b' : th.badgeColor) + '; padding: 3px 8px; border-radius: 6px;">' + r.duracion + '</span>' +
                   '</div>' +
                   '<p style="font-size: 15.5px; color:' + (completado ? '#047857' : '#475569') + '; margin: 0 0 6px; line-height: 1.45;">' + r.desc + '</p>' +
-                  '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> Recompensa: ' + r.ahorro + '</div>' +
+                  '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> ' + r.ahorro + '</div>' +
                 '</div>' +
               '</div>' +
               '<div>' +
@@ -790,9 +816,9 @@
           misDeudas.sort((a, b) => a.saldo - b.saldo);
 
           const badgeStyles = [
-            { bg: '#fee2e2', color: '#b91c1c', border: '#fca5a5', label: '<i class="fi fi-rr-flame"></i> Paso 1: Pagar Primero' },
-            { bg: '#fef3c7', color: '#b45309', border: '#fcd34d', label: '<i class="fi fi-rr-clock"></i> Paso 2: Pagar M&iacute;nimo' },
-            { bg: '#e0f2fe', color: '#0369a1', border: '#7dd3fc', label: '<i class="fi fi-rr-shield-check"></i> Paso 3: Al Final' }
+            { bg: '#fee2e2', color: '#b91c1c', border: '#fca5a5', label: '<i class="fi fi-rr-flame"></i> 1 · Primero' },
+            { bg: '#fef3c7', color: '#b45309', border: '#fcd34d', label: '<i class="fi fi-rr-clock"></i> 2 · M&iacute;nimo' },
+            { bg: '#e0f2fe', color: '#0369a1', border: '#7dd3fc', label: '<i class="fi fi-rr-shield-check"></i> 3 · Al final' }
           ];
 
           misDeudas.forEach((d, idx) => {
@@ -869,19 +895,19 @@
           resContainer.innerHTML = 
             '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px;">' +
               '<div style="background:#fff1f2; padding:18px; border-radius:14px; border:1.5px solid #fecdd3;">' +
-                '<div style="font-size:13.5px; color:#9f1239; font-weight:800; text-transform:uppercase;">Deuda Consolidada</div>' +
+                '<div style="font-size:13.5px; color:#9f1239; font-weight:800; text-transform:uppercase;">Deuda total</div>' +
                 '<div style="font-size:26.5px; font-weight:900; color:#be123c; margin-top:4px;">$' + totalDeuda.toLocaleString('es-MX') + ' MXN</div>' +
               '</div>' +
               '<div style="background:#f0fdf4; padding:18px; border-radius:14px; border:1.5px solid #bbf7d0;">' +
-                '<div style="font-size:13.5px; color:#166534; font-weight:800; text-transform:uppercase;">Flujo Mensual Anti-Deuda</div>' +
+                '<div style="font-size:13.5px; color:#166534; font-weight:800; text-transform:uppercase;">Pago mensual</div>' +
                 '<div style="font-size:26.5px; font-weight:900; color:#15803d; margin-top:4px;">$' + flujoTotal.toLocaleString('es-MX') + ' MXN</div>' +
               '</div>' +
               '<div style="background:#f0f9ff; padding:18px; border-radius:14px; border:1.5px solid #bae6fd;">' +
-                '<div style="font-size:13.5px; color:#0369a1; font-weight:800; text-transform:uppercase;">Meses para Ser Libre</div>' +
-                '<div style="font-size:26.5px; font-weight:900; color:#0284c7; margin-top:4px;">' + mesesEst + ' mes(es)</div>' +
+                '<div style="font-size:13.5px; color:#0369a1; font-weight:800; text-transform:uppercase;">Meses</div>' +
+                '<div style="font-size:26.5px; font-weight:900; color:#0284c7; margin-top:4px;">' + mesesEst + (mesesEst === 1 ? ' mes' : ' meses') + '</div>' +
               '</div>' +
               '<div style="background:#fefce8; padding:18px; border-radius:14px; border:1.5px solid #fef08a;">' +
-                '<div style="font-size:13.5px; color:#854d0e; font-weight:800; text-transform:uppercase;">Intereses que te Ahorras</div>' +
+                '<div style="font-size:13.5px; color:#854d0e; font-weight:800; text-transform:uppercase;">Interés ahorrado</div>' +
                 '<div style="font-size:26.5px; font-weight:900; color:#ca8a04; margin-top:4px;">+$' + interesesAhorradosEst.toLocaleString('es-MX') + ' MXN</div>' +
               '</div>' +
             '</div>';

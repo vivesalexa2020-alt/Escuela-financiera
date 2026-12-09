@@ -395,7 +395,6 @@
       <!-- Tab Contenido: Temario -->
       <div id="tabContent-temario" class="reticula-tab-pane" style="display: block;">
         <div class="reticula-modal-temario" style="margin: 0 0 16px;">
-          <h4>¿Qué incluye este curso?</h4>
           <ul id="reticulaModalTemario"></ul>
         </div>
       </div>

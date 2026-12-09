@@ -990,8 +990,11 @@ function updateAuthUI() {
     if (guestLoginBtn) guestLoginBtn.style.display = 'none';
     if (sidebarGuestLoginBtn) sidebarGuestLoginBtn.style.display = 'none';
 
-    if (protectedSection) protectedSection.style.display = 'block';
-    if (lockedBanner) lockedBanner.style.display = 'none';
+    const memActiva = (user.rol === 'admin') || (typeof tieneMembresiaActiva === 'function' && tieneMembresiaActiva());
+    if (protectedSection) protectedSection.style.display = memActiva ? 'block' : 'none';
+    if (lockedBanner) lockedBanner.style.display = memActiva ? 'none' : '';
+    const memBanner = document.getElementById('membershipLockBanner');
+    if (memBanner) memBanner.style.display = memActiva ? 'none' : '';
 
     // En index.php: mostrar panel del estudiante y ocultar portada
     if (studentDashboard) studentDashboard.style.display = 'block';
@@ -1014,8 +1017,10 @@ function updateAuthUI() {
     if (guestLoginBtn) guestLoginBtn.remove();
     if (sidebarGuestLoginBtn) sidebarGuestLoginBtn.style.display = 'inline-flex';
 
-    if (protectedSection) protectedSection.style.display = 'block';
-    if (lockedBanner) lockedBanner.style.display = 'none';
+    if (protectedSection) protectedSection.style.display = 'none';
+    if (lockedBanner) lockedBanner.style.display = '';
+    const memBannerGuest = document.getElementById('membershipLockBanner');
+    if (memBannerGuest) memBannerGuest.style.display = '';
 
     // En index.php: mostrar portada pública
     if (studentDashboard) studentDashboard.style.display = 'none';
@@ -1221,7 +1226,9 @@ function renderGastosHormiga() {
     '</article>';
   }).join('');
 
-  listEl.innerHTML = itemsHtml || '<div class="hormiga-empty">Todavía no has registrado gastos. Empieza con ese café o snack que compras casi sin pensar.</div>';
+  listEl.innerHTML = itemsHtml;
+  const listWrap = listEl.closest('.hormiga-list-wrap');
+  if (listWrap) listWrap.style.display = lista.length ? '' : 'none';
 
   const totalAnual = totalMensual * 12;
   const mensualEl = document.getElementById('hormigaMensual');
@@ -1415,9 +1422,9 @@ const RETICULA_ARRAY_KEY = 'edu_fin_reticula_';
 const RETICULA_PAGADAS_KEY = 'edu_fin_unidades_pagadas_';
 
 const RETICULA_SEMESTRES = [
-  { id: 1, nivel: 'Básico', titulo: 'Semestre 1 · Nivel 1 (Básico — Unidad 1 gratis)', limite: 4, requeridoPrevio: 0, gratis: true },
-  { id: 2, nivel: 'Intermedio', titulo: 'Semestre 2 · Nivel 2 (Intermedio)', limite: 4, requeridoPrevio: 4, gratis: false },
-  { id: 3, nivel: 'Avanzado', titulo: 'Semestre 3 · Nivel 3 (Avanzado)', limite: 4, requeridoPrevio: 1, gratis: false }
+  { id: 1, nivel: 'Básico', titulo: 'Nivel 1 · Básico', limite: 4, requeridoPrevio: 0, gratis: true },
+  { id: 2, nivel: 'Intermedio', titulo: 'Nivel 2 · Intermedio', limite: 4, requeridoPrevio: 4, gratis: false },
+  { id: 3, nivel: 'Avanzado', titulo: 'Nivel 3 · Avanzado', limite: 4, requeridoPrevio: 1, gratis: false }
 ];
 
 const RETICULA_MATERIAS = [
@@ -1454,7 +1461,7 @@ const RETICULA_MATERIAS = [
   {
     id: 'presupuesto', semestre: 1, icon: '<i class="fi fi-rr-money-bill-wave"></i>',
     nombre: 'Unidad 2: Aprende a gastar y no gastar de más',
-    desc: 'Domina la regla 50/30/20 y el presupuesto base cero: cada peso con un trabajo, sin sobrantes ni fugas de capital (Ramsey).',
+    desc: 'Regla 50/30/20 y presupuesto base cero: cada peso con un trabajo.',
     temario: ['Presupuesto base cero paso a paso (Ramsey)', 'Regla 50/30/20 aplicada con tu ingreso real', 'Las 7 fugas invisibles de tu quincena', 'Cómo negociar tus varitas de compra por impulso'],
     videos: [
       { titulo: 'El presupuesto base cero paso a paso (Ramsey)', url: 'https://www.youtube.com/embed/zA67rkRiGXI', duracion: '15:30' },
@@ -1720,13 +1727,6 @@ const RETICULA_EXTRAS = {
     videos: [
       { titulo: 'Sesgos cognitivos y dinero', url: 'https://www.youtube.com/embed/_7a55m4opPw', duracion: '16:05' },
       { titulo: 'Diario financiero en 30 días', url: 'https://www.youtube.com/embed/WF6qLnuh4EA', duracion: '14:32' }
-    ]
-  },
-  'presupuesto': {
-    temas: ['Presupuesto por bolsillos', 'Regla 50/30/20 con ingresos variables', 'Fondos para imprevistos menores', 'Revisión mensual de desviaciones'],
-    videos: [
-      { titulo: 'Presupuesto por bolsillos paso a paso', url: 'https://www.youtube.com/embed/zA67rkRiGXI', duracion: '15:30' },
-      { titulo: 'Presupuesto con ingresos variables', url: 'https://www.youtube.com/embed/xnDpXyRsKlU', duracion: '16:05' }
     ]
   },
   'gasto-hormiga': {
@@ -2633,7 +2633,7 @@ function openReticulaModal(id) {
   const estadoEl = document.getElementById('reticulaModalEstado');
   const actionEl = document.getElementById('reticulaModalAction');
 
-  if (levelEl) levelEl.textContent = (cfg ? cfg.titulo : 'Nivel ' + m.semestre) + ' · ' + m.icon;
+  if (levelEl) levelEl.textContent = cfg ? cfg.titulo : 'Nivel ' + m.semestre;
   if (titleEl) titleEl.textContent = m.nombre;
   if (descEl) descEl.textContent = m.desc;
   if (temarioEl) {
@@ -2779,8 +2779,8 @@ function openReticulaModal(id) {
       label = 'Inscribirme a esta materia';
     } else if (chk.motivo === 'pago') {
       tipo = 'info';
-      texto = '<i class="fi fi-sr-lock"></i> Solo la Unidad 1 (primer mes) es gratis. Para acceder a esta y las demás unidades necesitas la membresía de $300 MXN/mes (SPEI o Tarjeta).';
-      label = 'Pagar inscripción y desbloquear acceso →';
+      texto = '<i class="fi fi-sr-lock"></i> Solo la Unidad 1 es gratis. Las demás requieren membresía ($300/mes).';
+      label = 'Pagar y desbloquear →';
       deshabilitado = false;
     } else if (chk.motivo === 'bloqueado') {
       tipo = 'info';

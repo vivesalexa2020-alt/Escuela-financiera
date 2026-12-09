@@ -78,13 +78,19 @@ if (($user['rol'] ?? '') === 'admin') {
         </a>
 
         <div class="sidebar-nav-title">HERRAMIENTAS</div>
-        <a href="index.php?page=metas" class="sidebar-link <?= $currentPage === 'metas' ? 'active' : '' ?>">
+        <a href="index.php?page=metas" class="sidebar-link<?= $currentPage === 'metas' ? ' active' : '' ?><?= $tieneMembresia ? '' : ' sidebar-link-locked' ?>">
           <i class="fi fi-rr-target sidebar-icon"></i>
           <span>Metas</span>
+          <?php if (!$tieneMembresia): ?>
+            <span class="sidebar-pill-lock"><i class="fi fi-sr-lock"></i> Bloqueado</span>
+          <?php endif; ?>
         </a>
-        <a href="index.php?page=recursos" class="sidebar-link <?= $currentPage === 'recursos' ? 'active' : '' ?>">
+        <a href="index.php?page=recursos" class="sidebar-link<?= $currentPage === 'recursos' ? ' active' : '' ?><?= $tieneMembresia ? '' : ' sidebar-link-locked' ?>">
           <i class="fi fi-rr-calculator sidebar-icon"></i>
           <span>Recursos</span>
+          <?php if (!$tieneMembresia): ?>
+            <span class="sidebar-pill-lock"><i class="fi fi-sr-lock"></i> Bloqueado</span>
+          <?php endif; ?>
         </a>
 
         <div class="sidebar-nav-title">MI CUENTA</div>

@@ -216,7 +216,7 @@
 
           <div class="calc-result-box">
             <div style="font-size: 15px; font-weight: 600; color: var(--text-light-mint); text-transform: uppercase; letter-spacing: 0.05em;">Patrimonio Proyectado</div>
-            <div class="calc-result-val" id="calcTotalResult">$134,800</div>
+            <div class="calc-result-val" id="calcTotalResult">$127,922</div>
             <div style="font-size: 15px; color: #d2ebe0; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; display: flex; justify-content: space-around;">
               <div>
                 <span style="opacity: 0.8; font-size: 13.5px; display: block;">Total aportado:</span>
@@ -224,7 +224,7 @@
               </div>
               <div>
                 <span style="opacity: 0.8; font-size: 13.5px; display: block;">Intereses ganados:</span>
-                <strong id="calcInterest" style="color: var(--accent-lime); font-size: 16px;">$39,800</strong>
+                <strong id="calcInterest" style="color: var(--accent-lime); font-size: 16px;">$32,922</strong>
               </div>
             </div>
           </div>
@@ -314,7 +314,7 @@
         </div>
 
 
-        <div class="hormiga-list-wrap">
+        <div class="hormiga-list-wrap" style="display:none;">
           <div class="hormiga-list-head">
             <h3>Tu registro</h3>
             <button type="button" class="hormiga-clear" id="hormigaClearBtn">Vaciar registro</button>

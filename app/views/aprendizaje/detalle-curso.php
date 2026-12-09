@@ -3163,11 +3163,18 @@ function membresiaLocalActiva() {
         ? 'Desbloquea la Unidad ' + unidadObjetivo + ' con tu cuenta'
         : '¡Felicidades por completar la Unidad ' + unidadPrevia + '!';
       const subtitle = document.getElementById('saveProgressSubtitle');
-      if (subtitle) subtitle.textContent = esBloqueo
-        ? 'Inicia sesión y activa tu membresía para desbloquear ' + tituloObjetivo + '.'
-        : (unidadObjetivo === 2
-          ? 'Completaste 8 lecciones. Crea tu cuenta o inicia sesión para pagar tu membresía y continuar.'
-          : 'Completaste la Unidad ' + unidadPrevia + '. Paga tu membresía para desbloquear ' + tituloObjetivo + '.');
+      if (subtitle) {
+        if (esBloqueo) {
+          subtitle.style.display = '';
+          subtitle.textContent = 'Inicia sesión y activa tu membresía para desbloquear ' + tituloObjetivo + '.';
+        } else if (unidadObjetivo === 2) {
+          subtitle.textContent = '';
+          subtitle.style.display = 'none';
+        } else {
+          subtitle.style.display = '';
+          subtitle.textContent = 'Completaste la Unidad ' + unidadPrevia + '. Paga tu membresía para desbloquear ' + tituloObjetivo + '.';
+        }
+      }
       const lessons = document.getElementById('saveProgressLessons');
       if (lessons) lessons.innerHTML = '<strong>' + (unidadPrevia * 8) + '/' + TOTAL_LECCIONES + '</strong> lecciones';
       const foot = document.querySelector('.save-modal-foot-note');

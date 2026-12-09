@@ -91,9 +91,7 @@ $requiereLogin = $esCheckout && empty($user);
         <span><i class="fi fi-sr-lock"></i> Inversión en tu futuro</span>
       </div>
       <h1>Inscripción a la Carrera de Educación Financiera</h1>
-      <p>
-        18 meses en 3 niveles. Primer mes gratis; después $300 MXN/mes con cancelación libre.
-      </p>
+      <p>Primer mes gratis. Después $300 MXN/mes.</p>
     </div>
   </section>
 
@@ -115,23 +113,19 @@ $requiereLogin = $esCheckout && empty($user);
         <ul class="benefit-list">
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Programa de 18 meses</strong> en 3 niveles.</span>
+            <span>Programa de 18 meses en 3 niveles.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Método anti-deuda</strong> con plantillas en Excel.</span>
+            <span>Plantillas en Excel anti-deuda.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Fondo de emergencia</strong> e inversión inicial.</span>
+            <span>Calculadoras y recursos exclusivos.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Calculadoras interactivas</strong> y recursos exclusivos.</span>
-          </li>
-          <li>
-            <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Certificado de acreditación</strong> por cada nivel.</span>
+            <span>Certificado por nivel.</span>
           </li>
         </ul>
       </div>
@@ -139,7 +133,6 @@ $requiereLogin = $esCheckout && empty($user);
       <!-- COLUMNA 2: PAGO Y DATOS BANCARIOS -->
       <div class="checkout-card">
         <h3>Elige tu método de pago</h3>
-        <p class="subtitle">Activación rápida y segura de tu cuenta</p>
 
         <!-- SELECTOR DE MÉTODO -->
         <div class="payment-methods-grid">
@@ -147,7 +140,6 @@ $requiereLogin = $esCheckout && empty($user);
             <input type="radio" name="paymethod" id="paySpei" checked>
             <div class="method-details">
               <h5><i class="fi fi-rr-bank"></i> Transferencia SPEI</h5>
-              <p>Directo desde tu app bancaria.</p>
             </div>
           </label>
 
@@ -155,7 +147,6 @@ $requiereLogin = $esCheckout && empty($user);
             <input type="radio" name="paymethod" id="payCard">
             <div class="method-details">
               <h5><i class="fi fi-rr-credit-card"></i> Tarjeta Débito/Crédito</h5>
-              <p>Cobro seguro en línea.</p>
             </div>
           </label>
         </div>
@@ -192,7 +183,7 @@ $requiereLogin = $esCheckout && empty($user);
           </div>
 
           <p style="font-size: 13.5px; color: var(--gris-medio); margin-top: 14px;">
-            <i class="fi fi-rr-bulb"></i> <em>Conserva tu comprobante. Activaremos tu cuenta al confirmar el pago.</em>
+            <i class="fi fi-rr-bulb"></i> <em>Conserva tu comprobante.</em>
           </p>
         </div>
 
@@ -221,9 +212,6 @@ $requiereLogin = $esCheckout && empty($user);
         <div class="form-group" style="margin-top:16px;">
           <label for="payReference">Referencia o folio *</label>
           <input type="text" id="payReference" maxlength="100" placeholder="Ej. EDU-8429-123456" autocomplete="off">
-          <small style="display:block;margin-top:6px;color:var(--gris-medio);">
-            Referencia SPEI o número de autorización de tu tarjeta.
-          </small>
         </div>
 
         <?php if ($pagoPendiente): ?>
@@ -259,7 +247,6 @@ $requiereLogin = $esCheckout && empty($user);
         <?php else: ?>
           <div class="checkout-login-gate is-ready">
             <h4><i class="fi fi-rr-check-circle"></i> Sesión activa</h4>
-            <p>Sesión activa. Registra tu pago; se activa al confirmarse.</p>
           </div>
         <?php endif; ?>
 
