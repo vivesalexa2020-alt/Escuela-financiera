@@ -4975,12 +4975,10 @@
     }
 
     .msc-opt-emoji {
-      font-size: 27px;
+      font-size: 26px;
       line-height: 1;
       display: block;
       user-select: none;
-      font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "EmojiOne Color", "Android Emoji", "Segoe UI Symbol", sans-serif;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
       transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
     }
 
@@ -5019,16 +5017,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1;
-      font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "EmojiOne Color", "Android Emoji", "Segoe UI Symbol", sans-serif;
-      transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
-    }
-
-    /* Emoji del botón principal en gris cuando aún no se reaccionó (estilo Facebook) */
-    .msc-reaction-main-btn:not(.has-reaction) .msc-btn-icon {
-      filter: grayscale(1);
-      opacity: 0.55;
+      transition: transform 0.2s ease;
     }
 
     @keyframes fbReactionPop {
