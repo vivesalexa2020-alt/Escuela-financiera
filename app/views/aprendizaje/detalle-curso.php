@@ -1961,10 +1961,15 @@ $unidadesAula = [
     window.onYouTubeIframeAPIReady = function() {
       initYouTubePlayer();
     };
+    // La API puede cargar antes de definirse el callback: inicializar si ya está lista
+    if (window.YT && window.YT.Player) {
+      initYouTubePlayer();
+    }
 
     function initYouTubePlayer() {
       const iframe = document.getElementById('lessonVideoIframe');
       if (!iframe || !window.YT || !window.YT.Player) return;
+      if (ytPlayer) return;
 
       try {
         ytPlayer = new YT.Player('lessonVideoIframe', {
@@ -2716,9 +2721,9 @@ function membresiaLocalActiva() {
       } catch (e) {}
     }
 
-    let MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas) * 8;
-    let accesoUnidad2Activo = unidadesDesbloqueadas.indexOf(2) !== -1;
-    let accesoUnidad3Activo = unidadesDesbloqueadas.indexOf(3) !== -1;
+    let MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas.filter(function(u) { return tieneAccesoAUnidad(u); })) * 8;
+    let accesoUnidad2Activo = tieneAccesoAUnidad(2);
+    let accesoUnidad3Activo = tieneAccesoAUnidad(3);
 
     function getUnidadInfo(unidad) {
       return UNIDADES_CATALOGO.find(function(u) { return Number(u.id) === Number(unidad); }) || null;
@@ -2789,7 +2794,8 @@ function membresiaLocalActiva() {
       if (overlay) overlay.classList.remove('active');
       vquizActiveCheckpoint = null;
 
-      // Actualizar reproductor de video
+      // Actualizar reproductor de video (inicializar API si aún no se conectó)
+      if (!ytPlayer && window.YT && window.YT.Player) initYouTubePlayer();
       const targetUrl = formatYTUrlWithAPI(data.videoUrl);
       const videoId = getYouTubeVideoId(data.videoUrl);
 
@@ -2960,9 +2966,7 @@ function membresiaLocalActiva() {
       }
 
       const sidebar = document.getElementById('sidebarLeft');
-      const conSesion = USUARIO_AUTENTICADO
-        || (typeof getCurrentUser === 'function' && !!getCurrentUser());
-      if (sidebar && (conAcceso || conSesion)) {
+      if (sidebar && conAcceso) {
         Array.prototype.forEach.call(
           sidebar.querySelectorAll('.sidebar-pill-free, .sidebar-pill-lock'),
           function (pill) { pill.remove(); }
@@ -2975,9 +2979,9 @@ function membresiaLocalActiva() {
     }
 
     function actualizarUnidadesPorAcceso() {
-      accesoUnidad2Activo = unidadesDesbloqueadas.indexOf(2) !== -1;
-      accesoUnidad3Activo = unidadesDesbloqueadas.indexOf(3) !== -1;
-      MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas) * 8;
+      accesoUnidad2Activo = tieneAccesoAUnidad(2);
+      accesoUnidad3Activo = tieneAccesoAUnidad(3);
+      MAX_FREE_LESSON = Math.max.apply(null, unidadesDesbloqueadas.filter(function(u) { return tieneAccesoAUnidad(u); })) * 8;
 
       const unidad1Completada = unidadesCompletadas.indexOf(1) !== -1;
       const badge1 = document.querySelector('#unitBar1 .unit-badge');
@@ -3039,7 +3043,15 @@ function membresiaLocalActiva() {
     }
 
     function tieneAccesoAUnidad(unidad) {
-      return unidadesDesbloqueadas.indexOf(Number(unidad)) !== -1;
+      unidad = Number(unidad);
+      if (unidad <= 1) return true;
+      if (typeof getCurrentUser === 'function') {
+        const u = getCurrentUser();
+        if (u && u.rol === 'admin') return true;
+      }
+      if (unidadesDesbloqueadas.indexOf(unidad) === -1) return false;
+      // Secuencial: primero terminar la unidad anterior; luego pagar la siguiente
+      return unidadesCompletadas.indexOf(unidad - 1) !== -1;
     }
 
     function marcarUnidadCompletada(unidad) {

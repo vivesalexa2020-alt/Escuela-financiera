@@ -733,11 +733,19 @@
 
         let estadosRetos = {};
 
+        const RETOS_ELIMINADOS_KEY = 'edu_fin_retos_eliminados_v1';
+        let retosEliminados = [];
+        let retoPorEliminarId = null;
+
         function cargarRetos() {
           const guardados = localStorage.getItem(RETOS_STORAGE_KEY);
           if (guardados) {
             try { estadosRetos = JSON.parse(guardados); } catch(e) { estadosRetos = {}; }
           }
+          try {
+            retosEliminados = JSON.parse(localStorage.getItem(RETOS_ELIMINADOS_KEY) || '[]');
+            if (!Array.isArray(retosEliminados)) retosEliminados = [];
+          } catch(e) { retosEliminados = []; }
           renderRetos();
         }
 
@@ -746,9 +754,14 @@
           if (!container) return;
           container.innerHTML = '';
 
+          const retosVisibles = LISTA_RETOS.filter(r => retosEliminados.indexOf(r.id) === -1);
+          if (!retosVisibles.length) {
+            container.innerHTML = '<div style="text-align:center;padding:28px 20px;background:#ffffff;border:2px dashed #cbd5e1;border-radius:16px;color:#475569;font-size:15px;font-weight:700;">No tienes retos activos. <button type="button" onclick="restaurarRetos()" style="margin-left:8px;padding:8px 16px;border-radius:20px;border:none;background:#00703C;color:#ffffff;font-weight:800;font-size:14px;cursor:pointer;">Restaurar retos</button></div>';
+          }
+
           let cumplidos = 0;
 
-          LISTA_RETOS.forEach(r => {
+          retosVisibles.forEach(r => {
             const completado = !!estadosRetos[r.id];
             if (completado) cumplidos++;
             const th = r.theme;
@@ -779,7 +792,8 @@
                   '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> ' + r.ahorro + '</div>' +
                 '</div>' +
               '</div>' +
-              '<div>' +
+              '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">' +
+                '<button type="button" onclick="eliminarReto(\'' + r.id + '\')" title="Eliminar reto" aria-label="Eliminar reto" style="background:#fff1f2;border:1px solid #fecdd3;color:#e11d48;width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i class="fi fi-rr-trash"></i></button>' +
                 '<button type="button" onclick="toggleReto(\'' + r.id + '\')" style="padding: 10px 20px; border-radius: 24px; font-weight: 800; font-size: 15.5px; cursor: pointer; border: none; background:' + (completado ? '#10b981' : '#00703C') + '; color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.12); transition: transform 0.15s ease;">' +
                   (completado ? '<i class="fi fi-rr-check"></i> &iexcl;Logrado!' : 'Marcar Hecho') +
                 '</button>' +
@@ -788,10 +802,11 @@
             container.appendChild(card);
           });
 
-          const pct = Math.round((cumplidos / LISTA_RETOS.length) * 100);
+          const totalRetos = retosVisibles.length;
+          const pct = totalRetos ? Math.round((cumplidos / totalRetos) * 100) : 0;
           const contadorEl = document.getElementById('contadorRetosTxt');
           const barraEl = document.getElementById('barraProgresoRetos');
-          if (contadorEl) contadorEl.textContent = cumplidos + ' / ' + LISTA_RETOS.length;
+          if (contadorEl) contadorEl.textContent = cumplidos + ' / ' + totalRetos;
           if (barraEl) barraEl.style.width = pct + '%';
         }
 
@@ -801,12 +816,81 @@
           renderRetos();
         }
 
+        function eliminarReto(id) {
+          retoPorEliminarId = id;
+          const reto = LISTA_RETOS.find(r => r.id === id);
+          cerrarModalEliminarReto();
+          const overlay = document.createElement('div');
+          overlay.id = 'modalEliminarReto';
+          overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px;';
+          overlay.innerHTML =
+            '<div role="dialog" aria-modal="true" aria-labelledby="tituloEliminarReto" style="background:#ffffff;border-radius:18px;max-width:380px;width:100%;padding:28px 24px 22px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.25);">' +
+              '<div style="width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#fef2f2;color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:24px;"><i class="fi fi-rr-trash"></i></div>' +
+              '<h3 id="tituloEliminarReto" style="margin:0 0 8px;font-size:19px;font-weight:900;color:#0f172a;">&iquest;Deseas eliminar este reto?</h3>' +
+              '<p style="margin:0 0 20px;font-size:14.5px;color:#64748b;line-height:1.5;">' + (reto ? reto.titulo : '') + '<br>Esta acci&oacute;n no se puede deshacer.</p>' +
+              '<div style="display:flex;gap:10px;">' +
+                '<button type="button" onclick="cancelarEliminarReto()" style="flex:1;padding:11px 16px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#334155;font-weight:800;font-size:15px;cursor:pointer;">Cancelar</button>' +
+                '<button type="button" onclick="confirmarEliminarReto()" style="flex:1;padding:11px 16px;border-radius:10px;border:none;background:#e11d48;color:#ffffff;font-weight:800;font-size:15px;cursor:pointer;">Eliminar</button>' +
+              '</div>' +
+            '</div>';
+          overlay.addEventListener('click', function(ev) { if (ev.target === overlay) cancelarEliminarReto(); });
+          document.body.appendChild(overlay);
+          const botonesReto = overlay.querySelectorAll('button');
+          if (botonesReto[1]) botonesReto[1].focus();
+        }
+
+        function cerrarModalEliminarReto() {
+          const overlay = document.getElementById('modalEliminarReto');
+          if (overlay) overlay.remove();
+        }
+
+        function cancelarEliminarReto() {
+          retoPorEliminarId = null;
+          cerrarModalEliminarReto();
+        }
+
+        function confirmarEliminarReto() {
+          const id = retoPorEliminarId;
+          cerrarModalEliminarReto();
+          retoPorEliminarId = null;
+          if (!id) return;
+          if (retosEliminados.indexOf(id) === -1) retosEliminados.push(id);
+          localStorage.setItem(RETOS_ELIMINADOS_KEY, JSON.stringify(retosEliminados));
+          renderRetos();
+        }
+
+        function restaurarRetos() {
+          retosEliminados = [];
+          localStorage.removeItem(RETOS_ELIMINADOS_KEY);
+          renderRetos();
+        }
+
+        document.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Escape' && document.getElementById('modalEliminarReto')) cancelarEliminarReto();
+        });
+
         // --- 4. LOGICA METODO BOLA DE NIEVE VIBRANTE ---
         let misDeudas = [
           { id: 1, nombre: 'Tienda Departamental (Ropa/Muebles)', saldo: 3500, minimo: 400, tasa: 42 },
           { id: 2, nombre: 'Tarjeta de Cr&eacute;dito Cl&aacute;sica', saldo: 12000, minimo: 900, tasa: 48 },
           { id: 3, nombre: 'Pr&eacute;stamo de N&oacute;mina', saldo: 28000, minimo: 1600, tasa: 28 }
         ];
+
+        const DEUDAS_BOLA_STORAGE_KEY = 'edu_fin_deudas_bola_v1';
+
+        function guardarDeudasBola() {
+          try { localStorage.setItem(DEUDAS_BOLA_STORAGE_KEY, JSON.stringify(misDeudas)); } catch(e) {}
+        }
+
+        function cargarDeudasBola() {
+          try {
+            const guardadas = localStorage.getItem(DEUDAS_BOLA_STORAGE_KEY);
+            if (guardadas !== null) {
+              const parsed = JSON.parse(guardadas);
+              if (Array.isArray(parsed)) misDeudas = parsed;
+            }
+          } catch(e) {}
+        }
 
         function renderTablaDeudas() {
           const tbody = document.getElementById('tablaDeudasBody');
@@ -860,6 +944,7 @@
             minimo: minimo,
             tasa: tasa
           });
+          guardarDeudasBola();
 
           document.getElementById('formAgregarDeuda').reset();
           renderTablaDeudas();
@@ -867,6 +952,7 @@
 
         function eliminarDeudaBola(id) {
           misDeudas = misDeudas.filter(d => d.id !== id);
+          guardarDeudasBola();
           renderTablaDeudas();
         }
 
@@ -917,6 +1003,7 @@
         document.addEventListener('DOMContentLoaded', function() {
           cargarMetasIniciales();
           cargarRetos();
+          cargarDeudasBola();
           renderTablaDeudas();
         });
       </script>

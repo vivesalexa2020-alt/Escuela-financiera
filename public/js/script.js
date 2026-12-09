@@ -914,10 +914,11 @@ async function syncMembresiaDesdeAPI() {
       const user = getCurrentUser();
       const email = (user && user.email) ? String(user.email).toLowerCase() : 'invitado';
       const key = MEMBRESIA_KEY + email;
-      const activa = data.membresia.tipo_membresia !== 'gratis' && !!data.membresia.activa;
+      const tipoLower = String(data.membresia.tipo_membresia || '').toLowerCase();
+      const activa = !!data.membresia.activa && (tipoLower === 'pro' || tipoLower === 'premium');
       localStorage.setItem(key, JSON.stringify({
         activa: activa,
-        tipo: data.membresia.tipo_membresia,
+        tipo: tipoLower,
         fecha: data.membresia.fecha_inicio
       }));
       if (user && user.email && Array.isArray(data.unidades_pagadas)) {
@@ -1944,7 +1945,8 @@ function getMembresia() {
   try {
     const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : null;
-    if (parsed && parsed.activa === true && parsed.tipo !== 'gratis') return parsed;
+    const tipoGuardado = String((parsed && parsed.tipo) || '').toLowerCase();
+    if (parsed && parsed.activa === true && (tipoGuardado === 'pro' || tipoGuardado === 'premium')) return parsed;
   } catch (e) {}
 
   return { activa: false };
@@ -3368,22 +3370,27 @@ async function syncMembershipFromBackend() {
     const data = await res.json();
     if (data && data.success && data.membresia) {
       const m = data.membresia;
-      const isPaid = (m.activa == 1 && (m.tipo_membresia === 'pro' || m.tipo_membresia === 'premium'));
+      const tipoSync = String(m.tipo_membresia || '').toLowerCase();
+      const isPaid = (user.rol === 'admin') || (m.activa == 1 && (tipoSync === 'pro' || tipoSync === 'premium'));
       localStorage.setItem(getMembresiaStorageKey(), JSON.stringify({
         activa: isPaid,
-        tipo: m.tipo_membresia,
+        tipo: tipoSync,
         fecha: m.fecha_inicio
       }));
       if (user.email && Array.isArray(data.unidades_pagadas)) {
         localStorage.setItem(RETICULA_PAGADAS_KEY + String(user.email).toLowerCase(), JSON.stringify(data.unidades_pagadas));
       }
+      const memLockBanner = document.getElementById('membershipLockBanner');
+      const protectedSection = document.getElementById('protectedContent');
       if (isPaid) {
-        const memLockBanner = document.getElementById('membershipLockBanner');
         if (memLockBanner) memLockBanner.style.display = 'none';
-        const protectedSection = document.getElementById('protectedContent');
         if (protectedSection) protectedSection.style.display = 'block';
         document.querySelectorAll('.sidebar-pill-lock').forEach(p => p.style.display = 'none');
         document.querySelectorAll('.sidebar-link-locked').forEach(l => l.classList.remove('sidebar-link-locked'));
+      } else {
+        if (memLockBanner) memLockBanner.style.display = '';
+        if (protectedSection) protectedSection.style.display = 'none';
+        document.querySelectorAll('.sidebar-pill-lock').forEach(p => p.style.display = '');
       }
     }
   } catch (e) {}

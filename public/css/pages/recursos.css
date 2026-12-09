@@ -1613,10 +1613,6 @@ body.user-logged-in .main-wrapper {
   display: none !important;
 }
 
-#protectedContent {
-  display: block !important;
-}
-
 /* Sidebar lateral izquierda fija */
 .sidebar-left {
   position: fixed;

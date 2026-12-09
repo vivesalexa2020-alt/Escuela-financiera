@@ -72,8 +72,8 @@ $requiereLogin = $esCheckout && empty($user);
     </div>
     <div class="logged-topbar-right">
       <?php if ($esCheckout): ?>
-        <a href="<?= !empty($user) ? 'index.php?page=aula' : 'index.php?page=aula&preview=1' ?>" class="btn-cta-upgrade" style="padding: 6px 14px; font-size: 15px; font-weight: 700; background: var(--amarillo-dorado); color: #06402d; border-radius: 8px; text-decoration: none;">
-          <i class="fi fi-rr-arrow-left"></i> Volver al aula
+        <a href="index.php?page=home" class="btn-cta-upgrade" style="padding: 6px 14px; font-size: 15px; font-weight: 700; background: var(--amarillo-dorado); color: #06402d; border-radius: 8px; text-decoration: none;">
+          <i class="fi fi-rr-arrow-left"></i> Regresar al inicio
         </a>
       <?php else: ?>
         <span class="topbar-greeting">Hola, <strong id="topbarUserName">Estudiante</strong></span>

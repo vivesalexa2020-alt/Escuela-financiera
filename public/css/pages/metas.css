@@ -1598,10 +1598,6 @@ body.user-logged-in .main-wrapper {
   display: none !important;
 }
 
-#protectedContent {
-  display: block !important;
-}
-
 body.not-logged-in .sidebar-left-disabled {
   display: none !important;
 }

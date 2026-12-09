@@ -72,6 +72,17 @@ class MembershipController extends Controller {
             $this->jsonResponse(['success' => false, 'message' => 'Unidad no válida'], 400);
         }
 
+        // Secuencial: para pagar una unidad debe estar pagada la anterior
+        if ($unidad > 2) {
+            $pagadas = $this->membershipModel->obtenerUnidadesPagadas($userId);
+            if (!in_array($unidad - 1, $pagadas, true)) {
+                $this->jsonResponse([
+                    'success' => false,
+                    'message' => 'Primero debes desbloquear la Unidad ' . ($unidad - 1) . ' para pagar la Unidad ' . $unidad
+                ], 422);
+            }
+        }
+
         try {
             if ($this->membershipModel->referenciaPagoExiste($referencia)) {
                 $this->jsonResponse([
