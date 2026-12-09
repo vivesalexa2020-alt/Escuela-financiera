@@ -141,7 +141,7 @@
         <span class="subpage-badge" style="margin: 0;"><i class="fi fi-rr-target"></i> Metas y H&aacute;bitos Financieros</span>
       </div>
       <h1>Mis <span>Metas Financieras</span></h1>
-      <p>Organiza tu crecimiento con herramientas para crear h&aacute;bitos, simulador de decisiones y plan de recuperaci&oacute;n.</p>
+      <p>Crea hábitos, simula decisiones y recupera el control de tus finanzas.</p>
     </div>
   </section>
 
@@ -160,16 +160,16 @@
           Desbloquea tus Metas Financieras y Simuladores
         </h2>
         <p style="font-size: 16px; color: #64748b; line-height: 1.6; max-width: 620px; margin: 0 auto 24px;">
-          Tu cuenta actual incluye el <strong>primer mes de prueba 100% gratuito</strong> en la Retícula y Aula Virtual (Nivel 1). Para acceder al <strong>Simulador de Metas de Ahorro</strong>, los <strong>Retos Semanales</strong>, el <strong>Plan Anti-Deuda Bola de Nieve</strong> y los <strong>Niveles 2 y 3</strong>, activa tu membresía de $1,500 MXN/mes con cancelación libre.
+          Tu cuenta incluye el <strong>primer mes gratis</strong> en Retícula y Aula (Nivel 1). El <strong>Simulador de Metas</strong>, los <strong>Retos Semanales</strong>, el <strong>Plan Anti-Deuda</strong> y los <strong>Niveles 2 y 3</strong> requieren membresía de $1,500 MXN/mes (cancelación libre).
         </p>
 
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; max-width: 540px; margin: 0 auto 26px; text-align: left;">
           <div style="font-weight: 700; color: #0f172a; margin-bottom: 8px; font-size: 15px;">¿Qué incluye la Membresía Completa?</div>
           <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; color: #475569; line-height: 1.6;">
-            <li>Acceso total a las herramientas interactivas de Metas y Hábitos.</li>
+            <li>Herramientas interactivas de Metas y Hábitos.</li>
             <li>Simuladores de ahorro, retos semanales y estrategia anti-deuda.</li>
-            <li>Niveles 2 (Intermedio) y 3 (Avanzado) con 16 materias completas.</li>
-            <li>Certificación oficial de acreditación al terminar cada nivel.</li>
+            <li>Niveles 2 y 3 con 16 materias completas.</li>
+            <li>Certificación oficial por nivel.</li>
           </ul>
         </div>
 
@@ -195,9 +195,9 @@
           <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(203,246,62,0.2); color: #cbf63e; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
             <span><i class="fi fi-sr-sparkles"></i></span> Dise&ntilde;ado para Principiantes &bull; 100% Pr&aacute;ctico
           </div>
-          <h2 style="font-size: 26.5px; font-weight: 900; color: #ffffff; margin: 0 0 6px;">Tu Centro de Metas y Transformaci&oacute;n Financiera</h2>
+          <h2 style="font-size: 26.5px; font-weight: 900; color: #ffffff; margin: 0 0 6px;">Tu Centro de Metas Financieras</h2>
           <p style="font-size: 16.5px; color: #d7f4e6; margin: 0; line-height: 1.5;">
-            Sin f&oacute;rmulas complicadas. Elige una de las 3 herramientas interactivas de abajo para ahorrar, cumplir h&aacute;bitos y eliminar deudas paso a paso.
+            Sin fórmulas complicadas. Elige una herramienta para ahorrar, crear hábitos o salir de deudas.
           </p>
         </div>
         <div style="display: flex; gap: 8px; background: rgba(255,255,255,0.12); padding: 8px 14px; border-radius: 14px; backdrop-filter: blur(4px);">
@@ -260,7 +260,7 @@
                   <i class="fi fi-rr-sack-dollar"></i> Simulador de Ahorro Paso a Paso
                 </span>
                 <h3 style="font-size: 23.5px; font-weight: 900; color: #064e3b; margin: 0 0 4px;">&iquest;Qu&eacute; sue&ntilde;o o meta quieres alcanzar?</h3>
-                <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta e ingresa un aporte mensual c&oacute;modo (¡incluso desde $500 o $1,500 MXN!).</p>
+                <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta y un aporte mensual cómodo (desde $500 MXN).</p>
               </div>
             </div>
 
@@ -301,7 +301,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 style="font-size: 22.5px; font-weight: 900; color: #0f172a; margin: 0 0 4px;">Tus Metas Activas</h3>
-              <p style="font-size: 15.5px; color: #64748b; margin: 0;">Presiona los botones verdes <strong>+Abonar</strong> para simular tus aportes y ver crecer tu barra.</p>
+              <p style="font-size: 15.5px; color: #64748b; margin: 0;">Pulsa <strong>+Abonar</strong> para simular tus aportes y ver tu progreso.</p>
             </div>
             <button type="button" onclick="restablecerMetasEjemplo()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer;">
               <i class="fi fi-rr-refresh"></i> Cargar Metas Recomendadas
@@ -327,9 +327,9 @@
                 <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(250,187,21,0.25); color: #fabb15; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 8px;">
                   <span><i class="fi fi-rr-trophy"></i></span> Nivel 1: Constructor de Disciplina
                 </div>
-                <h3 style="font-size: 25.5px; font-weight: 900; margin: 0 0 6px; color: #ffffff;">5 Retos F&aacute;ciles de Transformaci&oacute;n</h3>
+                <h3 style="font-size: 25.5px; font-weight: 900; margin: 0 0 6px; color: #ffffff;">5 Retos Fáciles</h3>
                 <p style="font-size: 16px; color: #c7d2fe; margin: 0; max-width: 650px;">
-                  Gana peque&ntilde;as victorias cada semana. Al marcar cada reto ver&aacute;s c&oacute;mo aumenta tu barra de progreso y liberas dinero real.
+                  Gana una victoria cada semana. Marca cada reto y sube tu progreso.
                 </p>
               </div>
               <div style="background: rgba(255,255,255,0.12); padding: 14px 22px; border-radius: 14px; text-align: center; border: 1px solid rgba(255,255,255,0.2);">
@@ -365,7 +365,7 @@
                 </span>
                 <h3 style="font-size: 24.5px; font-weight: 900; color: #881337; margin: 0 0 6px;">&iquest;C&oacute;mo funciona la Bola de Nieve?</h3>
                 <p style="font-size: 16px; color: #4c0519; margin: 0; max-width: 680px; line-height: 1.5;">
-                  Pagas el m&iacute;nimo en las grandes y concentras todo tu dinero extra en <strong>liquidar la m&aacute;s chiquita primero</strong>. Al vencer la primera, sientes alivio inmediato y sumas ese dinero a la siguiente.
+                  Paga el mínimo en todas y concentra tu dinero extra en <strong>liquidar la deuda más pequeña</strong>. Al saldarla, suma ese pago a la siguiente.
                 </p>
               </div>
 

@@ -92,7 +92,7 @@ $requiereLogin = $esCheckout && empty($user);
       </div>
       <h1>Inscripción a la Carrera de Educación Financiera</h1>
       <p>
-        Carrera formativa de 18 meses estructurada en 3 niveles de 6 meses cada uno (Básico, Intermedio y Avanzado). Tu <strong>Primer Mes del Nivel 1 es de prueba 100% GRATIS</strong>; para continuar del <strong>Segundo Mes en adelante</strong> necesitas pagar tu inscripción de $300 MXN/mes con cancelación libre.
+        18 meses en 3 niveles (Básico, Intermedio y Avanzado). Tu <strong>primer mes es 100% GRATIS</strong>; desde el <strong>segundo mes</strong> pagas <strong>$300 MXN/mes</strong> con cancelación libre.
       </p>
     </div>
   </section>
@@ -109,29 +109,29 @@ $requiereLogin = $esCheckout && empty($user);
           <span class="period">MXN / mes</span>
         </div>
         <p class="plan-desc">
-          Cancela en cualquier momento sin penalizaciones. Formación práctica enfocada en resultados reales en tus finanzas.
+          Cancela cuando quieras, sin penalizaciones. Formación práctica con resultados reales.
         </p>
 
         <ul class="benefit-list">
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Programa completo de 18 meses (3 niveles de 6 meses)</strong>: Básico, Intermedio y Avanzado.</span>
+            <span><strong>Programa completo de 18 meses</strong>: 3 niveles (Básico, Intermedio y Avanzado).</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Método anti-deuda guiado</strong> con plantillas de amortización en Excel.</span>
+            <span><strong>Método anti-deuda guiado</strong> con plantillas en Excel.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Fondo de emergencia e inversión inicial</strong> explicados sin rodeos.</span>
+            <span><strong>Fondo de emergencia e inversión inicial</strong>, sin rodeos.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Calculadoras interactivas</strong> y recursos exclusivos para alumnos.</span>
+            <span><strong>Calculadoras interactivas</strong> y recursos exclusivos.</span>
           </li>
           <li>
             <span class="benefit-icon"><i class="fi fi-rr-check"></i></span>
-            <span><strong>Certificado de acreditación</strong> al completar cada nivel formativo.</span>
+            <span><strong>Certificado de acreditación</strong> por cada nivel.</span>
           </li>
         </ul>
       </div>
@@ -139,7 +139,7 @@ $requiereLogin = $esCheckout && empty($user);
       <!-- COLUMNA 2: PAGO Y DATOS BANCARIOS -->
       <div class="checkout-card">
         <h3>Elige tu método de pago</h3>
-        <p class="subtitle">Acreditación rápida y segura de tu cuenta de estudiante</p>
+        <p class="subtitle">Activación rápida y segura de tu cuenta</p>
 
         <!-- SELECTOR DE MÉTODO -->
         <div class="payment-methods-grid">
@@ -192,7 +192,7 @@ $requiereLogin = $esCheckout && empty($user);
           </div>
 
           <p style="font-size: 13.5px; color: var(--gris-medio); margin-top: 14px;">
-            <i class="fi fi-rr-bulb"></i> <em>Conserva tu comprobante. El pago quedará en revisión y tu cuenta se activará cuando un administrador lo confirme.</em>
+            <i class="fi fi-rr-bulb"></i> <em>Conserva tu comprobante. Activaremos tu cuenta al confirmar el pago.</em>
           </p>
         </div>
 
@@ -222,21 +222,21 @@ $requiereLogin = $esCheckout && empty($user);
           <label for="payReference">Referencia o folio de tu pago *</label>
           <input type="text" id="payReference" maxlength="100" placeholder="Ej. EDU-8429-123456" autocomplete="off">
           <small style="display:block;margin-top:6px;color:var(--gris-medio);">
-            Usa la referencia SPEI o el número de autorización de tu tarjeta. Sin este dato no podemos revisar tu pago.
+            Referencia SPEI o número de autorización de tu tarjeta.
           </small>
         </div>
 
         <?php if ($pagoPendiente): ?>
           <div class="checkout-login-gate is-ready" style="margin-top:16px;border-color:#f59e0b;background:#fffbeb;">
             <h4><i class="fi fi-rr-clock"></i> Pago registrado, en revisión</h4>
-            <p>Recibimos tu referencia. Un administrador debe confirmar el pago antes de activar la membresía y desbloquear la unidad. Vuelve a cargar esta página para ver el estado actualizado.</p>
+            <p>Recibimos tu referencia. Activaremos tu membresía y unidad al confirmar el pago.</p>
           </div>
         <?php endif; ?>
 
         <?php if ($requiereLogin): ?>
           <div class="checkout-login-gate">
             <h4><i class="fi fi-sr-lock"></i> Paso 1: inicia sesión</h4>
-            <p>Necesitas una cuenta de estudiante para registrar tu pago y desbloquear la siguiente unidad.</p>
+            <p>Inicia sesión para registrar tu pago y desbloquear la unidad.</p>
             <div class="checkout-gate-actions">
               <button type="button" class="btn-gate-login" onclick="openLoginModal()">
                 <i class="fi fi-sr-sign-in-alt"></i> Iniciar sesión
@@ -249,17 +249,17 @@ $requiereLogin = $esCheckout && empty($user);
         <?php elseif ($esRegistroNuevo): ?>
           <div class="checkout-login-gate is-ready" style="border-color:#00a86b;background:#ecfdf5;">
             <h4><i class="fi fi-rr-credit-card"></i> ¡Cuenta creada! Paga tu membresía para continuar</h4>
-            <p>Tu cuenta ya está registrada con acceso gratuito únicamente a la Unidad 1. Para desbloquear la siguiente unidad y el resto del programa, registra tu pago aquí (el acceso se habilitará cuando sea aprobado).</p>
+            <p>Ya tienes acceso gratis a la Unidad 1. Registra tu pago para desbloquear el resto (se activa al aprobarse).</p>
           </div>
         <?php elseif ($pagarUnidadEspecifica): ?>
           <div class="checkout-login-gate is-ready">
             <h4><i class="fi fi-rr-credit-card"></i> Pago de <?= htmlspecialchars($nombreUnidadCheckout) ?></h4>
-            <p>Sesión iniciada. Registra tu pago para desbloquear <?= htmlspecialchars($nombreUnidadCheckout) ?> cuando sea aprobado.</p>
+            <p>Sesión iniciada. Registra tu pago para desbloquear <?= htmlspecialchars($nombreUnidadCheckout) ?>.</p>
           </div>
         <?php else: ?>
           <div class="checkout-login-gate is-ready">
             <h4><i class="fi fi-rr-check-circle"></i> Paso 1 completado</h4>
-            <p>Sesión activa. Ahora registra tu pago para revisión; la membresía se activará cuando se confirme.</p>
+            <p>Sesión activa. Registra tu pago; se activa al confirmarse.</p>
           </div>
         <?php endif; ?>
 
