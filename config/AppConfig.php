@@ -3,7 +3,7 @@ namespace App\Config;
 
 class AppConfig {
     public const APP_NAME = 'Educación Financiera';
-    public const APP_VERSION = '2.0.11';
+    public const APP_VERSION = '2.0.12';
 
     /**
      * Configuración de CORS y cabeceras de respuesta
