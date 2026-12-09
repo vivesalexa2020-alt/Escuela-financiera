@@ -154,7 +154,7 @@
           <i class="fi fi-sr-lock"></i>
         </div>
         <span style="display: inline-block; background: #e0f2fe; color: #0284c7; font-size: 13px; font-weight: 800; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px;">
-          Herramienta Exclusiva para Alumnos con Membresía
+          Exclusivo para miembros
         </span>
         <h2 style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 0 0 12px;">
           Desbloquea tus Metas Financieras y Simuladores
@@ -193,7 +193,7 @@
       <div style="background: linear-gradient(135deg, #053724 0%, #0d5f3e 100%); color: #ffffff; border-radius: 18px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(5,55,36,0.15); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
         <div style="max-width: 680px;">
           <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(203,246,62,0.2); color: #cbf63e; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
-            <span><i class="fi fi-sr-sparkles"></i></span> Dise&ntilde;ado para Principiantes &bull; 100% Pr&aacute;ctico
+            <span><i class="fi fi-sr-sparkles"></i></span> Para Principiantes &bull; 100% Pr&aacute;ctico
           </div>
           <h2 style="font-size: 26.5px; font-weight: 900; color: #ffffff; margin: 0 0 6px;">Tu Centro de Metas Financieras</h2>
           <p style="font-size: 16.5px; color: #d7f4e6; margin: 0; line-height: 1.5;">
@@ -257,7 +257,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
               <div>
                 <span style="background: #dcfce7; color: #15803d; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 6px;">
-                  <i class="fi fi-rr-sack-dollar"></i> Simulador de Ahorro Paso a Paso
+                  <i class="fi fi-rr-sack-dollar"></i> Simulador de Ahorro
                 </span>
                 <h3 style="font-size: 23.5px; font-weight: 900; color: #064e3b; margin: 0 0 4px;">&iquest;Qu&eacute; sue&ntilde;o o meta quieres alcanzar?</h3>
                 <p style="font-size: 15.5px; color: #475569; margin: 0;">Escribe tu meta y un aporte mensual cómodo (desde $500 MXN).</p>
@@ -325,7 +325,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
               <div>
                 <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(250,187,21,0.25); color: #fabb15; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; margin-bottom: 8px;">
-                  <span><i class="fi fi-rr-trophy"></i></span> Nivel 1: Constructor de Disciplina
+                  <span><i class="fi fi-rr-trophy"></i></span> Nivel 1: Disciplina
                 </div>
                 <h3 style="font-size: 25.5px; font-weight: 900; margin: 0 0 6px; color: #ffffff;">5 Retos Fáciles</h3>
                 <p style="font-size: 16px; color: #c7d2fe; margin: 0; max-width: 650px;">
@@ -361,7 +361,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
               <div>
                 <span style="background: #ffe4e6; color: #e11d48; font-size: 14px; font-weight: 800; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 8px;">
-                  <i class="fi fi-rr-snowflakes"></i> M&eacute;todo Psicol&oacute;gico Comprobado
+                  <i class="fi fi-rr-snowflakes"></i> M&eacute;todo Comprobado
                 </span>
                 <h3 style="font-size: 24.5px; font-weight: 900; color: #881337; margin: 0 0 6px;">&iquest;C&oacute;mo funciona la Bola de Nieve?</h3>
                 <p style="font-size: 16px; color: #4c0519; margin: 0; max-width: 680px; line-height: 1.5;">
@@ -672,7 +672,7 @@
           {
             id: 'r1',
             titulo: 'Reto 1: Detecta y Elimina tus Fugas Hormiga',
-            desc: 'Apunta cada gasto peque&ntilde;o de tu d&iacute;a (caf&eacute; comercial, botanas, comisiones de apps). Elige 2 que puedas evitar y guarda $50 MXN diarios en un sobre.',
+            desc: 'Anota tus gastos hormiga y elimina 2. Ahorra $50 MXN al d&iacute;a.',
             ahorro: '$350 MXN en 7 d&iacute;as',
             duracion: '1 Semana',
             icono: '<i class="fi fi-rr-coffee"></i>',
@@ -681,7 +681,7 @@
           {
             id: 'r2',
             titulo: 'Reto 2: Construye tu Colch&oacute;n de Paz Mental',
-            desc: 'Aparta tus primeros $1,000 MXN en una alcanc&iacute;a o cuenta bancaria sin tarjeta f&iacute;sica. Solo se toca si ocurre una aut&eacute;ntica emergencia m&eacute;dica o dom&eacute;stica.',
+            desc: 'Aparta $1,000 MXN para emergencias reales.',
             ahorro: '$1,000 MXN ahorrados',
             duracion: '15 d&iacute;as',
             icono: '<i class="fi fi-rr-leaf"></i>',
@@ -690,7 +690,7 @@
           {
             id: 'r3',
             titulo: 'Reto 3: Fin de Semana Cero Gastos Innecesarios',
-            desc: 'Pasa s&aacute;bado y domingo cocinando rico en casa y organizando paseos al aire libre o pel&iacute;culas con amigos. Demu&eacute;strale a tu cerebro que relajarse no cuesta dinero.',
+            desc: 'Fin de semana sin gastos: casa, paseos y amigos.',
             ahorro: '$400 a $800 MXN libres',
             duracion: 'Fin de semana',
             icono: '<i class="fi fi-rr-gamepad"></i>',
@@ -699,7 +699,7 @@
           {
             id: 'r4',
             titulo: 'Reto 4: Auditor&iacute;a de Suscripciones Fantasma',
-            desc: 'Abre tu banca m&oacute;vil, revisa tus cobros autom&aacute;ticos del &uacute;ltimo mes y cancela de inmediato al menos 1 membres&iacute;a o aplicaci&oacute;n que no uses todos los d&iacute;as.',
+            desc: 'Revisa tus cobros autom&aacute;ticos y cancela 1 suscripci&oacute;n que no uses.',
             ahorro: '$150 a $350 MXN al mes',
             duracion: '15 minutos',
             icono: '<i class="fi fi-rr-smartphone"></i>',
@@ -708,7 +708,7 @@
           {
             id: 'r5',
             titulo: 'Reto 5: Tu Primer Paso en CETES / Renta Fija',
-            desc: 'Abre tu cuenta en CETES Directo o usa el simulador para apartar tus primeros $100 MXN en deuda gubernamental respaldada. Vence el miedo a invertir.',
+            desc: 'Aparta tus primeros $100 MXN en CETES Directo.',
             ahorro: 'H&aacute;bito de inversi&oacute;n',
             duracion: '1 d&iacute;a',
             icono: '<i class="fi fi-rr-gem"></i>',
@@ -761,7 +761,7 @@
                     '<span style="font-size: 13px; font-weight: 800; background:' + (completado ? '#a7f3d0' : th.badgeBg) + '; color:' + (completado ? '#064e3b' : th.badgeColor) + '; padding: 3px 8px; border-radius: 6px;">' + r.duracion + '</span>' +
                   '</div>' +
                   '<p style="font-size: 15.5px; color:' + (completado ? '#047857' : '#475569') + '; margin: 0 0 6px; line-height: 1.45;">' + r.desc + '</p>' +
-                  '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> Recompensa estimada: ' + r.ahorro + '</div>' +
+                  '<div style="font-size: 14.5px; font-weight: 800; color:' + (completado ? '#059669' : '#00703C') + ';"><i class="fi fi-rr-bulb"></i> Recompensa: ' + r.ahorro + '</div>' +
                 '</div>' +
               '</div>' +
               '<div>' +
@@ -864,7 +864,7 @@
               '<div style="text-align:center; padding:30px; background:#f0fdf4; border-radius:16px; border:2px dashed #86efac;">' +
                 '<div style="font-size:36px; margin-bottom:8px; color:#10b981;"><i class="fi fi-sr-sparkles"></i></div>' +
                 '<div style="font-size:20px; font-weight:900; color:#15803d;">&iexcl;Felicidades! No tienes compromisos pendientes.</div>' +
-                '<p style="font-size:15.5px; color:#166534; margin:4px 0 0;">Todo tu dinero extra puede ir directo a tus metas de inversi&oacute;n y patrimonio.</p>' +
+                '<p style="font-size:15.5px; color:#166534; margin:4px 0 0;">Tu dinero extra puede ir a tus metas de inversi&oacute;n.</p>' +
               '</div>';
             return;
           }
@@ -901,7 +901,7 @@
               '<div>' +
                 '<div style="font-size: 17px; font-weight: 900; color: #cbf63e; margin-bottom: 2px;">Plan de Ataque Inmediato:</div>' +
                 '<p style="font-size: 15.5px; color: #d7f4e6; margin: 0; line-height: 1.45;">' +
-                  'Destina <strong>$' + (misDeudas[0].minimo + extra).toLocaleString('es-MX') + ' MXN</strong> cada mes a liquidar <strong>' + misDeudas[0].nombre + '</strong> mientras pagas el m&iacute;nimo en las dem&aacute;s. Al terminarla, ese flujo completo pasa a la siguiente. &iexcl;Ver&aacute;s resultados antes de lo que crees!' +
+                  'Destina <strong>$' + (misDeudas[0].minimo + extra).toLocaleString('es-MX') + ' MXN</strong> al mes a <strong>' + misDeudas[0].nombre + '</strong> y el m&iacute;nimo a las dem&aacute;s. Al saldarla, pasa ese pago a la siguiente.' +
                 '</p>' +
               '</div>' +
             '</div>';

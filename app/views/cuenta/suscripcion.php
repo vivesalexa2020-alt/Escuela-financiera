@@ -164,7 +164,7 @@ $requiereLogin = $esCheckout && empty($user);
         <div class="bank-box" id="bankBox">
           <h4>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 2L2 7h20L12 2z"/></svg>
-            Datos para tu Transferencia Interbancaria (SPEI):
+            Datos para tu transferencia SPEI:
           </h4>
 
           <div class="bank-data-row">
@@ -219,7 +219,7 @@ $requiereLogin = $esCheckout && empty($user);
         </div>
 
         <div class="form-group" style="margin-top:16px;">
-          <label for="payReference">Referencia o folio de tu pago *</label>
+          <label for="payReference">Referencia o folio *</label>
           <input type="text" id="payReference" maxlength="100" placeholder="Ej. EDU-8429-123456" autocomplete="off">
           <small style="display:block;margin-top:6px;color:var(--gris-medio);">
             Referencia SPEI o número de autorización de tu tarjeta.
@@ -235,7 +235,7 @@ $requiereLogin = $esCheckout && empty($user);
 
         <?php if ($requiereLogin): ?>
           <div class="checkout-login-gate">
-            <h4><i class="fi fi-sr-lock"></i> Paso 1: inicia sesión</h4>
+            <h4><i class="fi fi-sr-lock"></i> Inicia sesión</h4>
             <p>Inicia sesión para registrar tu pago y desbloquear la unidad.</p>
             <div class="checkout-gate-actions">
               <button type="button" class="btn-gate-login" onclick="openLoginModal()">
@@ -248,7 +248,7 @@ $requiereLogin = $esCheckout && empty($user);
           </div>
         <?php elseif ($esRegistroNuevo): ?>
           <div class="checkout-login-gate is-ready" style="border-color:#00a86b;background:#ecfdf5;">
-            <h4><i class="fi fi-rr-credit-card"></i> ¡Cuenta creada! Paga tu membresía para continuar</h4>
+            <h4><i class="fi fi-rr-credit-card"></i> ¡Cuenta creada!</h4>
             <p>Ya tienes acceso gratis a la Unidad 1. Registra tu pago para desbloquear el resto (se activa al aprobarse).</p>
           </div>
         <?php elseif ($pagarUnidadEspecifica): ?>
@@ -258,19 +258,19 @@ $requiereLogin = $esCheckout && empty($user);
           </div>
         <?php else: ?>
           <div class="checkout-login-gate is-ready">
-            <h4><i class="fi fi-rr-check-circle"></i> Paso 1 completado</h4>
+            <h4><i class="fi fi-rr-check-circle"></i> Sesión activa</h4>
             <p>Sesión activa. Registra tu pago; se activa al confirmarse.</p>
           </div>
         <?php endif; ?>
 
         <button class="btn-complete-pay" onclick="handlePayAction()">
-          Paso 2: Registrar pago para revisión ($300 MXN)
+          Registrar pago ($300 MXN)
         </button>
         <div id="pagoMsg" class="form-message" style="margin-top:12px;"></div>
 
         <div class="secure-note">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>Conexión cifrada de 256 bits • Garantía de satisfacción de 30 días</span>
+          <span>Conexión cifrada • Garantía de 30 días</span>
         </div>
       </div>
 
@@ -289,7 +289,7 @@ $requiereLogin = $esCheckout && empty($user);
     <div class="modal-card">
       <button class="modal-close-btn" onclick="closeLoginModal()">×</button>
       <h3>Iniciar sesión</h3>
-      <p>Accede con tu cuenta de estudiante para continuar con el pago.</p>
+      <p>Inicia sesión para continuar con el pago.</p>
       <div id="loginMsg" class="form-message"></div>
       <form id="loginForm" onsubmit="handleLoginSubmit(event)" style="display:flex;flex-direction:column;gap:12px;text-align:left;">
         <div>
@@ -314,7 +314,7 @@ $requiereLogin = $esCheckout && empty($user);
     <div class="modal-card">
       <button class="modal-close-btn" onclick="closeSignupModal()">×</button>
       <h3>Crear cuenta</h3>
-      <p>Regístrate gratis y después registra tu pago para activar la unidad.</p>
+      <p>Regístrate gratis y luego registra tu pago.</p>
       <div id="signupMsg" class="form-message"></div>
       <form id="signupForm" onsubmit="handleSignupSubmit(event)" style="display:flex;flex-direction:column;gap:12px;text-align:left;">
         <div>
@@ -450,7 +450,7 @@ $requiereLogin = $esCheckout && empty($user);
       } finally {
         if (botonPago) {
           botonPago.disabled = false;
-          botonPago.textContent = 'Paso 2: Registrar pago para revisión ($300 MXN)';
+          botonPago.textContent = 'Registrar pago ($300 MXN)';
         }
       }
     }
